@@ -38,7 +38,7 @@ Figure 1 shows the proposed inference path. The tokenizer and input embedding fe
 **Figure 1.** Proposed inference path. Independent workers receive the same contextual vector. The remote-capable decoder optionally steers each worker output with CAA, applies a common vocabulary head separately, then combines available distributions. The committed token returns to the contextual service; there is no branch-to-branch hidden-state exchange.
 
 $$
-h_t=C_\theta(x_{\leq t}),\quad z_{i,t}=B_{\phi_i}(h_t),\quad p_i(v\mid x_{\leq t})=\mathrm{softmax}\!\left(W\,\mathrm{Norm}(z_{i,t})/T_i\right)_v.
+h_t=C_\theta(x_{\leq t}),\quad z_{i,t}=B_{\phi_i}(h_t),\quad p_i(v\mid x_{\leq t})=\mathrm{softmax}\left(W\thinspace \mathrm{Norm}(z_{i,t})/T_i\right)_v.
 $$
 
 Here C is the causal contextual backbone, B is a worker branch, W is the vocabulary projection, and T is a positive temperature initially fixed to one. Each branch returns a vector in the decoder interface dimension. All branches use a common vocabulary and tokenizer. Equal vector sizes alone are insufficient: training must align the representations with the shared projection. Temperature calibration on a reserved calibration split is an optional ablation motivated by Guo et al. [7], not evidence that the initial ensemble is calibrated.
@@ -225,7 +225,7 @@ Batch 64 yielded only a small speed gain while roughly doubling activation memor
 Larger configurations remain proposals rather than measured implementations. A transparent extrapolation uses the 18.2-hour baseline for 98.1M parameters and 10B training-token presentations, preserving its 10 percent shared and 90 percent independent schedule. Assume approximately proportional shared and worker sizing, unchanged sequence length, runtime proportional to parameters times tokens, and multi-GPU efficiency eta relative to ideal linear speedup. Then, for N unique parameters, D total token presentations and G A100 GPUs:
 
 $$
-t(N,D,G,\eta)\approx18.2\,\mathrm{hours}\,\frac{N}{98.1\times10^6}\frac{D}{10^{10}}\frac{1}{G\eta}.
+t(N,D,G,\eta)\approx18.2\thinspace \mathrm{hours}\thinspace \frac{N}{98.1\times10^6}\frac{D}{10^{10}}\frac{1}{G\eta}.
 $$
 
 **Table 6.** Illustrative scaling of measured small-model runtime, not benchmark forecasts. Eight-GPU ranges assume 50–80 percent parallel efficiency.

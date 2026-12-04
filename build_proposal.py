@@ -185,7 +185,7 @@ for b in blocks:
   tex+='\\'+kind+'{'+esc(b[1])+'}\n';md+=('## ' if kind=='section' else '### ')+b[1]+'\n\n';ht+=['<h2>'+html.escape(b[1])+'</h2>']
  elif kind=='p':tex+=prose(b[1])+'\n\n';md+=b[1]+'\n\n';ht+=['<p>'+html.escape(b[1])+'</p>']
  elif kind=='equation':
-  tex+='\\begin{equation}\n'+b[1]+'\n\\end{equation}\n\n';md+='$$\n'+b[1]+'\n$$\n\n';ht+=['<pre>'+html.escape(b[2])+'</pre>']
+  tex+='\\begin{equation}\n'+b[1]+'\n\\end{equation}\n\n';md+='$$\n'+b[1].replace(r'\,',r'\thinspace ').replace(r'\!','')+'\n$$\n\n';ht+=['<pre>'+html.escape(b[2])+'</pre>']
  elif kind=='figure':
   nf+=1;tex+='\\begin{figure}[htbp]\n\\centering\\includegraphics[width=\\linewidth]{figures/'+b[1]+'.pdf}\n\\caption{'+esc(b[2])+'}\n\\Description{'+esc(b[2])+'}\n\\end{figure}\n'
   md+='!['+b[2]+'](figures/'+b[1]+'.png)\n\n**Figure '+str(nf)+'.** '+b[2]+'\n\n';ht+=['<figure><img src="figures/'+b[1]+'.png"><figcaption>Figure '+str(nf)+'. '+html.escape(b[2])+'</figcaption></figure>']
