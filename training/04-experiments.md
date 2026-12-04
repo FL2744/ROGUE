@@ -56,3 +56,9 @@ The TLS `request` command also supports `--method ranked`: instant runoff over t
 Record source commit, config, model manifest/version, dataset/tokenizer revisions, exact token exposure, seed, dependency lock, GPU type, Slurm job/account, training phase, loss, throughput, peak memory, checkpoints and exit status. For steering include basis hash, held-out prompts, signed strength, budget, displacement RMS and semantic-quality judgments. TLS reports add participating worker IDs, failures and per-token latency. Run positive/negative/zero controls and repeated training seeds before drawing conclusions about resilience, diversity or steering.
 
 No v0.1 release test establishes Internet performance, GPU throughput, general reasoning ability, benchmark competitiveness, emotional accuracy or security against malicious workers. The automated checks establish implementation properties on small fixtures.
+
+## Held-out next-token accuracy
+
+Each subset report includes `correct_tokens`, `tokens`, `next_token_accuracy` (a fraction from 0 to 1), `nll`, and `perplexity`. Multiply accuracy by 100 for a percentage. Singleton rows score each worker; `[0, 1, 2, 3]` scores the complete probability-averaging ensemble. Predictions are compared with the actual next token using the true preceding tokens (teacher forcing), not sampled generations. Every position, including EOS, is counted; equal maxima select the lowest token ID. All subsets use the same deterministic token blocks. This is token prediction accuracy, not question-answering accuracy.
+
+Use `--method probability` for the standard ensemble. Evaluation rejects requests that would repeat held-out blocks. Record the corpus manifest with reports; comparisons require the same tokenizer, token file, sequence length and sample. The currently running campaign uses its frozen evaluator; accuracy is evaluated separately from completed exports without modifying training.

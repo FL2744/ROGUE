@@ -1,4 +1,4 @@
-import itertools,json,time
+import itertools,json,time,math
 from pathlib import Path
 import torch
 from torch.nn import functional as F
@@ -10,22 +10,27 @@ from .tokenizer import load_tokenizer
 
 @torch.inference_mode()
 def evaluate(args):
+    if args.batches < 1 or args.seq < 1:raise ValueError('evaluation batches and sequence length must be positive')
     torch.set_num_threads(args.threads);m=load_model(args.model,args.device).eval();stream=TokenStream(args.data,args.seq,1)
+    if args.batches > stream.blocks:raise ValueError('evaluation would repeat held-out blocks; reduce --batches')
     subsets=[list(x) for n in range(1,m.config.branches+1) for x in itertools.combinations(range(m.config.branches),n)]
     basis=Steering(args.basis,verify(args.model)['version'],m.config.width,m.config.branches) if args.basis else None
     if args.strength and not basis:raise ValueError('--strength requires --basis')
     results=[]
     for subset in subsets:
-        total=0.;count=0;t=time.monotonic()
+        total=0.;count=0;correct=0;t=time.monotonic()
         for step in range(args.batches):
             x,y=stream.get(step);h,_=m.context(x.to(args.device));logits=[]
             for i in subset:
                 z=m.workers[i](h)
                 if basis:z,_=basis.apply(z,i,args.strength,args.budget)
                 logits.append(m.decoder(z))
-            lp=aggregate(logits,args.method);total+=float(F.nll_loss(lp.reshape(-1,m.config.vocab_size),y.to(args.device).flatten(),reduction='sum'));count+=y.numel()
-        results.append({'workers':subset,'nll':total/count,'tokens':count,'seconds':time.monotonic()-t})
-    report={'model_version':verify(args.model)['version'],'method':args.method,'strength':args.strength,'budget':args.budget,'basis_sha256':basis.digest if basis else None,'results':results}
+            lp=aggregate(logits,args.method);targets=y.to(args.device)
+            total+=float(F.nll_loss(lp.reshape(-1,m.config.vocab_size),targets.flatten(),reduction='sum'));count+=y.numel()
+            correct+=int((lp.argmax(dim=-1)==targets).sum())
+        nll=total/count
+        results.append({'workers':subset,'nll':nll,'perplexity':math.exp(nll) if nll < 709 else None,'correct_tokens':correct,'next_token_accuracy':correct/count,'tokens':count,'seconds':time.monotonic()-t})
+    report={'evaluation':{'sequence_length':args.seq,'batches':args.batches,'batch_size':1,'sampling_seed':42,'teacher_forced':True,'accuracy_definition':'argmax next-token match; fraction in [0,1]; ties choose lowest token ID; all positions including EOS'},'model_version':verify(args.model)['version'],'method':args.method,'strength':args.strength,'budget':args.budget,'basis_sha256':basis.digest if basis else None,'results':results}
     Path(args.output).parent.mkdir(parents=True,exist_ok=True);Path(args.output).write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
 
 @torch.inference_mode()
