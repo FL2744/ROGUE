@@ -25,6 +25,8 @@ Branch-Train-MiX first trains complete specialist models independently, then pla
 
 Sparse upcycling initializes additional MoE capacity from a dense checkpoint and continues training [28]. This supports reusing learned weights when expanding capacity, but does not demonstrate indefinite growth behind a frozen 512-dimensional interface. Doubov et al. further find quality improvements from upcycling alongside higher inference costs relative to continued pretraining [29]. Together, these precedents make worker expansion a grounded research question. They do not establish the effectiveness or novelty of ROGUE’s exact combination of shared context, terminal FFN workers, probability averaging and omission tolerance.
 
+The modular boundary also defines a smaller unit of contribution: a participant could train, edit and publish one compatible worker rather than finance an entire language model. Agent-assisted direct weight editing provides a further experimental possibility. Takehi et al. report early weight-space programming experiments using a general-purpose LLM and tensor tools [30]. Their results motivate testing targeted worker repair, while leaving open whether such edits improve a shared-context ensemble.
+
 The research questions are consequently specific. Can a common attention and decoding interface support useful independently trained branches? How does predictive quality change across all nonempty subsets of workers? Can a replacement branch learn compatibility without modifying existing components? What bandwidth and latency are required when only contextual and branch-output vectors cross service boundaries? A slower or less accurate model can still be an informative result if its modularity is demonstrated and its degradation is measured.
 
 ## Architecture and Prediction Protocol
@@ -181,6 +183,28 @@ Compare 4, 8, 16 and 32 workers, with 64 contingent on earlier results. Within e
 
 Measure held-out NLL, factual and reasoning tasks with fixed prompts, calibration, individual-worker strength, ensemble diversity, latency and quality under worker loss. Keep test documents and near duplicates outside all training and routing-calibration streams. Exhaustive evaluation is practical for four workers but grows as two to the power K minus one; larger experiments use reproducible stratified samples of subsets at each availability level, with uncertainty intervals. The central test is whether quality gains persist at matched resource budgets and whether useful gains survive missing specialists.
 
+## Collaborative Modular Development and Weight-Space Programming
+
+### Workers as independently contributed artifacts
+
+ROGUE could support collaborative development in which contributors improve separate workers against a published, frozen context and decoding interface. Contributions could include domain training, architectural variants with compatible projections, compression, or targeted weight changes. A common evaluation harness would allow components to compete on quality, resource use and marginal ensemble benefit, while users select combinations suited to their workloads. This distributes investment across participants and over time; it does not eliminate total training, evaluation or serving costs. Training the shared backbone remains a substantial common investment, and decentralized contribution does not remove the shared services as availability dependencies.
+
+A worker library would distribute weights together with the exact shared-interface and tokenizer hashes, parent checkpoint, architecture, training provenance, applicable license, evaluation configuration and resource measurements. Candidate versions should be immutable and reproducible, with the original retained for rollback. Compatibility requires behavioral evaluation as well as matching tensor dimensions. Results should distinguish performance of the worker with the shared services from its marginal contribution when combined with other workers. The library and contribution workflow are proposed extensions, not features already implemented by the desktop app.
+
+### Targeted editing and its evidential limits
+
+The current 9,438,720-parameter worker requires approximately 18.9 MB for BF16 weight values, excluding metadata and runtime memory. This makes local tensor inspection and artifact exchange manageable, but does not make millions of numerical values suitable for direct inclusion in an agent prompt. An agent would use scripts to examine selected matrices, activation statistics and candidate edits. Workers in a future 1B or 4B system must be sized explicitly: their affordability depends on how parameters are divided, not only on total model size. Evaluation still requires the shared context and decoder, or compatible cached context vectors for fixed-prefix tests; autoregressive rollouts require the shared services.
+
+Takehi et al. report that a targeted edit to Qwen3.5-0.8B reduced reasoning loops and improved task scores, whereas their attempt to improve mathematical reasoning in a non-looping Gemma 3 270M model did not establish a gain [30]. These author-reported blog experiments have not been independently reproduced here. They motivate distinguishing removal of a specific failure from acquisition of a missing capability. Small files and modular boundaries make an experiment easier to isolate; they do not establish that worker weights are readily interpretable or that direct editing can replace pretraining.
+
+### Proposed agent-assisted worker-editing experiment
+
+Start from a trained baseline and freeze the context service, decoder and all workers except one candidate copy. Select a specific measurable failure on a development split, such as repetition or a domain-specific prediction error. Give the agent that worker, an interface specification, tensor-analysis tools and a bounded development-evaluation budget. The direct-edit condition permits explicit tensor modifications and forward evaluations but no gradient-based fitting or training loop. Record the agent version, prompts, tool calls, candidate patches, edited parameter count and norms, and every evaluated candidate, including unsuccessful attempts.
+
+Compare the original worker, direct edits, ordinary worker fine-tuning and CAA under separately reported resource budgets. All methods use the same development examples and a sealed final test split. Record accelerator time, agent inference cost, number of trials, forward evaluations and training tokens; gradient-free editing is not compute-free. CAA bases and strengths are fitted only on development or calibration data, and a basis for an edited artifact is recalibrated if a combined edit-plus-CAA condition is tested. Repeat the comparison across workers and agent runs where feasible, and publish negative outcomes.
+
+Evaluate the edited worker with the shared head, then substitute it into the unchanged ensemble and test all 15 nonempty subsets of the four-worker baseline. Measure target-task success, general held-out NLL, calibration, repetition, factual and reasoning regressions, and inference cost. Use fixed-prefix scoring and separate autoregressive rollouts with identical generation settings. The decisive outcome is whether an improvement survives composition: a stronger individual worker may be diluted by probability averaging or may damage other combinations. A candidate is accepted only against prespecified task and regression criteria on untouched tests; a successful local edit is not evidence of unrestricted capability growth.
+
 ## Compute Plan and ARC Allocation
 
 Training starts on one A100 80 GB with all components resident on the device. Separate files and parameter groups preserve modularity without introducing network overhead into every optimization step. BF16, sufficiently large token batches, and an efficient attention implementation are initial engineering choices. FlashAttention shows why memory traffic, rather than operation count alone, affects attention runtime [11]. Performance must be measured independently for warm-up and frozen-interface training.
@@ -331,6 +355,8 @@ Codex assisted with research-design discussion, literature discovery, drafting, 
 28. Aran Komatsuzaki, Joan Puigcerver, James Lee-Thorp, Carlos Riquelme, Basil Mustafa, Joshua Ainslie, Yi Tay, Mostafa Dehghani, and Neil Houlsby. 2023. [Sparse Upcycling: Training Mixture-of-Experts from Dense Checkpoints](https://arxiv.org/abs/2212.05055). International Conference on Learning Representations; arXiv:2212.05055v2.
 
 29. Sasha Doubov, Nikhil Sardana, and Vitaliy Chiley. 2024. [Sparse Upcycling: Inference Inefficient Finetuning](https://proceedings.mlr.press/v262/doubov24a.html). Proceedings of the 4th NeurIPS Efficient Natural Language and Speech Processing Workshop, PMLR 262:194–205.
+
+30. Rikiya Takehi, Jayden Teoh, Alex Zhang, and Omar Khattab. 2026. [Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights](https://rikiyat.github.io/blog/weight-space-programming/). Author research blog, November 2, 2026; accessed December 4, 2026.
 
 ## Suggested Citation
 

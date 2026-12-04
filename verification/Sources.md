@@ -293,3 +293,13 @@ Primary: https://proceedings.mlr.press/v262/doubov24a.html
 Corroboration/resolution: PMLR proceedings record and provided BibTeX agree; same provenance. Linked raw PDF inaccessible in browser; no independent metadata record established.
 
 Claim/access scope: Publisher abstract only: improved quality can accompany increased inference cost. No numerical result imported.
+
+## [30] weightspace
+
+Identity: Rikiya Takehi, Jayden Teoh, Alex Zhang, and Omar Khattab. 2026. Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights. Author research blog, November 2, 2026; accessed December 4, 2026.
+
+Primary: https://rikiyat.github.io/blog/weight-space-programming/
+
+Corroboration/resolution: Author-hosted article metadata and full experimental descriptions checked December 4, 2026. Blog report; no independent replication or peer-reviewed publication established.
+
+Claim/access scope: Experiments 8 and additional Gemma test: targeted loop repair versus unestablished reasoning gain. Used as motivation for a proposed experiment, not evidence of ROGUE efficacy.
