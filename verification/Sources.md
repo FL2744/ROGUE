@@ -1,6 +1,6 @@
 # Source verification record
 
-Access date: December 3, 2026. This is a local proposal, not a report of implementation or training.
+Original sources accessed December 3, 2026; scaling literature and ARC GPU guide checked December 4, 2026. Prototype throughput is measured; worker-scaling quality and larger-model runtimes remain proposed or extrapolated. Implementation baseline: commit 0c352ab; configs/rogue-100m.json and training/07-benchmark-results.md.
 
 Identity/metadata, corroboration/resolution, and claim relevance are recorded separately. Where independent corroboration or full text was unavailable, the limitation is explicit. The linked private ChatGPT conversation was inaccessible; the supplied conversation and PDF guided the proposal.
 
@@ -243,3 +243,53 @@ Primary: https://huggingface.co/will-taggart/AFFECTOR-ARC
 Corroboration/resolution: Local AFFECTOR-ARC engine/steering.py and project README inspected; HF repository identity verified by API.
 
 Claim/access scope: RMS-normalized matched-pair calibration and bounded activation displacement; different injection site in ROGUE.
+
+## [25] btm
+
+Identity: Margaret Li, Suchin Gururangan, Tim Dettmers, Mike Lewis, Tim Althoff, Noah A. Smith, and Luke Zettlemoyer. 2022. Branch-Train-Merge: Embarrassingly Parallel Training of Expert Language Models. arXiv:2208.03306.
+
+Primary: https://arxiv.org/abs/2208.03306
+
+Corroboration/resolution: arXiv abstract and PDF metadata agree; these are the same provenance, not independent corroboration.
+
+Claim/access scope: Abstract and introduction: independent full-model experts, domain specialization and poor random-partition comparison; no ROGUE result inferred.
+
+## [26] btx
+
+Identity: Sainbayar Sukhbaatar, Olga Golovneva, Vasu Sharma, Hu Xu, Xi Victoria Lin, Baptiste Rozière, Jacob Kahn, Daniel Li, Wen-tau Yih, Jason Weston, and Xian Li. 2024. Branch-Train-MiX: Mixing Expert LLMs into a Mixture-of-Experts LLM. arXiv:2403.07816.
+
+Primary: https://arxiv.org/abs/2403.07816
+
+Corroboration/resolution: arXiv abstract and PDF metadata agree; OpenReview full-text access blocked by browser challenge. Cited as 2024 preprint.
+
+Claim/access scope: Abstract and introduction: independent specialist training, FFN assembly, other-weight averaging and learned token routing.
+
+## [27] adapterfusion
+
+Identity: Jonas Pfeiffer, Aishwarya Kamath, Andreas Rücklé, Kyunghyun Cho, and Iryna Gurevych. 2021. AdapterFusion: Non-Destructive Task Composition for Transfer Learning. Proceedings of EACL, 487–503; DOI: 10.18653/v1/2021.eacl-main.39.
+
+Primary: https://aclanthology.org/2021.eacl-main.39/
+
+Corroboration/resolution: ACL Anthology publication and arXiv:2005.00247 cross-checked; published 2021 version used instead of 2020 submission date.
+
+Claim/access scope: Abstract and PDF: two-stage adapter learning and composition; NLU evidence, not an autoregressive scaling result.
+
+## [28] upcycling
+
+Identity: Aran Komatsuzaki, Joan Puigcerver, James Lee-Thorp, Carlos Riquelme, Basil Mustafa, Joshua Ainslie, Yi Tay, Mostafa Dehghani, and Neil Houlsby. 2023. Sparse Upcycling: Training Mixture-of-Experts from Dense Checkpoints. International Conference on Learning Representations; arXiv:2212.05055v2.
+
+Primary: https://arxiv.org/abs/2212.05055
+
+Corroboration/resolution: arXiv metadata and PDF agree; PDF explicitly states ICLR 2023. Published PDF author Carlos Riquelme used; arXiv expands surname to Riquelme Ruiz.
+
+Claim/access scope: Abstract and introduction: initialize MoE from dense checkpoint and continue training; not a frozen-interface worker experiment.
+
+## [29] upcyclingcost
+
+Identity: Sasha Doubov, Nikhil Sardana, and Vitaliy Chiley. 2024. Sparse Upcycling: Inference Inefficient Finetuning. Proceedings of the 4th NeurIPS Efficient Natural Language and Speech Processing Workshop, PMLR 262:194–205.
+
+Primary: https://proceedings.mlr.press/v262/doubov24a.html
+
+Corroboration/resolution: PMLR proceedings record and provided BibTeX agree; same provenance. Linked raw PDF inaccessible in browser; no independent metadata record established.
+
+Claim/access scope: Publisher abstract only: improved quality can accompany increased inference cost. No numerical result imported.

@@ -53,16 +53,19 @@ claims.update({
  'tls13':'TLS transport and early-data replay distinction; persistent connections and disabled resumption are proposed policies.'})
 corroboration.update({'caa':'ACL Anthology metadata and arXiv:2312.06681 cross-checked; published ACL author name used.','affector':'Local AFFECTOR-ARC engine/steering.py and project README inspected; HF repository identity verified by API.'})
 claims.update({'caa':'Mean paired activation differences and signed inference-time additions; no transfer of efficacy claims to ROGUE.','affector':'RMS-normalized matched-pair calibration and bounded activation displacement; different injection site in ROGUE.'})
-notes=['# Source verification record','Access date: December 3, 2026. This is a local proposal, not a report of implementation or training.','Identity/metadata, corroboration/resolution, and claim relevance are recorded separately. Where independent corroboration or full text was unavailable, the limitation is explicit. The linked private ChatGPT conversation was inaccessible; the supplied conversation and PDF guided the proposal.']
+corroboration.update({'btm': 'arXiv abstract and PDF metadata agree; these are the same provenance, not independent corroboration.', 'btx': 'arXiv abstract and PDF metadata agree; OpenReview full-text access blocked by browser challenge. Cited as 2024 preprint.', 'adapterfusion': 'ACL Anthology publication and arXiv:2005.00247 cross-checked; published 2021 version used instead of 2020 submission date.', 'upcycling': 'arXiv metadata and PDF agree; PDF explicitly states ICLR 2023. Published PDF author Carlos Riquelme used; arXiv expands surname to Riquelme Ruiz.', 'upcyclingcost': 'PMLR proceedings record and provided BibTeX agree; same provenance. Linked raw PDF inaccessible in browser; no independent metadata record established.'})
+claims.update({'btm': 'Abstract and introduction: independent full-model experts, domain specialization and poor random-partition comparison; no ROGUE result inferred.', 'btx': 'Abstract and introduction: independent specialist training, FFN assembly, other-weight averaging and learned token routing.', 'adapterfusion': 'Abstract and PDF: two-stage adapter learning and composition; NLU evidence, not an autoregressive scaling result.', 'upcycling': 'Abstract and introduction: initialize MoE from dense checkpoint and continue training; not a frozen-interface worker experiment.', 'upcyclingcost': 'Publisher abstract only: improved quality can accompany increased inference cost. No numerical result imported.'})
+notes=['# Source verification record','Original sources accessed December 3, 2026; scaling literature and ARC GPU guide checked December 4, 2026. Prototype throughput is measured; worker-scaling quality and larger-model runtimes remain proposed or extrapolated. Implementation baseline: commit 0c352ab; configs/rogue-100m.json and training/07-benchmark-results.md.','Identity/metadata, corroboration/resolution, and claim relevance are recorded separately. Where independent corroboration or full text was unavailable, the limitation is explicit. The linked private ChatGPT conversation was inaccessible; the supplied conversation and PDF guided the proposal.']
 for n,ref in enumerate(content['references'],1):
  key,authors,year,title,venue,url=ref
  notes += [f'## [{n}] {key}',f'Identity: {authors}. {year}. {title}. {venue}.',f'Primary: {url}',f'Corroboration/resolution: {corroboration[key]}',f'Claim/access scope: {claims[key]}']
 (r/'verification'/'Sources.md').write_text('\n\n'.join(notes)+'\n')
 md=(r/'ROGUE.md').read_text();tex=(r/'ROGUE.tex').read_text();body=md.split('## References')[0]
-assert len(content['references'])==24
+nrefs=len(content['references'])
+assert nrefs==29
 used={int(n) for group in re.findall(r'\[(\d+(?:,\d+)*)\]',body) for n in group.split(',')}
-assert used==set(range(1,25)),used
-assert len(re.findall(r'\\bibitem\{',tex))==24
+assert used==set(range(1,nrefs+1)),used
+assert len(re.findall(r'\\bibitem\{',tex))==nrefs
 for target in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',md):assert (r/target).exists()
 assert md.index('## AI Disclosure')<md.index('## References')<md.index('## Suggested Citation')
 assert '/Users/' not in tex
@@ -77,7 +80,7 @@ for start in range(0,len(pdf),4):
  for j in range(start,min(start+4,len(pdf))):
   k=j-start;p.show_pdf_page(fitz.Rect((k%2)*612,(k//2)*792,(k%2+1)*612,(k//2+1)*792),pdf,j)
  p.get_pixmap(matrix=fitz.Matrix(.85,.85)).save(r/'verification'/f'sheet-{start//4+1}.png')
-(r/'verification'/'Checks.md').write_text('# Verification\n\nPDF built with Tectonic from the delivered TeX. No overfull boxes, missing characters, or unresolved references reported. All pages inspected visually via rendered contact sheets; final page inspected at higher resolution. Two original diagrams, benchmark tables, twenty-four bibliography entries. Citation numbers and required closing-section order checked across Markdown and TeX. Local image targets exist. Markdown received structural checks; no GitHub/Hugging Face hosted rendering was exercised. HTML is a convenience preview with plain-text equation fallbacks. Source archive dependencies are relative; original third-party PDF is not bundled. These paper checks do not validate model behavior. Prototype checks and actual ARC throughput are recorded in VALIDATION.md and training/07-benchmark-results.md.\n')
+(r/'verification'/'Checks.md').write_text('# Verification\n\nPDF built with Tectonic from the delivered TeX. No overfull boxes, missing characters, or unresolved references reported. All pages inspected visually via rendered contact sheets; final page inspected at higher resolution. Two original diagrams, benchmark tables, twenty-nine bibliography entries. Citation numbers and required closing-section order checked across Markdown and TeX. Local image targets exist. Markdown received structural checks; no GitHub/Hugging Face hosted rendering was exercised. HTML is a convenience preview with plain-text equation fallbacks. Source archive dependencies are relative; original third-party PDF is not bundled. These paper checks do not validate model behavior. Prototype checks and actual ARC throughput are recorded in VALIDATION.md and training/07-benchmark-results.md.\n')
 files=['ROGUE.pdf','ROGUE.tex','ROGUE.md','ROGUE.html','references.bib','preamble.tex','PAPER_README.md','build_proposal.py','content.json','verification/Sources.md','verification/Checks.md','verification/verify_package.py']
 files += [str(p.relative_to(r)) for p in (r/'figures').iterdir()]
 with zipfile.ZipFile(r/'ROGUE-Source.zip','w',zipfile.ZIP_DEFLATED) as z:
@@ -86,4 +89,4 @@ with zipfile.ZipFile(r/'ROGUE-Source.zip') as z:
  assert z.testzip() is None
  out=r/'verification'/'rebuild';out.mkdir(exist_ok=True)
  for name in ['ROGUE.tex']+[n for n in files if n.startswith('figures/')]:z.extract(name,out)
-print(f'Validated {len(pdf)} pages, 24 cited references, figures, section order, TeX log, and ZIP integrity.')
+print(f'Validated {len(pdf)} pages, {nrefs} cited references, figures, section order, TeX log, and ZIP integrity.')

@@ -19,13 +19,19 @@ The Transformer separates contextual token mixing through attention from positio
 
 Sparse mixture-of-experts research places multiple FFNs behind a learned routing mechanism [3,4]. ROGUE differs by requesting predictions from available branches and combining vocabulary distributions after separate decoding, rather than selecting token-dependent experts and merging their intermediate activations. Deep ensembles motivate combining predictive distributions, although their calibration results do not establish that branches sharing a backbone will be diverse or reliable [5]. Petals demonstrates collaborative language-model execution across independently operated machines [6]. The present proposal tests a different failure boundary: optional parallel FFN responses rather than a required sequence of remotely hosted transformer blocks.
 
+Branch-Train-Merge (BTM) is a direct precedent for independently expanding an ensemble: its experts are complete language models trained on textual domains, with no shared parameters, and can be added, removed or combined [25]. Its experiments favor domain specialization over random data splits. That finding motivates a specialist-data control for ROGUE, but does not establish that random partitions fail with a frozen shared backbone. Unlike BTM, ROGUE reuses contextual computation and confines each independent worker to a terminal FFN stack.
+
+Branch-Train-MiX first trains complete specialist models independently, then places their feed-forward parameters into MoE layers, averages the remaining parameters and trains token-level routing [26]. It supports the feasibility of independently acquired expertise followed by learned combination, while differing from ROGUE’s fixed shared context and output-probability average. AdapterFusion offers another relevant separation: task-specific adapters are learned before a composition stage, with results on natural-language understanding tasks [27]. It motivates learned fusion as a comparison, not a prediction about autoregressive pretraining quality.
+
+Sparse upcycling initializes additional MoE capacity from a dense checkpoint and continues training [28]. This supports reusing learned weights when expanding capacity, but does not demonstrate indefinite growth behind a frozen 512-dimensional interface. Doubov et al. further find quality improvements from upcycling alongside higher inference costs relative to continued pretraining [29]. Together, these precedents make worker expansion a grounded research question. They do not establish the effectiveness or novelty of ROGUE’s exact combination of shared context, terminal FFN workers, probability averaging and omission tolerance.
+
 The research questions are consequently specific. Can a common attention and decoding interface support useful independently trained branches? How does predictive quality change across all nonempty subsets of workers? Can a replacement branch learn compatibility without modifying existing components? What bandwidth and latency are required when only contextual and branch-output vectors cross service boundaries? A slower or less accurate model can still be an informative result if its modularity is demonstrated and its degradation is measured.
 
 ## Architecture and Prediction Protocol
 
 ### Shared context, independent transformations
 
-Figure 1 shows the proposed inference path. The tokenizer and input embedding feed a causal contextual backbone, not a bidirectional encoder. The initial backbone may use conventional attention-plus-FFN blocks internally; “shared attention” identifies where all sequence-dependent computation resides, rather than claiming that every shared layer is attention-only. The architecture manifest will distinguish shared FFNs from worker FFNs. An attention-only shared backbone is a separate ablation. The output head is called the decoder service here; it is not necessarily another stack of transformer blocks.
+Figure 1 shows the proposed inference path. The tokenizer and input embedding feed a causal contextual backbone, not a bidirectional encoder. The implemented backbone uses ten causal attention-plus-FFN blocks internally; “shared attention” identifies where all sequence-dependent computation resides, rather than claiming that every shared layer is attention-only. The manifest distinguishes shared FFNs from worker FFNs: context width is 512, context FFN inner width is 1536, and each of four workers has three residual SwiGLU layers with inner width 2048. An attention-only shared backbone is a separate ablation. The output head is called the decoder service here; it is not necessarily another stack of transformer blocks.
 
 ![Proposed inference path. Independent workers receive the same contextual vector. The remote-capable decoder optionally steers each worker output with CAA, applies a common vocabulary head separately, then combines available distributions. The committed token returns to the contextual service; there is no branch-to-branch hidden-state exchange.](figures/architecture.png)
 
@@ -37,7 +43,7 @@ $$
 
 Here C is the causal contextual backbone, B is a worker branch, W is the vocabulary projection, and T is a positive temperature initially fixed to one. Each branch returns a vector in the decoder interface dimension. All branches use a common vocabulary and tokenizer. Equal vector sizes alone are insufficient: training must align the representations with the shared projection. Temperature calibration on a reserved calibration split is an optional ablation motivated by Guo et al. [7], not evidence that the initial ensemble is calibrated.
 
-Workers contain residual FFN transformations, initially using a gated activation such as SwiGLU [8]. They have no attention or persistent per-session KV cache. Different internal widths are possible through learned input and output projections, but the first experiment uses equal branch sizes to isolate the training and failure questions. Architectural width here means parallel computational paths; it does not necessarily mean a larger residual-vector dimension. Exact depths, widths, embedding tying, vocabulary size, and trainable parameter counts must be recorded before launch. The approximately 100M budget counts unique parameters across the whole system, including embeddings, normalization, all branches, and the decoder.
+Workers contain residual FFN transformations, initially using a gated activation such as SwiGLU [8]. They have no attention or persistent per-session KV cache. Different internal widths are possible through learned input and output projections, but the first experiment uses equal branch sizes to isolate the training and failure questions. Architectural width here means parallel computational paths; it does not necessarily mean a larger residual-vector dimension. Exports record depths, widths, embedding tying, vocabulary size, and parameter counts; the current implementation contains 98,100,224 unique parameters. The approximately 100M budget counts unique parameters across the whole system, including embeddings, normalization, all branches, and the decoder.
 
 ### Probability averaging and ranked-choice comparison
 
@@ -103,7 +109,7 @@ FFN workers are stateless across tokens and can rejoin using the current request
 
 A replacement experiment freezes all existing components and trains a fresh branch against the published interface. One replacement retains the original internal width, while a later variant changes width and learns an adapter. Evaluation measures the tokens and compute required to recover individual and ensemble performance. Version compatibility is explicit: old workers are not assumed compatible after the attention backbone or decoder changes. Distribution packages contain a manifest, weights, interface hash, tokenizer hash and training provenance.
 
-Cluster deployment will first place branches in separate processes and then on separate allocated workers. Network impairment tests introduce recorded delays, bandwidth limits and outages. A single-token BF16 interface of width 768 carries 1,536 bytes per vector; one request and one response total about 3 KB per worker before transport overhead. Four workers therefore exchange about 12 KB per generation step, excluding replication and control traffic. Prefill, batching and training multiply these payloads. Internet latency still lies on every autoregressive step, even when bandwidth is modest. Sending one hidden vector per worker avoids transmitting an entire vocabulary distribution.
+Cluster deployment will first place branches in separate processes and then on separate allocated workers. Network impairment tests introduce recorded delays, bandwidth limits and outages. A single-token BF16 interface of width 512 carries 1,024 bytes per vector; one request and one response total 2 KiB per worker before transport overhead. Four workers therefore exchange 8 KiB per generation step, excluding replication and control traffic. Prefill, batching and training multiply these payloads. Internet latency still lies on every autoregressive step, even when bandwidth is modest. Sending one hidden vector per worker avoids transmitting an entire vocabulary distribution.
 
 The system does not promise confidentiality from activations or robustness to malicious participants. Authenticated identities prevent counting the same registered worker repeatedly but do not solve arbitrary identity creation or poisoned predictions. Tests with deliberately corrupted responses must be reported separately from ordinary omissions. The first network experiments use controlled workers and the authenticated transport profile below; open participation requires a further security design.
 
@@ -143,6 +149,38 @@ Availability tests enumerate all 15 nonempty subsets, rather than evaluating onl
 
 Before running the comparison, set provisional decision thresholds: deterministic protocol correctness; finite predictions for every nonempty subset; successful interruption and restart; and a replacement branch that reaches within 0.1 nat/token of the original branch on the held-out set under a stated adaptation budget. A 0.2 nat/token loss increase relative to the full ensemble is a provisional target for the average two-worker subset, not a literature-derived guarantee. Report full curves and worst cases even if a threshold is met. Failure to meet a quality threshold is a research finding, not evidence that continued token generation alone establishes resilience.
 
+## Scaling Independent Workers
+
+### Capacity, width, and shared constraints
+
+Adding workers expands total model capacity; it does not leave the system at 100M parameters. The implemented shared context contains 60,344,832 parameters, including the tied vocabulary embedding, and decoder normalization adds 512 unique parameters. Each worker contributes 9,438,720. For K workers with unchanged dimensions, the unique parameter count is:
+
+$$
+P(K)=60{,}345{,}344+9{,}438{,}720K.
+$$
+
+**Table 3.** Worker expansion with the existing shared interface; counts include all unique parameters.
+
+| Workers | Total parameters (millions) |
+| --- | --- |
+| 4 | 98.100 |
+| 8 | 135.855 |
+| 16 | 211.365 |
+| 32 | 362.384 |
+| 64 | 664.423 |
+
+This is capacity distributed across parallel predictions, not additional serial reasoning depth. All workers receive the same contextual vector and cannot consult one another. They may learn complementary mappings or specialized knowledge, but cannot reliably recover distinctions the frozen context mapping has discarded. A width of 512 is therefore a possible shared bottleneck, not a theorem establishing a fixed capability ceiling. Increasing it to 768 or 1024 would be a separate architectural experiment requiring compatible workers and shared retraining, rather than a drop-in worker addition.
+
+Equal probability averaging can dilute specialization. If one worker assigns a candidate probability 0.8 and seven others assign 0.1, the average is 0.1875; whether that token wins still depends on competing tokens. Duplicating an identical worker changes its voting weight but adds no information. More workers can improve coverage or calibration only if their learned predictions combine usefully. Factual accuracy, reasoning-task performance and robustness must be measured separately instead of being collapsed into an undefined intelligence score.
+
+### Incremental growth and controlled comparisons
+
+The proposed growth experiment freezes the shared context and decoder at a recorded checkpoint, initializes additional workers from an existing worker or a fresh initialization control, and trains them on new streams. Existing workers need not change. The current four-worker workflows, service registration, exports and desktop controls would need extension before arbitrary worker counts are supported. CAA bases are tied to the complete model artifact and must be recalibrated after expansion. Replacement compatibility alone does not demonstrate that adding workers improves the ensemble.
+
+Compare 4, 8, 16 and 32 workers, with 64 contingent on earlier results. Within each count, compare random partitions against domain-specialized streams with recorded overlap. Compare equal probability averaging with calibrated weights and a learned router trained on a separate split. Controls spend the same additional token and measured-FLOP budgets on continued training of the original four workers and on a larger jointly trained backbone; parameter-matched and compute-matched comparisons are separate. Report both total and active parameters, since evaluating every available worker is not sparse activation.
+
+Measure held-out NLL, factual and reasoning tasks with fixed prompts, calibration, individual-worker strength, ensemble diversity, latency and quality under worker loss. Keep test documents and near duplicates outside all training and routing-calibration streams. Exhaustive evaluation is practical for four workers but grows as two to the power K minus one; larger experiments use reproducible stratified samples of subsets at each availability level, with uncertainty intervals. The central test is whether quality gains persist at matched resource budgets and whether useful gains survive missing specialists.
+
 ## Compute Plan and ARC Allocation
 
 Training starts on one A100 80 GB with all components resident on the device. Separate files and parameter groups preserve modularity without introducing network overhead into every optimization step. BF16, sufficiently large token batches, and an efficient attention implementation are initial engineering choices. FlashAttention shows why memory traffic, rather than operation count alone, affects attention runtime [11]. Performance must be measured independently for warm-up and frozen-interface training.
@@ -159,7 +197,7 @@ $$
 
 An illustrative allocation S = 40M, B = 10M and H = 20M produces 0.96 exaFLOPs for warm-up and 1.98 for independent training, or 2.94 exaFLOPs total. This sizing example assumes the input embedding is tied to the 20M vocabulary head, so it is not counted twice. The completed architecture must reconcile all matrix and non-matrix parameters in its manifest. It is not a precise application of the usual 6ND rule, since shared matrices are reused and some gradients are omitted. No data-dependent routing or structured sparsity benefit is assumed.
 
-**Table 3.** Conditional arithmetic costs for the 2.94-exaFLOP example, excluding omitted work and operational overhead.
+**Table 4.** Conditional arithmetic costs for the 2.94-exaFLOP example, excluding omitted work and operational overhead.
 
 | Effective rate | GPU hours | SUs at 116/hour |
 | --- | --- | --- |
@@ -171,16 +209,42 @@ A 24–48-hour single-A100 run is a plausible target if measured rates and omitt
 
 ### Observed Single-A100 Throughput
 
-ARC job 9245866 completed on one A100-SXM4-80GB with eight CPU cores and 64 GB host RAM. The 98,100,224-parameter implementation used BF16, sequence length 1024 and accumulation one. Batch sizes 8, 16, 32, 64 and 128 were attempted separately for shared warm-up and worker-only training; batch 128 exhausted memory in both phases. Each successful sweep measured at least 90 seconds after 20 excluded startup steps. Batch 32 then received a five-minute confirmation for each phase. Table 4 reports these confirmations; memory is peak PyTorch allocated memory, not total device use.
+ARC job 9245866 completed on one A100-SXM4-80GB with eight CPU cores and 64 GB host RAM. The 98,100,224-parameter implementation used BF16, sequence length 1024 and accumulation one. Batch sizes 8, 16, 32, 64 and 128 were attempted separately for shared warm-up and worker-only training; batch 128 exhausted memory in both phases. Each successful sweep measured at least 90 seconds after 20 excluded startup steps. Batch 32 then received a five-minute confirmation for each phase. The confirmation measurements are reported below; memory is peak PyTorch allocated memory, not total device use.
 
-**Table 4.** Observed five-minute confirmation runs on one A100 80GB; input-token rates exclude startup and checkpoint/export I/O.
+**Table 5.** Observed five-minute confirmation runs on one A100 80GB; input-token rates exclude startup and checkpoint/export I/O.
 
 | Phase | Batch | Tokens/s | Allocated GiB |
 | --- | --- | --- | --- |
 | Shared warm-up | 32 | 38,590 | 33.8 |
 | Independent worker 0 | 32 | 227,011 | 25.1 |
 
-Batch 64 yielded only a small speed gain while roughly doubling activation memory, so batch 32 is the recommended throughput starting point for both phases. The allocation lasted 1547 seconds and consumed approximately 49.85 SUs at its observed 116 SU/hour billing weight. Applying the confirmed step rates to 1B shared tokens and 9B total worker tokens gives 18.2 GPU-hours before operational overhead. This assumes sequential worker training at the measured worker-0 rate. The small corpus was reused repeatedly, and these runs do not compare convergence or language quality. Gradient accumulation and the effective optimization batch remain separate experimental choices. A previous short GPU test verified checkpoint interruption and resume; full pretraining has not begun.
+Batch 64 yielded only a small speed gain while roughly doubling activation memory, so batch 32 is the recommended throughput starting point for both phases. The allocation lasted 1547 seconds and consumed approximately 49.85 SUs at its observed 116 SU/hour billing weight. Applying the confirmed step rates to 1B shared tokens and 9B total worker tokens gives 18.2 GPU-hours before operational overhead. This assumes sequential worker training at the measured worker-0 rate. The small corpus was reused repeatedly, and these runs do not compare convergence or language quality. Gradient accumulation and the effective optimization batch remain separate experimental choices. A previous short GPU test verified checkpoint interruption and resume; these throughput measurements do not establish full-pretraining quality.
+
+### Conditional larger-model budgets
+
+Larger configurations remain proposals rather than measured implementations. A transparent extrapolation uses the 18.2-hour baseline for 98.1M parameters and 10B training-token presentations, preserving its 10 percent shared and 90 percent independent schedule. Assume approximately proportional shared and worker sizing, unchanged sequence length, runtime proportional to parameters times tokens, and multi-GPU efficiency eta relative to ideal linear speedup. Then, for N unique parameters, D total token presentations and G A100 GPUs:
+
+$$
+t(N,D,G,\eta)\approx18.2\,\mathrm{hours}\,\frac{N}{98.1\times10^6}\frac{D}{10^{10}}\frac{1}{G\eta}.
+$$
+
+**Table 6.** Illustrative scaling of measured small-model runtime, not benchmark forecasts. Eight-GPU ranges assume 50–80 percent parallel efficiency.
+
+| Parameters / tokens | One A100, days | Eight A100s, days |
+| --- | --- | --- |
+| 1B / 80B | 61.8 | 9.7–15.5 |
+| 4B / 10B | 30.9 | 4.8–7.7 |
+| 4B / 80B | 247.4 | 38.7–61.8 |
+
+These figures are scenarios, not confidence intervals. Matrix shapes, attention cost, repeated vocabulary projections, checkpointing, optimizer state, activation recomputation, data loading and communication can change the scaling substantially. The worker-count experiment above does not preserve shared-to-worker proportions and therefore must not use this formula as its cost model. A 4B model trained on 10B tokens is also not quality-equivalent to a 4B/80B run. Compute-optimal dense-model ratios do not determine the best budget for a partly frozen ensemble [10].
+
+At the stated A100 billing rates, eight GPUs plus 64 CPU cores and 512 GB host RAM cost approximately 928 SU/hour [14]. The 1B/80B scenario therefore uses roughly 216,000–345,000 SUs, excluding preparation, evaluation, recovery and other workloads. Queue time affects completion dates even when it is not training time. Actual reservations, QoS limits and billing weights must be checked at submission; a monthly allocation is not a guarantee of immediate simultaneous GPU access.
+
+ARC also lists H200 141 GB and B200 180 GB hardware for larger training workloads [15]. Their peak arithmetic rates do not predict ROGUE throughput. If a measured eight-H200 implementation were 1.5 times faster than the eight-A100 scenario, the 1B/80B arithmetic would become about 6.5–10.3 days; at twice the speed, about 4.8–7.7 days. These conditional multipliers are not observed H200 performance. Benchmark both phases on the intended software stack before selecting hardware or asserting a two-week schedule.
+
+The present trainer is single-GPU. Multi-GPU warm-up requires implemented and tested data or parameter sharding, synchronized updates and restart handling. The independent phase can assign separate workers to separate GPU groups, with no gradient synchronization between workers; a four-worker design does not automatically use eight GPUs efficiently. Parallel training changes global batch and scheduling and must preserve the intended optimization budget. None of these future configurations changes the current one-A100 baseline.
+
+For a future 80B-token study, the FineWeb 100BT sample is a candidate source [12]. Select and pin documents before tokenization, preserve global train/calibration/test separation, and record overlap rather than treating repeated presentations as new data. With four workers and an 8B shared plus 72B independent schedule, each worker receives 18B independent token presentations, or 26B including warm-up, not 80B individually. Corpus selection and preparation at that scale require a separate validated pipeline and storage budget.
 
 ## Persistence and Staged Execution
 
@@ -257,6 +321,16 @@ Codex assisted with research-design discussion, literature discovery, drafting, 
 23. Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and Alexander Turner. 2024. [Steering Llama 2 via Contrastive Activation Addition](https://aclanthology.org/2024.acl-long.828/). Proceedings of ACL 2024, 15504–15522; DOI: 10.18653/v1/2024.acl-long.828.
 
 24. William Taggart. 2026. [AFFECTOR-ARC: Activation-Steering Research Software](https://huggingface.co/will-taggart/AFFECTOR-ARC). Project documentation and engine source; accessed December 3, 2026.
+
+25. Margaret Li, Suchin Gururangan, Tim Dettmers, Mike Lewis, Tim Althoff, Noah A. Smith, and Luke Zettlemoyer. 2022. [Branch-Train-Merge: Embarrassingly Parallel Training of Expert Language Models](https://arxiv.org/abs/2208.03306). arXiv:2208.03306.
+
+26. Sainbayar Sukhbaatar, Olga Golovneva, Vasu Sharma, Hu Xu, Xi Victoria Lin, Baptiste Rozière, Jacob Kahn, Daniel Li, Wen-tau Yih, Jason Weston, and Xian Li. 2024. [Branch-Train-MiX: Mixing Expert LLMs into a Mixture-of-Experts LLM](https://arxiv.org/abs/2403.07816). arXiv:2403.07816.
+
+27. Jonas Pfeiffer, Aishwarya Kamath, Andreas Rücklé, Kyunghyun Cho, and Iryna Gurevych. 2021. [AdapterFusion: Non-Destructive Task Composition for Transfer Learning](https://aclanthology.org/2021.eacl-main.39/). Proceedings of EACL, 487–503; DOI: 10.18653/v1/2021.eacl-main.39.
+
+28. Aran Komatsuzaki, Joan Puigcerver, James Lee-Thorp, Carlos Riquelme, Basil Mustafa, Joshua Ainslie, Yi Tay, Mostafa Dehghani, and Neil Houlsby. 2023. [Sparse Upcycling: Training Mixture-of-Experts from Dense Checkpoints](https://arxiv.org/abs/2212.05055). International Conference on Learning Representations; arXiv:2212.05055v2.
+
+29. Sasha Doubov, Nikhil Sardana, and Vitaliy Chiley. 2024. [Sparse Upcycling: Inference Inefficient Finetuning](https://proceedings.mlr.press/v262/doubov24a.html). Proceedings of the 4th NeurIPS Efficient Natural Language and Speech Processing Workshop, PMLR 262:194–205.
 
 ## Suggested Citation
 
