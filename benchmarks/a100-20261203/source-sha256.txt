@@ -1,0 +1,2 @@
+28848dbbdfebc1bd2d62ea0b5acd257f9143923cfe2fe80a7a9c4a50c3797dba  scripts/benchmark_arc.py
+e5bbff709a007047c23c0a3fa87af47f654b9b71b9460291e761c03c7dbf42d5  benchmarks/a100-20261203/benchmark.sbatch

@@ -1,0 +1,766 @@
+
+ROGUE_STAGE=setup
+Fri Dec  4 04:38:05 AM UTC 2026
+tc-dgx002
+JobId=9245383 JobName=rogue-a100-bench
+   UserId=wtaggart(1861112) GroupId=wtaggart(1861112) MCS_label=N/A
+   Priority=2002 Nice=0 Account=will_taggart_mcll QOS=tc_a100_normal_base
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:02 TimeLimit=01:00:00 TimeMin=N/A
+   SubmitTime=2026-12-03T23:38:01 EligibleTime=2026-12-03T23:38:01
+   AccrueTime=2026-12-03T23:38:03
+   StartTime=2026-12-03T23:38:03 EndTime=2026-12-04T00:38:03 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-03T23:38:03 Scheduler=Main
+   Partition=a100_normal_q AllocNode:Sid=tinkercliffs1:882844
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=tc-dgx002
+   BatchHost=tc-dgx002
+   NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=64G,node=1,billing=116,gres/gpu=1
+   AllocTRES=cpu=8,mem=64G,node=1,billing=116,gres/gpu=1,gres/gpu:a100=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/projects/will_taggart_mcll/rogue/benchmarks/benchmark.sbatch
+   SubmitLine=sbatch --parsable /projects/will_taggart_mcll/rogue/benchmarks/benchmark.sbatch
+   WorkDir=/home/wtaggart
+   StdErr=
+   StdIn=/dev/null
+   StdOut=/projects/will_taggart_mcll/rogue/benchmarks/rogue-9245383.out
+   TresPerNode=gres/gpu:1
+   TresPerTask=cpu=8
+
+Using existing source checkout; no automatic overwrite or pull.
+Requirement already satisfied: pip in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (24.0)
+Collecting pip
+  Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 11.4 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-26.3
+Looking in indexes: https://download.pytorch.org/whl/cu124
+Collecting torch==2.6.0
+  Downloading torch-2.6.0%2Bcu124-cp312-cp312-linux_x86_64.whl.metadata (28 kB)
+Collecting filelock (from torch==2.6.0)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.6.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting networkx (from torch==2.6.0)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.6.0)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.6.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.4.127 (from torch==2.6.0)
+  Downloading nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (24.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.6/24.6 MB 103.9 MB/s  0:00:00
+Collecting nvidia-cuda-runtime-cu12==12.4.127 (from torch==2.6.0)
+  Downloading nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (883 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 883.7/883.7 kB 137.6 MB/s  0:00:00
+Collecting nvidia-cuda-cupti-cu12==12.4.127 (from torch==2.6.0)
+  Downloading nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (13.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.8/13.8 MB 112.8 MB/s  0:00:00
+Collecting nvidia-cudnn-cu12==9.1.0.70 (from torch==2.6.0)
+  Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl (664.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 664.8/664.8 MB 86.0 MB/s  0:00:06
+Collecting nvidia-cublas-cu12==12.4.5.8 (from torch==2.6.0)
+  Downloading nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl (363.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 363.4/363.4 MB 104.8 MB/s  0:00:03
+Collecting nvidia-cufft-cu12==11.2.1.3 (from torch==2.6.0)
+  Downloading nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl (211.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.5/211.5 MB 99.1 MB/s  0:00:02
+Collecting nvidia-curand-cu12==10.3.5.147 (from torch==2.6.0)
+  Downloading nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl (56.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 115.9 MB/s  0:00:00
+Collecting nvidia-cusolver-cu12==11.6.1.9 (from torch==2.6.0)
+  Downloading nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl (127.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 MB 102.3 MB/s  0:00:01
+Collecting nvidia-cusparse-cu12==12.3.1.170 (from torch==2.6.0)
+  Downloading nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl (207.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 207.5/207.5 MB 116.1 MB/s  0:00:01
+Collecting nvidia-cusparselt-cu12==0.6.2 (from torch==2.6.0)
+  Downloading nvidia_cusparselt_cu12-0.6.2-py3-none-manylinux2014_x86_64.whl (150.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 150.1/150.1 MB 116.2 MB/s  0:00:01
+Collecting nvidia-nccl-cu12==2.21.5 (from torch==2.6.0)
+  Downloading nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl (188.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.7/188.7 MB 116.2 MB/s  0:00:01
+Collecting nvidia-nvtx-cu12==12.4.127 (from torch==2.6.0)
+  Downloading nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (99 kB)
+Collecting nvidia-nvjitlink-cu12==12.4.127 (from torch==2.6.0)
+  Downloading nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (21.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.1/21.1 MB 116.1 MB/s  0:00:00
+Collecting triton==3.2.0 (from torch==2.6.0)
+  Downloading triton-3.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.4 kB)
+Collecting setuptools (from torch==2.6.0)
+  Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy==1.13.1 (from torch==2.6.0)
+  Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.6.0)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.6.0)
+  Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.6.0%2Bcu124-cp312-cp312-linux_x86_64.whl (768.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 768.4/768.4 MB 79.7 MB/s  0:00:07
+Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 36.8 MB/s  0:00:00
+Downloading triton-3.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (166.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 166.7/166.7 MB 95.4 MB/s  0:00:01
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 6.2 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 33.6 MB/s  0:00:00
+Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 20.2 MB/s  0:00:00
+Installing collected packages: triton, nvidia-cusparselt-cu12, mpmath, typing-extensions, sympy, setuptools, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, networkx, MarkupSafe, fsspec, filelock, nvidia-cusparse-cu12, nvidia-cudnn-cu12, jinja2, nvidia-cusolver-cu12, torch
+
+Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 nvidia-cublas-cu12-12.4.5.8 nvidia-cuda-cupti-cu12-12.4.127 nvidia-cuda-nvrtc-cu12-12.4.127 nvidia-cuda-runtime-cu12-12.4.127 nvidia-cudnn-cu12-9.1.0.70 nvidia-cufft-cu12-11.2.1.3 nvidia-curand-cu12-10.3.5.147 nvidia-cusolver-cu12-11.6.1.9 nvidia-cusparse-cu12-12.3.1.170 nvidia-cusparselt-cu12-0.6.2 nvidia-nccl-cu12-2.21.5 nvidia-nvjitlink-cu12-12.4.127 nvidia-nvtx-cu12-12.4.127 setuptools-78.1.0 sympy-1.13.1 torch-2.6.0+cu124 triton-3.2.0 typing-extensions-4.16.0
+Obtaining file:///projects/will_taggart_mcll/rogue/source
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: torch<3,>=2.6 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from rogue-lm==0.1.0) (2.6.0+cu124)
+Collecting numpy<3,>=1.26 (from rogue-lm==0.1.0)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting transformers<5,>=4.48 (from rogue-lm==0.1.0)
+  Downloading transformers-4.57.6-py3-none-any.whl.metadata (43 kB)
+Collecting safetensors<1,>=0.5 (from rogue-lm==0.1.0)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting huggingface-hub<1,>=0.28 (from rogue-lm==0.1.0)
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Collecting datasets<5,>=3.2 (from rogue-lm==0.1.0)
+  Downloading datasets-4.8.5-py3-none-any.whl.metadata (19 kB)
+Collecting pyarrow>=18 (from rogue-lm==0.1.0)
+  Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting pytest<10,>=8 (from rogue-lm==0.1.0)
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Requirement already satisfied: filelock in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from datasets<5,>=3.2->rogue-lm==0.1.0) (4.2.4)
+Collecting dill<0.4.2,>=0.3.0 (from datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting pandas (from datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting requests>=2.32.2 (from datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting httpx<1.0.0 (from datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting tqdm>=4.66.3 (from datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting xxhash (from datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting multiprocess<0.70.20 (from datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading multiprocess-0.70.19-py312-none-any.whl.metadata (7.5 kB)
+Collecting fsspec<=2026.2.0,>=2023.1.0 (from fsspec[http]<=2026.2.0,>=2023.1.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading fsspec-2026.2.0-py3-none-any.whl.metadata (10 kB)
+Collecting packaging (from datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting aiohttp!=4.0.0a0,!=4.0.0a1 (from fsspec[http]<=2026.2.0,>=2023.1.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting anyio (from httpx<1.0.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi (from httpx<1.0.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx<1.0.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx<1.0.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx<1.0.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub<1,>=0.28->rogue-lm==0.1.0)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from huggingface-hub<1,>=0.28->rogue-lm==0.1.0) (4.16.0)
+Collecting iniconfig>=2 (from pytest<10,>=8->rogue-lm==0.1.0)
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.6 (from pytest<10,>=8->rogue-lm==0.1.0)
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest<10,>=8->rogue-lm==0.1.0)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: networkx in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (3.7)
+Requirement already satisfied: jinja2 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (12.3.1.170)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.6.2 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (0.6.2)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (12.4.127)
+Requirement already satisfied: triton==3.2.0 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (3.2.0)
+Requirement already satisfied: setuptools in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (78.1.0)
+Requirement already satisfied: sympy==1.13.1 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from torch<3,>=2.6->rogue-lm==0.1.0) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from sympy==1.13.1->torch<3,>=2.6->rogue-lm==0.1.0) (1.3.0)
+Collecting regex!=2019.12.17 (from transformers<5,>=4.48->rogue-lm==0.1.0)
+  Downloading regex-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers<5,>=4.48->rogue-lm==0.1.0)
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.2.0,>=2023.1.0->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.32.2->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests>=2.32.2->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in /projects/will_taggart_mcll/rogue/venv/lib/python3.12/site-packages (from jinja2->torch<3,>=2.6->rogue-lm==0.1.0) (3.0.3)
+Collecting python-dateutil>=2.9.0 (from pandas->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas->datasets<5,>=3.2->rogue-lm==0.1.0)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading datasets-4.8.5-py3-none-any.whl (528 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 529.0/529.0 kB 7.0 MB/s  0:00:00
+Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Downloading fsspec-2026.2.0-py3-none-any.whl (202 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 6.9 MB/s  0:00:00
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 31.6 MB/s  0:00:00
+Downloading multiprocess-0.70.19-py312-none-any.whl (150 kB)
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 39.9 MB/s  0:00:00
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading transformers-4.57.6-py3-none-any.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 71.4 MB/s  0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 45.3 MB/s  0:00:00
+Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 35.6 MB/s  0:00:00
+Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 83.5 MB/s  0:00:00
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 21.4 MB/s  0:00:00
+Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 11.4 MB/s  0:00:00
+Downloading regex-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (821 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 821.9/821.9 kB 10.7 MB/s  0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 71.2 MB/s  0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (472 kB)
+Building wheels for collected packages: rogue-lm
+  Building editable for rogue-lm (pyproject.toml): started
+  Building editable for rogue-lm (pyproject.toml): finished with status 'done'
+  /localscratch-nvme/9245383/pip-build-env-3rxkc7sd/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for rogue-lm: filename=rogue_lm-0.1.0-0.editable-py3-none-any.whl size=3990 sha256=1c5c85457883985d0b0da0f0bfccac5e2d5ca36cb1317294353dc5611345650d
+  Stored in directory: /localscratch-nvme/9245383/pip-ephem-wheel-cache-jb6fqtlm/wheels/dc/7d/d2/8e129a80a9c73e100c4ef28eceebcbd99697065bc29b7bf371
+Successfully built rogue-lm
+Installing collected packages: xxhash, urllib3, tzdata, tqdm, safetensors, regex, pyyaml, pygments, pyarrow, propcache, pluggy, packaging, numpy, multidict, iniconfig, idna, hf-xet, h11, fsspec, frozenlist, dill, charset_normalizer, certifi, attrs, aiohappyeyeballs, yarl, requests, python-dateutil, pytest, multiprocess, httpcore, anyio, aiosignal, pandas, huggingface-hub, httpx, aiohttp, tokenizers, transformers, datasets, rogue-lm
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.9.0
+    Uninstalling fsspec-2026.9.0:
+      Successfully uninstalled fsspec-2026.9.0
+
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 datasets-4.8.5 dill-0.4.1 frozenlist-1.8.0 fsspec-2026.2.0 h11-0.16.0 hf-xet-1.8.0 httpcore-1.0.9 httpx-0.29.0 huggingface-hub-0.36.2 idna-3.21 iniconfig-2.3.1 multidict-7.2.1 multiprocess-0.70.19 numpy-2.5.5 packaging-26.4 pandas-3.1.2 pluggy-1.7.0 propcache-0.5.4 pyarrow-26.0.1 pygments-2.21.0 pytest-9.2.0 python-dateutil-4.0.0 pyyaml-6.0.4 regex-2026.12.2 requests-2.34.2 rogue-lm-0.1.0 safetensors-0.8.0 tokenizers-0.22.2 tqdm-4.70.1 transformers-4.57.6 tzdata-2026.6 urllib3-2.8.0 xxhash-4.1.0 yarl-1.25.1
+No broken requirements found.
+2.6.0+cu124 12.4 OpenSSL 3.5.5 27 Jan 2026
+CUDA available: True
+
+ROGUE_STAGE=tests
+............                                                             [100%]
+12 passed in 33.34s
+
+ROGUE_STAGE=prepare_10M_tokens
+Token indices sequence length is longer than the specified maximum sequence length for this model (1048 > 1024). Running this sequence through the model will result in indexing errors
+{
+  "format": 1,
+  "dtype": "<u2",
+  "seed": 42,
+  "validation_fraction": 0.01,
+  "warmup_fraction": 0.1,
+  "overlap_fraction": 0.0,
+  "source": "HuggingFaceFW/fineweb:sample-10BT",
+  "source_revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+  "tokenizer": "openai-community/gpt2",
+  "tokenizer_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "unique_source_tokens_processed": 9999951,
+  "tokens": {
+    "validation": 88121,
+    "warmup": 979487,
+    "branch-0": 2315641,
+    "branch-1": 2035295,
+    "branch-2": 2338683,
+    "branch-3": 2242724
+  },
+  "documents": {
+    "validation": 147,
+    "warmup": 1473,
+    "branch-0": 3175,
+    "branch-1": 2977,
+    "branch-2": 3338,
+    "branch-3": 3169
+  },
+  "sha256": {
+    "validation": "20cb42a8c7c9cb07f3e69e0b253e4a6e9c13cc624a6958c852b85f13de0b0be4",
+    "warmup": "c1b78becf1d7fe471cc5f60d3c60d9af2e94a5bbf6f191c840386c8a218cefca",
+    "branch-0": "ca032e337f66b34622f6de02e86bcb4f0b0619880a624b68ca5412bb8798ef09",
+    "branch-1": "0df02c5d49a6e732692656345dd8a8567175c53f91075e9367c6a6e3bd757c3e",
+    "branch-2": "89f76a9030287e3932243b99b76d75f1e431de94d85307c85b66b9635fe904e1",
+    "branch-3": "4f72b6149e9a2a2e0bdb84444df88313c9f26786c9c52d0bd3c96befcd51f32c"
+  }
+}
+
+ROGUE_STAGE=benchmark
+{"phase": "warmup-b1", "segment": "initial", "step": 1, "loss": 10.982800245285034, "lr": 7.5e-05, "tokens": 256, "tokens_per_second": 175.0377931136284, "seconds": 1.4625412914901972, "branch": null, "elapsed": 1.4633623380213976, "peak_gpu_bytes": 1995825152}
+{"phase": "warmup-b1", "segment": "initial", "step": 2, "loss": 10.749743461608887, "lr": 0.00014979192002698613, "tokens": 256, "tokens_per_second": 3174.049670930019, "seconds": 0.08065406233072281, "branch": null, "elapsed": 1.5442986283451319, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 3, "loss": 10.636447191238403, "lr": 0.0002237534444852577, "tokens": 256, "tokens_per_second": 3388.969925350613, "seconds": 0.07553917728364468, "branch": null, "elapsed": 1.620039226487279, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 4, "loss": 10.44028091430664, "lr": 0.0002962699392536863, "tokens": 256, "tokens_per_second": 3408.22441444007, "seconds": 0.07511242479085922, "branch": null, "elapsed": 1.695341844111681, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 5, "loss": 10.261656999588013, "lr": 0.0002933926296998457, "tokens": 256, "tokens_per_second": 3408.7607622259407, "seconds": 0.07510060630738735, "branch": null, "elapsed": 1.7706308662891388, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 6, "loss": 10.181527614593506, "lr": 0.0002897237368890237, "tokens": 256, "tokens_per_second": 3418.51080168345, "seconds": 0.07488640956580639, "branch": null, "elapsed": 1.8457092083990574, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 7, "loss": 9.997838735580444, "lr": 0.00028528588076542964, "tokens": 256, "tokens_per_second": 3365.82178048577, "seconds": 0.07605869136750698, "branch": null, "elapsed": 1.921962371096015, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 8, "loss": 9.838742733001709, "lr": 0.0002801064221878024, "tokens": 256, "tokens_per_second": 3412.274735691936, "seconds": 0.07502326741814613, "branch": null, "elapsed": 1.9971698392182589, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 9, "loss": 9.868670463562012, "lr": 0.00027421729424061787, "tokens": 256, "tokens_per_second": 3412.4948484939073, "seconds": 0.07501842826604843, "branch": null, "elapsed": 2.0723701119422913, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 10, "loss": 9.806464672088623, "lr": 0.00026765480535600414, "tokens": 256, "tokens_per_second": 3419.475806390015, "seconds": 0.07486527599394321, "branch": null, "elapsed": 2.147421784698963, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 11, "loss": 9.51632571220398, "lr": 0.0002604594154601839, "tokens": 256, "tokens_per_second": 3423.707548580324, "seconds": 0.07477274164557457, "branch": null, "elapsed": 2.2223736960440874, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 12, "loss": 9.323952674865723, "lr": 0.0002526754865245748, "tokens": 256, "tokens_per_second": 3409.8644196918094, "seconds": 0.07507629878818989, "branch": null, "elapsed": 2.2976326402276754, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 13, "loss": 9.391701221466064, "lr": 0.00024435100905948387, "tokens": 256, "tokens_per_second": 3426.02944373661, "seconds": 0.07472206652164459, "branch": null, "elapsed": 2.372550008818507, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 14, "loss": 9.758069276809692, "lr": 0.00023553730623665308, "tokens": 256, "tokens_per_second": 3408.53394555143, "seconds": 0.07510560378432274, "branch": null, "elapsed": 2.447845472022891, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 15, "loss": 9.064729452133179, "lr": 0.0002262887174648388, "tokens": 256, "tokens_per_second": 3441.382227073513, "seconds": 0.07438871450722218, "branch": null, "elapsed": 2.5224231239408255, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 16, "loss": 9.138218402862549, "lr": 0.00021666226336928708, "tokens": 256, "tokens_per_second": 3419.285756220335, "seconds": 0.0748694371432066, "branch": null, "elapsed": 2.5974807497113943, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 17, "loss": 8.968745708465576, "lr": 0.00020671729424061788, "tokens": 256, "tokens_per_second": 1803.504124339854, "seconds": 0.14194589108228683, "branch": null, "elapsed": 2.739614177495241, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 18, "loss": 9.0488121509552, "lr": 0.00019651512412054723, "tokens": 256, "tokens_per_second": 3200.425183635224, "seconds": 0.0799893718212843, "branch": null, "elapsed": 2.819843515753746, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 19, "loss": 8.656027793884277, "lr": 0.00018611865278043117, "tokens": 256, "tokens_per_second": 3392.0705224334333, "seconds": 0.07547012902796268, "branch": null, "elapsed": 2.895554356276989, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 20, "loss": 8.803141117095947, "lr": 0.0001755919779232591, "tokens": 256, "tokens_per_second": 3395.754688062324, "seconds": 0.07538824900984764, "branch": null, "elapsed": 2.9711301922798157, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 21, "loss": 8.902292490005493, "lr": 0.000165, "tokens": 256, "tokens_per_second": 3318.544966119629, "seconds": 0.07714224234223366, "branch": null, "elapsed": 7.01464306563139, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 22, "loss": 9.026477575302124, "lr": 0.00015440802207674096, "tokens": 256, "tokens_per_second": 3385.1978994273295, "seconds": 0.07562334835529327, "branch": null, "elapsed": 7.090498503297567, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 23, "loss": 8.512168407440186, "lr": 0.00014388134721956885, "tokens": 256, "tokens_per_second": 3392.697436474688, "seconds": 0.07545618340373039, "branch": null, "elapsed": 7.16614805161953, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 24, "loss": 8.746846437454224, "lr": 0.00013348487587945277, "tokens": 256, "tokens_per_second": 3384.349977547484, "seconds": 0.07564229518175125, "branch": null, "elapsed": 7.241971079260111, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 25, "loss": 8.59856653213501, "lr": 0.00012328270575938212, "tokens": 256, "tokens_per_second": 3390.668403723132, "seconds": 0.07550133764743805, "branch": null, "elapsed": 7.317656924948096, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 26, "loss": 8.686403274536133, "lr": 0.00011333773663071288, "tokens": 256, "tokens_per_second": 3402.738187037296, "seconds": 0.07523352839052677, "branch": null, "elapsed": 7.393086196854711, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 27, "loss": 8.619050979614258, "lr": 0.00010371128253516118, "tokens": 256, "tokens_per_second": 3415.337428837173, "seconds": 0.07495599053800106, "branch": null, "elapsed": 7.468229282647371, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 28, "loss": 8.831351280212402, "lr": 9.446269376334689e-05, "tokens": 256, "tokens_per_second": 3415.856067096434, "seconds": 0.07494460977613926, "branch": null, "elapsed": 7.54336217045784, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 29, "loss": 8.989470958709717, "lr": 8.564899094051614e-05, "tokens": 256, "tokens_per_second": 3399.900720164024, "seconds": 0.0752963162958622, "branch": null, "elapsed": 7.618852997198701, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 30, "loss": 8.86979079246521, "lr": 7.73245134754252e-05, "tokens": 256, "tokens_per_second": 3390.801661831127, "seconds": 0.07549837045371532, "branch": null, "elapsed": 7.694536950439215, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 31, "loss": 8.462189435958862, "lr": 6.954058453981609e-05, "tokens": 256, "tokens_per_second": 3426.1741222667865, "seconds": 0.0747189112007618, "branch": null, "elapsed": 7.769444370642304, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 32, "loss": 8.071688175201416, "lr": 6.234519464399583e-05, "tokens": 256, "tokens_per_second": 3396.124560241269, "seconds": 0.07538003847002983, "branch": null, "elapsed": 7.845008436590433, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 33, "loss": 9.311876773834229, "lr": 5.578270575938211e-05, "tokens": 256, "tokens_per_second": 3418.661308600583, "seconds": 0.07488311268389225, "branch": null, "elapsed": 7.920075448229909, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 34, "loss": 9.055355548858643, "lr": 4.9893577812197555e-05, "tokens": 256, "tokens_per_second": 3394.482315696718, "seconds": 0.07541650719940662, "branch": null, "elapsed": 7.995679181069136, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 35, "loss": 9.264738321304321, "lr": 4.471411923457034e-05, "tokens": 256, "tokens_per_second": 3420.050594240804, "seconds": 0.07485269382596016, "branch": null, "elapsed": 8.07071922160685, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 36, "loss": 8.732367992401123, "lr": 4.027626311097629e-05, "tokens": 256, "tokens_per_second": 3418.0466945938592, "seconds": 0.07489657774567604, "branch": null, "elapsed": 8.145803697407246, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 37, "loss": 8.409224033355713, "lr": 3.660737030015427e-05, "tokens": 256, "tokens_per_second": 3413.8816696979256, "seconds": 0.07498795352876186, "branch": null, "elapsed": 8.220983013510704, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 38, "loss": 8.110877752304077, "lr": 3.3730060746313664e-05, "tokens": 256, "tokens_per_second": 3281.578755875352, "seconds": 0.07801123149693012, "branch": null, "elapsed": 8.299183364957571, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 39, "loss": 8.46692156791687, "lr": 3.1662074019656414e-05, "tokens": 256, "tokens_per_second": 3391.748656480715, "seconds": 0.07547729089856148, "branch": null, "elapsed": 8.37491212040186, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b1", "segment": "initial", "step": 40, "loss": 8.579305648803711, "lr": 3.0416159946027724e-05, "tokens": 256, "tokens_per_second": 3413.75083095312, "seconds": 0.07499082759022713, "branch": null, "elapsed": 8.45009352080524, "peak_gpu_bytes": 2114888192}
+{"phase": "warmup-b8", "segment": "initial", "step": 1, "loss": 10.926921606063843, "lr": 2.4999999999999998e-05, "tokens": 2048, "tokens_per_second": 5637.963298841789, "seconds": 0.36325174383819103, "branch": null, "elapsed": 0.36400802806019783, "peak_gpu_bytes": 3138498560}
+{"phase": "warmup-b8", "segment": "initial", "step": 2, "loss": 10.799949884414673, "lr": 4.999228981195003e-05, "tokens": 2048, "tokens_per_second": 22595.682977063087, "seconds": 0.09063678234815598, "branch": null, "elapsed": 0.4549270924180746, "peak_gpu_bytes": 3935289344}
+{"phase": "warmup-b8", "segment": "initial", "step": 3, "loss": 10.583749055862427, "lr": 7.495374679796686e-05, "tokens": 2048, "tokens_per_second": 23267.678847804345, "seconds": 0.08801909349858761, "branch": null, "elapsed": 0.5431546121835709, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 4, "loss": 10.428037643432617, "lr": 9.986128001799075e-05, "tokens": 2048, "tokens_per_second": 23324.641846455434, "seconds": 0.08780413493514061, "branch": null, "elapsed": 0.6311486456543207, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 5, "loss": 10.298070669174194, "lr": 0.00012469185661446539, "tokens": 2048, "tokens_per_second": 23394.316876809382, "seconds": 0.08754262886941433, "branch": null, "elapsed": 0.7188816927373409, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 6, "loss": 10.112313270568848, "lr": 0.0001494225281427322, "tokens": 2048, "tokens_per_second": 23500.90755454173, "seconds": 0.08714557066559792, "branch": null, "elapsed": 0.8062189407646656, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 7, "loss": 10.068637371063232, "lr": 0.0001740304568218671, "tokens": 2048, "tokens_per_second": 23212.534031516185, "seconds": 0.08822819590568542, "branch": null, "elapsed": 0.8946396540850401, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 8, "loss": 9.836128234863281, "lr": 0.00019849294168075592, "tokens": 2048, "tokens_per_second": 23562.128599602107, "seconds": 0.08691914193332195, "branch": null, "elapsed": 0.9817422851920128, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 9, "loss": 9.817643642425537, "lr": 0.00022278744457429782, "tokens": 2048, "tokens_per_second": 23537.98903002161, "seconds": 0.0870082825422287, "branch": null, "elapsed": 1.068935289978981, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 10, "loss": 9.828945875167847, "lr": 0.0002468916160447386, "tokens": 2048, "tokens_per_second": 23461.237607545805, "seconds": 0.08729292266070843, "branch": null, "elapsed": 1.1564127206802368, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 11, "loss": 9.679663181304932, "lr": 0.00027078332100327217, "tokens": 2048, "tokens_per_second": 22716.292983487525, "seconds": 0.09015555493533611, "branch": null, "elapsed": 1.2467740215361118, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 12, "loss": 9.514905452728271, "lr": 0.00029444066420720603, "tokens": 2048, "tokens_per_second": 23245.410327914324, "seconds": 0.08810341358184814, "branch": null, "elapsed": 1.3351150527596474, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 13, "loss": 9.374962568283081, "lr": 0.0002933926296998457, "tokens": 2048, "tokens_per_second": 23501.31744440207, "seconds": 0.08714405074715614, "branch": null, "elapsed": 1.4224705547094345, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 14, "loss": 9.232014179229736, "lr": 0.0002922566012974441, "tokens": 2048, "tokens_per_second": 23559.918233398945, "seconds": 0.08692729659378529, "branch": null, "elapsed": 1.5095873456448317, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 15, "loss": 9.198441505432129, "lr": 0.0002910333575771222, "tokens": 2048, "tokens_per_second": 23528.092690161044, "seconds": 0.08704487979412079, "branch": null, "elapsed": 1.5968200415372849, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 16, "loss": 9.079199314117432, "lr": 0.0002897237368890237, "tokens": 2048, "tokens_per_second": 23441.526530517218, "seconds": 0.08736632391810417, "branch": null, "elapsed": 1.6843694411218166, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 17, "loss": 9.047627449035645, "lr": 0.0002883286367817511, "tokens": 2048, "tokens_per_second": 13311.089111672101, "seconds": 0.1538566816598177, "branch": null, "elapsed": 1.8384178690612316, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 18, "loss": 8.787839412689209, "lr": 0.0002868490133872312, "tokens": 2048, "tokens_per_second": 22992.573085883305, "seconds": 0.08907224051654339, "branch": null, "elapsed": 1.9277219586074352, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 19, "loss": 8.669554471969604, "lr": 0.00028528588076542964, "tokens": 2048, "tokens_per_second": 23349.871276058777, "seconds": 0.08770926296710968, "branch": null, "elapsed": 2.0156687423586845, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "initial", "step": 20, "loss": 8.687637567520142, "lr": 0.0002836403102093653, "tokens": 2048, "tokens_per_second": 23522.801906749497, "seconds": 0.08706445805728436, "branch": null, "elapsed": 2.10291987657547, "peak_gpu_bytes": 3946120192}
+{"phase": "warmup-b8", "segment": "resume", "step": 21, "loss": 8.628777980804443, "lr": 0.0002819134295108992, "tokens": 2048, "tokens_per_second": 3847.7065768805637, "seconds": 0.5322651192545891, "branch": null, "elapsed": 0.5326882507652044, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 22, "loss": 8.415996313095093, "lr": 0.0002801064221878024, "tokens": 2048, "tokens_per_second": 21589.06582961799, "seconds": 0.09486283548176289, "branch": null, "elapsed": 0.6278367191553116, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 23, "loss": 8.260228633880615, "lr": 0.00027822052667263224, "tokens": 2048, "tokens_per_second": 22382.93989296569, "seconds": 0.09149825759232044, "branch": null, "elapsed": 0.7195363976061344, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 24, "loss": 8.248749256134033, "lr": 0.0002762570354639721, "tokens": 2048, "tokens_per_second": 22685.616107190683, "seconds": 0.09027746878564358, "branch": null, "elapsed": 0.809997184202075, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 25, "loss": 8.187319993972778, "lr": 0.00027421729424061787, "tokens": 2048, "tokens_per_second": 22457.945776695706, "seconds": 0.09119266830384731, "branch": null, "elapsed": 0.9013902805745602, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 26, "loss": 8.2725670337677, "lr": 0.0002721027009393167, "tokens": 2048, "tokens_per_second": 22710.670904872997, "seconds": 0.0901778731495142, "branch": null, "elapsed": 0.9917576611042023, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 27, "loss": 8.181517124176025, "lr": 0.00026991470479669107, "tokens": 2048, "tokens_per_second": 22611.575123886265, "seconds": 0.09057307988405228, "branch": null, "elapsed": 1.0825254321098328, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 28, "loss": 8.07374906539917, "lr": 0.00026765480535600414, "tokens": 2048, "tokens_per_second": 22622.33079176518, "seconds": 0.0905300173908472, "branch": null, "elapsed": 1.1732434667646885, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 29, "loss": 7.897068738937378, "lr": 0.0002653245514394482, "tokens": 2048, "tokens_per_second": 22747.127293212543, "seconds": 0.09003334678709507, "branch": null, "elapsed": 1.2634585555642843, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 30, "loss": 8.068418502807617, "lr": 0.0002629255400866588, "tokens": 2048, "tokens_per_second": 22785.506900070683, "seconds": 0.08988169580698013, "branch": null, "elapsed": 1.3535218480974436, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 31, "loss": 7.879901766777039, "lr": 0.0002604594154601839, "tokens": 2048, "tokens_per_second": 22567.974508372292, "seconds": 0.09074806421995163, "branch": null, "elapsed": 1.4444522466510534, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 32, "loss": 8.085033416748047, "lr": 0.0002579278677186568, "tokens": 2048, "tokens_per_second": 22715.792692434665, "seconds": 0.0901575405150652, "branch": null, "elapsed": 1.5347953215241432, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 33, "loss": 8.025861263275146, "lr": 0.00025533263185844587, "tokens": 2048, "tokens_per_second": 22760.28774363083, "seconds": 0.08998128771781921, "branch": null, "elapsed": 1.624972227960825, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 34, "loss": 7.789265751838684, "lr": 0.00025267548652457475, "tokens": 2048, "tokens_per_second": 22582.188495426, "seconds": 0.09069094434380531, "branch": null, "elapsed": 1.7158465813845396, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 35, "loss": 7.805662631988525, "lr": 0.00024995825279172803, "tokens": 2048, "tokens_per_second": 22709.33453402033, "seconds": 0.09018317982554436, "branch": null, "elapsed": 1.806214502081275, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 36, "loss": 7.960490584373474, "lr": 0.00024718279291617725, "tokens": 2048, "tokens_per_second": 22525.53846174018, "seconds": 0.09091902524232864, "branch": null, "elapsed": 1.8973245210945606, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 37, "loss": 7.742722392082214, "lr": 0.00024435100905948387, "tokens": 2048, "tokens_per_second": 22404.074800169277, "seconds": 0.09141194261610508, "branch": null, "elapsed": 1.9889270346611738, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 38, "loss": 8.23341989517212, "lr": 0.0002414648419848524, "tokens": 2048, "tokens_per_second": 22700.757174787996, "seconds": 0.09021725505590439, "branch": null, "elapsed": 2.0793712623417377, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 39, "loss": 7.677796483039856, "lr": 0.00023852626972702863, "tokens": 2048, "tokens_per_second": 22450.997520778594, "seconds": 0.09122089110314846, "branch": null, "elapsed": 2.1707776933908463, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 40, "loss": 7.968646287918091, "lr": 0.00023553730623665308, "tokens": 2048, "tokens_per_second": 22564.845905198974, "seconds": 0.09076064638793468, "branch": null, "elapsed": 2.261723341420293, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 41, "loss": 7.866822361946106, "lr": 0.00023249999999999999, "tokens": 2048, "tokens_per_second": 21452.747273291003, "seconds": 0.0954656284302473, "branch": null, "elapsed": 4.434525780379772, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 42, "loss": 8.03644323348999, "lr": 0.00022941643263504712, "tokens": 2048, "tokens_per_second": 22104.163159526623, "seconds": 0.0926522295922041, "branch": null, "elapsed": 4.527394717559218, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 43, "loss": 7.812569856643677, "lr": 0.0002262887174648388, "tokens": 2048, "tokens_per_second": 22753.080547784917, "seconds": 0.09000978991389275, "branch": null, "elapsed": 4.61758784763515, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 44, "loss": 7.897998809814453, "lr": 0.00022311899806911982, "tokens": 2048, "tokens_per_second": 22130.744191309695, "seconds": 0.09254094585776329, "branch": null, "elapsed": 4.710314115509391, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 45, "loss": 7.881580471992493, "lr": 0.00021990944681523302, "tokens": 2048, "tokens_per_second": 22507.352483233786, "seconds": 0.09099248796701431, "branch": null, "elapsed": 4.80154131539166, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 46, "loss": 7.698861479759216, "lr": 0.00021666226336928708, "tokens": 2048, "tokens_per_second": 22522.765323379037, "seconds": 0.09093021973967552, "branch": null, "elapsed": 4.892663529142737, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 47, "loss": 7.720749020576477, "lr": 0.00021337967318861553, "tokens": 2048, "tokens_per_second": 22416.068821639175, "seconds": 0.09136303141713142, "branch": null, "elapsed": 4.984222339466214, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 48, "loss": 7.6935765743255615, "lr": 0.00021006392599655905, "tokens": 2048, "tokens_per_second": 22782.659472961746, "seconds": 0.08989292941987514, "branch": null, "elapsed": 5.074305118992925, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 49, "loss": 7.910356640815735, "lr": 0.00020671729424061788, "tokens": 2048, "tokens_per_second": 22576.556566293802, "seconds": 0.09071356803178787, "branch": null, "elapsed": 5.165203658863902, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 50, "loss": 7.70065176486969, "lr": 0.00020334207153502957, "tokens": 2048, "tokens_per_second": 22769.088386616233, "seconds": 0.08994650840759277, "branch": null, "elapsed": 5.255336111411452, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 51, "loss": 8.003095865249634, "lr": 0.0001999405710888403, "tokens": 2048, "tokens_per_second": 22671.40816320008, "seconds": 0.09033404476940632, "branch": null, "elapsed": 5.345853615552187, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 52, "loss": 7.595007658004761, "lr": 0.00019651512412054723, "tokens": 2048, "tokens_per_second": 22593.190588674304, "seconds": 0.09064678102731705, "branch": null, "elapsed": 5.436682833358645, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 53, "loss": 7.792195439338684, "lr": 0.00019306807826039747, "tokens": 2048, "tokens_per_second": 22681.113329837102, "seconds": 0.09029539115726948, "branch": null, "elapsed": 5.527170950546861, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 54, "loss": 7.751401305198669, "lr": 0.0001896017959414399, "tokens": 2048, "tokens_per_second": 22718.19250674121, "seconds": 0.09014801681041718, "branch": null, "elapsed": 5.617516651749611, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 55, "loss": 7.821699500083923, "lr": 0.00018611865278043117, "tokens": 2048, "tokens_per_second": 22717.73437668651, "seconds": 0.09014983475208282, "branch": null, "elapsed": 5.7078535836189985, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 56, "loss": 7.720978260040283, "lr": 0.00018262103594970694, "tokens": 2048, "tokens_per_second": 22759.22347418822, "seconds": 0.08998549543321133, "branch": null, "elapsed": 5.798022244125605, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 57, "loss": 7.692491769790649, "lr": 0.0001791113425411332, "tokens": 2048, "tokens_per_second": 22618.280688516636, "seconds": 0.09054622799158096, "branch": null, "elapsed": 5.888753926381469, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 58, "loss": 7.827615976333618, "lr": 0.0001755919779232591, "tokens": 2048, "tokens_per_second": 22716.97915958727, "seconds": 0.09015283174812794, "branch": null, "elapsed": 5.979093752801418, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 59, "loss": 7.667314887046814, "lr": 0.0001720653540927974, "tokens": 2048, "tokens_per_second": 22683.26481854993, "seconds": 0.09028682671487331, "branch": null, "elapsed": 6.069568416103721, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 60, "loss": 7.868558168411255, "lr": 0.00016853388802156284, "tokens": 2048, "tokens_per_second": 22740.115610724693, "seconds": 0.09006110765039921, "branch": null, "elapsed": 6.159814225509763, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 61, "loss": 7.696224212646484, "lr": 0.00016500000000000003, "tokens": 2048, "tokens_per_second": 21535.660419661046, "seconds": 0.09509808197617531, "branch": null, "elapsed": 8.386048903688788, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 62, "loss": 7.83672571182251, "lr": 0.00016146611197843716, "tokens": 2048, "tokens_per_second": 21688.929085112453, "seconds": 0.09442605450749397, "branch": null, "elapsed": 8.48068717122078, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 63, "loss": 7.477659106254578, "lr": 0.0001579346459072026, "tokens": 2048, "tokens_per_second": 22257.279850623752, "seconds": 0.09201483801007271, "branch": null, "elapsed": 8.572895295917988, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 64, "loss": 7.480447888374329, "lr": 0.00015440802207674096, "tokens": 2048, "tokens_per_second": 22402.407734708584, "seconds": 0.09141874499619007, "branch": null, "elapsed": 8.664502499625087, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 65, "loss": 7.5643150806427, "lr": 0.0001508886574588668, "tokens": 2048, "tokens_per_second": 22789.179720203236, "seconds": 0.08986721001565456, "branch": null, "elapsed": 8.754564497619867, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 66, "loss": 7.619662523269653, "lr": 0.00014737896405029306, "tokens": 2048, "tokens_per_second": 22640.258372055592, "seconds": 0.0904583316296339, "branch": null, "elapsed": 8.845205888152122, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 67, "loss": 7.6001574993133545, "lr": 0.00014388134721956883, "tokens": 2048, "tokens_per_second": 22702.073317981016, "seconds": 0.09021202474832535, "branch": null, "elapsed": 8.935601390898228, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 68, "loss": 7.780324935913086, "lr": 0.0001403982040585601, "tokens": 2048, "tokens_per_second": 22713.74576478852, "seconds": 0.09016566537320614, "branch": null, "elapsed": 9.025947699323297, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 69, "loss": 7.809211373329163, "lr": 0.00013693192173960247, "tokens": 2048, "tokens_per_second": 22773.245983086297, "seconds": 0.08993008732795715, "branch": null, "elapsed": 9.11605885438621, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 70, "loss": 7.435251832008362, "lr": 0.00013348487587945277, "tokens": 2048, "tokens_per_second": 22729.389577038542, "seconds": 0.09010360762476921, "branch": null, "elapsed": 9.20634950697422, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 71, "loss": 7.6800297498703, "lr": 0.0001300594289111597, "tokens": 2048, "tokens_per_second": 22657.21193531798, "seconds": 0.090390644967556, "branch": null, "elapsed": 9.29693184606731, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 72, "loss": 7.495414733886719, "lr": 0.00012665792846497045, "tokens": 2048, "tokens_per_second": 22607.266237294214, "seconds": 0.09059034287929535, "branch": null, "elapsed": 9.38770167902112, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 73, "loss": 7.511734843254089, "lr": 0.00012328270575938212, "tokens": 2048, "tokens_per_second": 22727.921334896855, "seconds": 0.09010942839086056, "branch": null, "elapsed": 9.477993102744222, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 74, "loss": 7.519758105278015, "lr": 0.00011993607400344092, "tokens": 2048, "tokens_per_second": 22511.0334176084, "seconds": 0.09097760915756226, "branch": null, "elapsed": 9.56915071606636, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 75, "loss": 7.8081207275390625, "lr": 0.00011662032681138445, "tokens": 2048, "tokens_per_second": 22807.465082876617, "seconds": 0.08979516103863716, "branch": null, "elapsed": 9.659131791442633, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 76, "loss": 7.560758352279663, "lr": 0.00011333773663071288, "tokens": 2048, "tokens_per_second": 22443.664604769918, "seconds": 0.0912506952881813, "branch": null, "elapsed": 9.750568822026253, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 77, "loss": 7.758087158203125, "lr": 0.00011009055318476698, "tokens": 2048, "tokens_per_second": 22830.877804973126, "seconds": 0.08970307745039463, "branch": null, "elapsed": 9.840454265475273, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 78, "loss": 7.700292110443115, "lr": 0.00010688100193088017, "tokens": 2048, "tokens_per_second": 22446.4439589776, "seconds": 0.09123939648270607, "branch": null, "elapsed": 9.931884333491325, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 79, "loss": 7.5612510442733765, "lr": 0.00010371128253516118, "tokens": 2048, "tokens_per_second": 22531.37304829552, "seconds": 0.09089548140764236, "branch": null, "elapsed": 10.022965457290411, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 80, "loss": 7.591525912284851, "lr": 0.00010058356736495284, "tokens": 2048, "tokens_per_second": 22689.731099008994, "seconds": 0.09026109613478184, "branch": null, "elapsed": 10.113407868891954, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 81, "loss": 7.698251008987427, "lr": 9.750000000000003e-05, "tokens": 2048, "tokens_per_second": 21549.017288498682, "seconds": 0.09503913670778275, "branch": null, "elapsed": 12.3518185634166, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 82, "loss": 7.488985300064087, "lr": 9.446269376334689e-05, "tokens": 2048, "tokens_per_second": 21821.33152170235, "seconds": 0.09385311789810658, "branch": null, "elapsed": 12.446106554940343, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 83, "loss": 7.615967035293579, "lr": 9.147373027297139e-05, "tokens": 2048, "tokens_per_second": 21793.915579251967, "seconds": 0.09397118166089058, "branch": null, "elapsed": 12.540266605094075, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 84, "loss": 7.560066223144531, "lr": 8.853515801514754e-05, "tokens": 2048, "tokens_per_second": 22773.520034095916, "seconds": 0.08992900513112545, "branch": null, "elapsed": 12.630379712209105, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 85, "loss": 7.732826590538025, "lr": 8.564899094051614e-05, "tokens": 2048, "tokens_per_second": 22779.159118688938, "seconds": 0.08990674279630184, "branch": null, "elapsed": 12.720468742772937, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 86, "loss": 7.586567640304565, "lr": 8.28172070838227e-05, "tokens": 2048, "tokens_per_second": 22543.29810880644, "seconds": 0.09084739908576012, "branch": null, "elapsed": 12.81150178797543, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 87, "loss": 7.6505643129348755, "lr": 8.004174720827197e-05, "tokens": 2048, "tokens_per_second": 22659.512995149948, "seconds": 0.09038146585226059, "branch": null, "elapsed": 12.902065770700574, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 88, "loss": 7.745445132255554, "lr": 7.73245134754252e-05, "tokens": 2048, "tokens_per_second": 22470.057718642744, "seconds": 0.09114351309835911, "branch": null, "elapsed": 12.9933972787112, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 89, "loss": 7.615237236022949, "lr": 7.466736814155418e-05, "tokens": 2048, "tokens_per_second": 22741.193615564796, "seconds": 0.09005683846771717, "branch": null, "elapsed": 13.083669379353523, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 90, "loss": 7.63408088684082, "lr": 7.20721322813432e-05, "tokens": 2048, "tokens_per_second": 22676.158691009434, "seconds": 0.09031512029469013, "branch": null, "elapsed": 13.174171783030033, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 91, "loss": 7.384192109107971, "lr": 6.954058453981609e-05, "tokens": 2048, "tokens_per_second": 22768.621129201914, "seconds": 0.08994835428893566, "branch": null, "elapsed": 13.264310089871287, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 92, "loss": 7.622457146644592, "lr": 6.707445991334118e-05, "tokens": 2048, "tokens_per_second": 22917.597253552507, "seconds": 0.08936364389955997, "branch": null, "elapsed": 13.353857383131981, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 93, "loss": 7.70986008644104, "lr": 6.467544856055181e-05, "tokens": 2048, "tokens_per_second": 22927.57606215382, "seconds": 0.08932475000619888, "branch": null, "elapsed": 13.443364979699254, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 94, "loss": 7.447929501533508, "lr": 6.234519464399583e-05, "tokens": 2048, "tokens_per_second": 22773.753053395674, "seconds": 0.08992808498442173, "branch": null, "elapsed": 13.533475382253528, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 95, "loss": 7.6670777797698975, "lr": 6.008529520330892e-05, "tokens": 2048, "tokens_per_second": 22741.152694666758, "seconds": 0.09005700051784515, "branch": null, "elapsed": 13.623714728280902, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 96, "loss": 7.759283900260925, "lr": 5.789729906068324e-05, "tokens": 2048, "tokens_per_second": 22764.789493267355, "seconds": 0.08996349386870861, "branch": null, "elapsed": 13.713865088298917, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 97, "loss": 7.647485136985779, "lr": 5.578270575938211e-05, "tokens": 2048, "tokens_per_second": 22676.6843638356, "seconds": 0.0903130266815424, "branch": null, "elapsed": 13.804364535957575, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 98, "loss": 7.506042122840881, "lr": 5.3742964536027906e-05, "tokens": 2048, "tokens_per_second": 22643.65367656864, "seconds": 0.0904447678476572, "branch": null, "elapsed": 13.894992811605334, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 99, "loss": 7.589282751083374, "lr": 5.1779473327367765e-05, "tokens": 2048, "tokens_per_second": 22782.135956216327, "seconds": 0.08989499509334564, "branch": null, "elapsed": 13.985080258920789, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 100, "loss": 7.591159701347351, "lr": 4.9893577812197555e-05, "tokens": 2048, "tokens_per_second": 22658.8774487532, "seconds": 0.09038400091230869, "branch": null, "elapsed": 14.075657147914171, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 101, "loss": 7.647984504699707, "lr": 4.808657048910077e-05, "tokens": 2048, "tokens_per_second": 21315.040287345804, "seconds": 0.09608238935470581, "branch": null, "elapsed": 16.3140026666224, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 102, "loss": 7.877911567687988, "lr": 4.6359689790634694e-05, "tokens": 2048, "tokens_per_second": 22101.871762014547, "seconds": 0.09266183525323868, "branch": null, "elapsed": 16.406909568235278, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 103, "loss": 7.534042954444885, "lr": 4.471411923457034e-05, "tokens": 2048, "tokens_per_second": 22679.150300451733, "seconds": 0.09030320681631565, "branch": null, "elapsed": 16.497399538755417, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 104, "loss": 7.563310384750366, "lr": 4.315098661276884e-05, "tokens": 2048, "tokens_per_second": 22634.16411281407, "seconds": 0.09048268757760525, "branch": null, "elapsed": 16.58806438371539, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 105, "loss": 7.482239127159119, "lr": 4.167136321824887e-05, "tokens": 2048, "tokens_per_second": 22634.078380356652, "seconds": 0.0904830303043127, "branch": null, "elapsed": 16.678735379129648, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 106, "loss": 7.64860200881958, "lr": 4.027626311097629e-05, "tokens": 2048, "tokens_per_second": 22628.115045594604, "seconds": 0.09050687588751316, "branch": null, "elapsed": 16.769436104223132, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 107, "loss": 7.557919502258301, "lr": 3.896664242287776e-05, "tokens": 2048, "tokens_per_second": 22725.982606239795, "seconds": 0.09011711552739143, "branch": null, "elapsed": 16.859737887978554, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 108, "loss": 7.931113004684448, "lr": 3.774339870255593e-05, "tokens": 2048, "tokens_per_second": 22772.555460393032, "seconds": 0.08993281424045563, "branch": null, "elapsed": 16.94986125268042, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 109, "loss": 7.473743319511414, "lr": 3.660737030015427e-05, "tokens": 2048, "tokens_per_second": 22746.914583332342, "seconds": 0.09003418870270252, "branch": null, "elapsed": 17.040085261687636, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 110, "loss": 7.631191372871399, "lr": 3.555933579279395e-05, "tokens": 2048, "tokens_per_second": 22575.988243444892, "seconds": 0.09071585163474083, "branch": null, "elapsed": 17.131013555452228, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 111, "loss": 7.678112506866455, "lr": 3.4600013450975774e-05, "tokens": 2048, "tokens_per_second": 22694.710408670755, "seconds": 0.09024129249155521, "branch": null, "elapsed": 17.22145538777113, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 112, "loss": 7.426554083824158, "lr": 3.3730060746313664e-05, "tokens": 2048, "tokens_per_second": 22640.441586198715, "seconds": 0.09045759961009026, "branch": null, "elapsed": 17.31210696697235, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 113, "loss": 7.642584681510925, "lr": 3.2950073900936234e-05, "tokens": 2048, "tokens_per_second": 22746.243537968126, "seconds": 0.09003684483468533, "branch": null, "elapsed": 17.40234717540443, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 114, "loss": 7.67440140247345, "lr": 3.226058747886614e-05, "tokens": 2048, "tokens_per_second": 22767.59945351713, "seconds": 0.08995239064097404, "branch": null, "elapsed": 17.492483062669635, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 115, "loss": 7.482442736625671, "lr": 3.1662074019656414e-05, "tokens": 2048, "tokens_per_second": 22769.97769033812, "seconds": 0.08994299545884132, "branch": null, "elapsed": 17.5826173722744, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 116, "loss": 7.598283767700195, "lr": 3.11549437145356e-05, "tokens": 2048, "tokens_per_second": 22647.574790193397, "seconds": 0.09042910858988762, "branch": null, "elapsed": 17.673229224979877, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 117, "loss": 7.861323952674866, "lr": 3.073954412528309e-05, "tokens": 2048, "tokens_per_second": 22757.799892647243, "seconds": 0.0899911243468523, "branch": null, "elapsed": 17.763413596898317, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 118, "loss": 7.676997780799866, "lr": 3.0416159946027724e-05, "tokens": 2048, "tokens_per_second": 22761.367661901688, "seconds": 0.08997701853513718, "branch": null, "elapsed": 17.8535785228014, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 119, "loss": 7.465445041656494, "lr": 3.018501280813253e-05, "tokens": 2048, "tokens_per_second": 22781.024802026805, "seconds": 0.08989937976002693, "branch": null, "elapsed": 17.943679617717862, "peak_gpu_bytes": 4327985152}
+{"phase": "warmup-b8", "segment": "resume", "step": 120, "loss": 7.414140343666077, "lr": 3.0046261128299766e-05, "tokens": 2048, "tokens_per_second": 22674.41582034282, "seconds": 0.09032206237316132, "branch": null, "elapsed": 18.03418710269034, "peak_gpu_bytes": 4327985152}
+{"phase": "worker0-b8", "segment": "initial", "step": 1, "loss": 7.615484237670898, "lr": 2.9999999999999997e-05, "tokens": 2048, "tokens_per_second": 5134.717294963707, "seconds": 0.39885350689291954, "branch": 0, "elapsed": 0.4000316243618727, "peak_gpu_bytes": 2118771712}
+{"phase": "worker0-b8", "segment": "initial", "step": 2, "loss": 7.969320297241211, "lr": 5.9986677129874745e-05, "tokens": 2048, "tokens_per_second": 121067.56211773831, "seconds": 0.016916174441576004, "branch": 0, "elapsed": 0.41724411956965923, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 3, "loss": 7.509822368621826, "lr": 8.9920082501345e-05, "tokens": 2048, "tokens_per_second": 128349.07916211992, "seconds": 0.015956483781337738, "branch": 0, "elapsed": 0.4333965051919222, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 4, "loss": 7.464005470275879, "lr": 0.00011976034608856631, "tokens": 2048, "tokens_per_second": 130840.08295328231, "seconds": 0.015652695670723915, "branch": 0, "elapsed": 0.4492539595812559, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 5, "loss": 7.890497207641602, "lr": 0.00014946774233872724, "tokens": 2048, "tokens_per_second": 131176.20778377904, "seconds": 0.015612587332725525, "branch": 0, "elapsed": 0.46505036018788815, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 6, "loss": 7.567293167114258, "lr": 0.00017900275558820614, "tokens": 2048, "tokens_per_second": 130656.26035625587, "seconds": 0.015674717724323273, "branch": 0, "elapsed": 0.48091947473585606, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 7, "loss": 7.3378376960754395, "lr": 0.00020832614519386105, "tokens": 2048, "tokens_per_second": 130944.10928352358, "seconds": 0.01564026065170765, "branch": 0, "elapsed": 0.4967429470270872, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 8, "loss": 7.5298333168029785, "lr": 0.0002373990102893847, "tokens": 2048, "tokens_per_second": 130292.39909508472, "seconds": 0.01571849174797535, "branch": 0, "elapsed": 0.5126475710421801, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 9, "loss": 7.790375232696533, "lr": 0.0002661828540771287, "tokens": 2048, "tokens_per_second": 131034.66688658489, "seconds": 0.015629451721906662, "branch": 0, "elapsed": 0.5284533761441708, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 10, "loss": 7.704578399658203, "lr": 0.00029463964756638725, "tokens": 2048, "tokens_per_second": 129160.88692310068, "seconds": 0.015856193378567696, "branch": 0, "elapsed": 0.5444762352854013, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 11, "loss": 7.554396152496338, "lr": 0.0002933926296998457, "tokens": 2048, "tokens_per_second": 131068.18761089121, "seconds": 0.015625454485416412, "branch": 0, "elapsed": 0.5602745283395052, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 12, "loss": 7.539543628692627, "lr": 0.00029201890380882044, "tokens": 2048, "tokens_per_second": 130491.27192645568, "seconds": 0.01569453626871109, "branch": 0, "elapsed": 0.5761408787220716, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 13, "loss": 7.534705638885498, "lr": 0.00029051982559491393, "tokens": 2048, "tokens_per_second": 134977.45400423356, "seconds": 0.01517290435731411, "branch": 0, "elapsed": 0.5914932154119015, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 14, "loss": 7.397406101226807, "lr": 0.00028889687446733743, "tokens": 2048, "tokens_per_second": 139623.21911178477, "seconds": 0.014668047428131104, "branch": 0, "elapsed": 0.6063396595418453, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 15, "loss": 7.56875467300415, "lr": 0.00028715165208291265, "tokens": 2048, "tokens_per_second": 137046.7086609737, "seconds": 0.014943810179829597, "branch": 0, "elapsed": 0.6214636936783791, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 16, "loss": 7.399994373321533, "lr": 0.00028528588076542964, "tokens": 2048, "tokens_per_second": 139691.31883548855, "seconds": 0.014660896733403206, "branch": 0, "elapsed": 0.6363067030906677, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 17, "loss": 7.4853835105896, "lr": 0.00028330140180592156, "tokens": 2048, "tokens_per_second": 139943.16646429533, "seconds": 0.01463451236486435, "branch": 0, "elapsed": 0.6511254645884037, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 18, "loss": 7.477797985076904, "lr": 0.00028120017364553237, "tokens": 2048, "tokens_per_second": 139799.78743231637, "seconds": 0.014649521559476852, "branch": 0, "elapsed": 0.665967021137476, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 19, "loss": 7.366362571716309, "lr": 0.00027898426994277204, "tokens": 2048, "tokens_per_second": 140278.2376054739, "seconds": 0.014599556103348732, "branch": 0, "elapsed": 0.6807538531720638, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 20, "loss": 7.485013008117676, "lr": 0.00027665587752706577, "tokens": 2048, "tokens_per_second": 131330.43041119547, "seconds": 0.015594253316521645, "branch": 0, "elapsed": 0.6965299341827631, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 21, "loss": 7.483266353607178, "lr": 0.00027421729424061787, "tokens": 2048, "tokens_per_second": 129537.24622113394, "seconds": 0.015810124576091766, "branch": 0, "elapsed": 1.623969942331314, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 22, "loss": 7.5828537940979, "lr": 0.00027167092667071814, "tokens": 2048, "tokens_per_second": 138725.0386238218, "seconds": 0.014763016253709793, "branch": 0, "elapsed": 1.6389464642852545, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 23, "loss": 7.794008731842041, "lr": 0.0002690192877747315, "tokens": 2048, "tokens_per_second": 139927.63645008294, "seconds": 0.014636136591434479, "branch": 0, "elapsed": 1.6537641827017069, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 24, "loss": 7.674808502197266, "lr": 0.000266264994400112, "tokens": 2048, "tokens_per_second": 135750.13692481967, "seconds": 0.015086540952324867, "branch": 0, "elapsed": 1.669031247496605, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 25, "loss": 7.538340091705322, "lr": 0.0002634107647018905, "tokens": 2048, "tokens_per_second": 140365.70116119954, "seconds": 0.014590458944439888, "branch": 0, "elapsed": 1.6838124711066484, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 26, "loss": 7.465543270111084, "lr": 0.0002604594154601839, "tokens": 2048, "tokens_per_second": 139753.14324005498, "seconds": 0.014654411002993584, "branch": 0, "elapsed": 1.6986545473337173, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 27, "loss": 7.598095893859863, "lr": 0.00025741385930037295, "tokens": 2048, "tokens_per_second": 139104.9262329127, "seconds": 0.014722699299454689, "branch": 0, "elapsed": 1.7135568466037512, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 28, "loss": 7.59877872467041, "lr": 0.000254277101818693, "tokens": 2048, "tokens_per_second": 140109.47509467325, "seconds": 0.014617141336202621, "branch": 0, "elapsed": 1.728348731994629, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 29, "loss": 7.5700907707214355, "lr": 0.00025105223861607306, "tokens": 2048, "tokens_per_second": 140187.45111513187, "seconds": 0.014609010890126228, "branch": 0, "elapsed": 1.743132557719946, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 30, "loss": 7.771744728088379, "lr": 0.0002477424522431518, "tokens": 2048, "tokens_per_second": 139696.05759863555, "seconds": 0.014660399407148361, "branch": 0, "elapsed": 1.7579759079962969, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 31, "loss": 7.281797409057617, "lr": 0.00024435100905948387, "tokens": 2048, "tokens_per_second": 137863.05469400244, "seconds": 0.014855321496725082, "branch": 0, "elapsed": 1.7730071041733027, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 32, "loss": 7.393776893615723, "lr": 0.00024088125601003763, "tokens": 2048, "tokens_per_second": 139505.16446285942, "seconds": 0.014680460095405579, "branch": 0, "elapsed": 1.7878703698515892, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 33, "loss": 7.597443103790283, "lr": 0.00023733661732216452, "tokens": 2048, "tokens_per_second": 139543.81493347973, "seconds": 0.014676393941044807, "branch": 0, "elapsed": 1.8027267754077911, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 34, "loss": 7.827992916107178, "lr": 0.0002337205911263001, "tokens": 2048, "tokens_per_second": 139874.3939668531, "seconds": 0.014641707763075829, "branch": 0, "elapsed": 1.8175465893000364, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 35, "loss": 7.62575626373291, "lr": 0.00023003674600373153, "tokens": 2048, "tokens_per_second": 139818.6138477078, "seconds": 0.014647549018263817, "branch": 0, "elapsed": 1.832375641912222, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 36, "loss": 7.513492107391357, "lr": 0.0002262887174648388, "tokens": 2048, "tokens_per_second": 135170.68795018003, "seconds": 0.015151213854551315, "branch": 0, "elapsed": 1.8477121368050575, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 37, "loss": 7.4839396476745605, "lr": 0.00022248020436128478, "tokens": 2048, "tokens_per_second": 140136.7612979369, "seconds": 0.014614295214414597, "branch": 0, "elapsed": 1.8625100310891867, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 38, "loss": 7.600304126739502, "lr": 0.00021861496523569536, "tokens": 2048, "tokens_per_second": 137981.79108585563, "seconds": 0.01484253816306591, "branch": 0, "elapsed": 1.877537488937378, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 39, "loss": 7.60790491104126, "lr": 0.00021469681461243153, "tokens": 2048, "tokens_per_second": 140069.065328948, "seconds": 0.01462135836482048, "branch": 0, "elapsed": 1.892332497984171, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 40, "loss": 7.694598197937012, "lr": 0.00021072961923311432, "tokens": 2048, "tokens_per_second": 140178.74708375192, "seconds": 0.014609917998313904, "branch": 0, "elapsed": 1.9071155842393637, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 41, "loss": 7.5933661460876465, "lr": 0.00020671729424061788, "tokens": 2048, "tokens_per_second": 131718.51706476507, "seconds": 0.015548307448625565, "branch": 0, "elapsed": 2.794126657769084, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 42, "loss": 7.399741172790527, "lr": 0.00020266379931529595, "tokens": 2048, "tokens_per_second": 139690.57344133584, "seconds": 0.014660974964499474, "branch": 0, "elapsed": 2.8089988622814417, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 43, "loss": 7.875162601470947, "lr": 0.00019857313476725536, "tokens": 2048, "tokens_per_second": 138196.52957255053, "seconds": 0.014819474890828133, "branch": 0, "elapsed": 2.824003767222166, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 44, "loss": 7.503755569458008, "lr": 0.00019444933758853324, "tokens": 2048, "tokens_per_second": 139437.40522300746, "seconds": 0.014687594026327133, "branch": 0, "elapsed": 2.8388786874711514, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 45, "loss": 7.749486446380615, "lr": 0.00019029647746907283, "tokens": 2048, "tokens_per_second": 139331.35189341637, "seconds": 0.014698773622512817, "branch": 0, "elapsed": 2.853760030120611, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 46, "loss": 7.834231376647949, "lr": 0.00018611865278043117, "tokens": 2048, "tokens_per_second": 139666.8137345838, "seconds": 0.014663469046354294, "branch": 0, "elapsed": 2.868601815775037, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 47, "loss": 7.318403244018555, "lr": 0.00018191998653118108, "tokens": 2048, "tokens_per_second": 139771.97486190434, "seconds": 0.014652436599135399, "branch": 0, "elapsed": 2.8834316302090883, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 48, "loss": 7.51384162902832, "lr": 0.00017770462229799942, "tokens": 2048, "tokens_per_second": 136631.546427331, "seconds": 0.01498921774327755, "branch": 0, "elapsed": 2.898595657199621, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 49, "loss": 7.384416103363037, "lr": 0.0001734767201364573, "tokens": 2048, "tokens_per_second": 140261.88163451137, "seconds": 0.014601258561015129, "branch": 0, "elapsed": 2.9133841525763273, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 50, "loss": 7.690837860107422, "lr": 0.0001692404524755473, "tokens": 2048, "tokens_per_second": 139824.09028204237, "seconds": 0.014646975323557854, "branch": 0, "elapsed": 2.9282106906175613, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 51, "loss": 7.398820877075195, "lr": 0.000165, "tokens": 2048, "tokens_per_second": 139795.8770094094, "seconds": 0.014649931341409683, "branch": 0, "elapsed": 2.9430495724081993, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 52, "loss": 7.478794097900391, "lr": 0.00016075954752445268, "tokens": 2048, "tokens_per_second": 139931.0912239253, "seconds": 0.014635775238275528, "branch": 0, "elapsed": 2.957870487123728, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 53, "loss": 7.677009582519531, "lr": 0.0001565232798635427, "tokens": 2048, "tokens_per_second": 140410.8545159714, "seconds": 0.014585766941308975, "branch": 0, "elapsed": 2.9726425241678953, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 54, "loss": 7.7310404777526855, "lr": 0.00015229537770200055, "tokens": 2048, "tokens_per_second": 139148.00404467774, "seconds": 0.014718141406774521, "branch": 0, "elapsed": 2.9884286634624004, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 55, "loss": 7.355676174163818, "lr": 0.00014808001346881892, "tokens": 2048, "tokens_per_second": 139970.47701561401, "seconds": 0.014631656929850578, "branch": 0, "elapsed": 3.0032337065786123, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 56, "loss": 7.277017593383789, "lr": 0.00014388134721956883, "tokens": 2048, "tokens_per_second": 139682.0729611651, "seconds": 0.014661867171525955, "branch": 0, "elapsed": 3.0183066949248314, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 57, "loss": 7.617307186126709, "lr": 0.00013970352253092716, "tokens": 2048, "tokens_per_second": 139556.31939439164, "seconds": 0.01467507891356945, "branch": 0, "elapsed": 3.0331559758633375, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 58, "loss": 7.666308403015137, "lr": 0.00013555066241146679, "tokens": 2048, "tokens_per_second": 139215.18258470038, "seconds": 0.014711039140820503, "branch": 0, "elapsed": 3.0480446722358465, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 59, "loss": 7.792018413543701, "lr": 0.00013142686523274458, "tokens": 2048, "tokens_per_second": 138943.52075442942, "seconds": 0.014739802107214928, "branch": 0, "elapsed": 3.062968412414193, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 60, "loss": 7.692999362945557, "lr": 0.00012733620068470405, "tokens": 2048, "tokens_per_second": 139747.99207658236, "seconds": 0.01465495117008686, "branch": 0, "elapsed": 3.0777972750365734, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 61, "loss": 7.629734039306641, "lr": 0.00012328270575938212, "tokens": 2048, "tokens_per_second": 130591.57986894184, "seconds": 0.015682481229305267, "branch": 0, "elapsed": 3.918307149782777, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 62, "loss": 7.255949020385742, "lr": 0.00011927038076688566, "tokens": 2048, "tokens_per_second": 139463.65190443562, "seconds": 0.014684829860925674, "branch": 0, "elapsed": 3.9332020469009876, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 63, "loss": 7.675648212432861, "lr": 0.0001153031853875685, "tokens": 2048, "tokens_per_second": 136596.49459160626, "seconds": 0.014993064105510712, "branch": 0, "elapsed": 3.9483797010034323, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 64, "loss": 7.42408561706543, "lr": 0.00011138503476430459, "tokens": 2048, "tokens_per_second": 139801.52941840637, "seconds": 0.014649339020252228, "branch": 0, "elapsed": 3.9632076509296894, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 65, "loss": 7.78432559967041, "lr": 0.00010751979563871518, "tokens": 2048, "tokens_per_second": 139959.3412899494, "seconds": 0.014632821083068848, "branch": 0, "elapsed": 3.9780244920402765, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 66, "loss": 7.486765384674072, "lr": 0.00010371128253516118, "tokens": 2048, "tokens_per_second": 139895.18059214414, "seconds": 0.014639532193541527, "branch": 0, "elapsed": 3.992844754830003, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 67, "loss": 7.433071136474609, "lr": 9.996325399626841e-05, "tokens": 2048, "tokens_per_second": 140194.3507662538, "seconds": 0.014608291909098625, "branch": 0, "elapsed": 4.007630595937371, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 68, "loss": 7.513589859008789, "lr": 9.627940887369988e-05, "tokens": 2048, "tokens_per_second": 139631.90748706117, "seconds": 0.01466713473200798, "branch": 0, "elapsed": 4.022479327395558, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 69, "loss": 7.358274459838867, "lr": 9.266338267783541e-05, "tokens": 2048, "tokens_per_second": 138302.67093985324, "seconds": 0.014808101579546928, "branch": 0, "elapsed": 4.037473311647773, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 70, "loss": 7.898392200469971, "lr": 8.911874398996237e-05, "tokens": 2048, "tokens_per_second": 139412.5118427743, "seconds": 0.01469021663069725, "branch": 0, "elapsed": 4.052343564108014, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 71, "loss": 7.593031406402588, "lr": 8.564899094051614e-05, "tokens": 2048, "tokens_per_second": 139806.18677807302, "seconds": 0.01464885100722313, "branch": 0, "elapsed": 4.06718041934073, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 72, "loss": 7.532068729400635, "lr": 8.225754775684815e-05, "tokens": 2048, "tokens_per_second": 139348.51585907483, "seconds": 0.014696963131427765, "branch": 0, "elapsed": 4.0820686630904675, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 73, "loss": 7.600943088531494, "lr": 7.894776138392688e-05, "tokens": 2048, "tokens_per_second": 139579.36818832593, "seconds": 0.014672655612230301, "branch": 0, "elapsed": 4.0969345681369305, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 74, "loss": 7.826709747314453, "lr": 7.572289818130702e-05, "tokens": 2048, "tokens_per_second": 138340.30976024288, "seconds": 0.014804072678089142, "branch": 0, "elapsed": 4.112945331260562, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 75, "loss": 8.080678939819336, "lr": 7.258614069962701e-05, "tokens": 2048, "tokens_per_second": 140464.7395426736, "seconds": 0.014580171555280685, "branch": 0, "elapsed": 4.127697147428989, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 76, "loss": 7.83273458480835, "lr": 6.954058453981609e-05, "tokens": 2048, "tokens_per_second": 140246.38813896733, "seconds": 0.014602871611714363, "branch": 0, "elapsed": 4.142474772408605, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 77, "loss": 7.638321876525879, "lr": 6.658923529810946e-05, "tokens": 2048, "tokens_per_second": 140434.63488607225, "seconds": 0.014583297073841095, "branch": 0, "elapsed": 4.157235795632005, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 78, "loss": 7.245484352111816, "lr": 6.373500559988796e-05, "tokens": 2048, "tokens_per_second": 140341.8903892286, "seconds": 0.014592934399843216, "branch": 0, "elapsed": 4.172001900151372, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 79, "loss": 7.364196300506592, "lr": 6.098071222526847e-05, "tokens": 2048, "tokens_per_second": 140276.39423641714, "seconds": 0.014599747955799103, "branch": 0, "elapsed": 4.186774663627148, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 80, "loss": 7.604097843170166, "lr": 5.832907332928179e-05, "tokens": 2048, "tokens_per_second": 140102.45882961722, "seconds": 0.01461787335574627, "branch": 0, "elapsed": 4.201566847041249, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 81, "loss": 7.3548903465271, "lr": 5.578270575938211e-05, "tokens": 2048, "tokens_per_second": 129766.6771166586, "seconds": 0.015782171860337257, "branch": 0, "elapsed": 5.2254962883889675, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 82, "loss": 7.337169170379639, "lr": 5.334412247293417e-05, "tokens": 2048, "tokens_per_second": 138563.308115288, "seconds": 0.014780247583985329, "branch": 0, "elapsed": 5.240494979545474, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 83, "loss": 7.2787580490112305, "lr": 5.1015730057227994e-05, "tokens": 2048, "tokens_per_second": 140020.60080185937, "seconds": 0.01462641917169094, "branch": 0, "elapsed": 5.255308512598276, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 84, "loss": 7.511359691619873, "lr": 4.87998263544676e-05, "tokens": 2048, "tokens_per_second": 138484.05803699067, "seconds": 0.014788705855607986, "branch": 0, "elapsed": 5.270278284326196, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 85, "loss": 7.6885809898376465, "lr": 4.669859819407842e-05, "tokens": 2048, "tokens_per_second": 133977.23297913108, "seconds": 0.015286179259419441, "branch": 0, "elapsed": 5.28574757091701, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 86, "loss": 7.6830153465271, "lr": 4.471411923457034e-05, "tokens": 2048, "tokens_per_second": 139596.82372351512, "seconds": 0.014670820906758308, "branch": 0, "elapsed": 5.300603233277798, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 87, "loss": 7.441501617431641, "lr": 4.2848347917087386e-05, "tokens": 2048, "tokens_per_second": 139729.16691619402, "seconds": 0.014656925573945045, "branch": 0, "elapsed": 5.315445883199573, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 88, "loss": 7.468451499938965, "lr": 4.1103125532662576e-05, "tokens": 2048, "tokens_per_second": 139305.41972500805, "seconds": 0.014701509848237038, "branch": 0, "elapsed": 5.3303284253925085, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 89, "loss": 7.762824535369873, "lr": 3.948017440508607e-05, "tokens": 2048, "tokens_per_second": 136787.29878060918, "seconds": 0.014972150325775146, "branch": 0, "elapsed": 5.345478840172291, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 90, "loss": 7.620788097381592, "lr": 3.798109619117956e-05, "tokens": 2048, "tokens_per_second": 139651.25630516533, "seconds": 0.01466510258615017, "branch": 0, "elapsed": 5.36033003218472, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 91, "loss": 7.754238128662109, "lr": 3.660737030015427e-05, "tokens": 2048, "tokens_per_second": 140100.35230196014, "seconds": 0.014618093147873878, "branch": 0, "elapsed": 5.375130278989673, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 92, "loss": 7.452554702758789, "lr": 3.53603524336127e-05, "tokens": 2048, "tokens_per_second": 139991.73780887938, "seconds": 0.014629434794187546, "branch": 0, "elapsed": 5.389945136383176, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 93, "loss": 7.245425701141357, "lr": 3.424127324763482e-05, "tokens": 2048, "tokens_per_second": 140365.5757258847, "seconds": 0.014590471982955933, "branch": 0, "elapsed": 5.404727810993791, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 94, "loss": 7.751643180847168, "lr": 3.325123713826911e-05, "tokens": 2048, "tokens_per_second": 139925.73105502632, "seconds": 0.014636335894465446, "branch": 0, "elapsed": 5.4195495788007975, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 95, "loss": 7.463260650634766, "lr": 3.239122115162702e-05, "tokens": 2048, "tokens_per_second": 140219.14864169317, "seconds": 0.014605708420276642, "branch": 0, "elapsed": 5.434643292799592, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 96, "loss": 7.59192419052124, "lr": 3.1662074019656414e-05, "tokens": 2048, "tokens_per_second": 137316.00415477992, "seconds": 0.014914503321051598, "branch": 0, "elapsed": 5.449739150702953, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 97, "loss": 7.5091962814331055, "lr": 3.10645153225455e-05, "tokens": 2048, "tokens_per_second": 139745.98500190012, "seconds": 0.014655161648988724, "branch": 0, "elapsed": 5.464569967240095, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 98, "loss": 7.927191734313965, "lr": 3.05991347785842e-05, "tokens": 2048, "tokens_per_second": 139717.90976288109, "seconds": 0.014658106490969658, "branch": 0, "elapsed": 5.47940381988883, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 99, "loss": 7.699082374572754, "lr": 3.0266391662183335e-05, "tokens": 2048, "tokens_per_second": 139891.05125022092, "seconds": 0.014639964327216148, "branch": 0, "elapsed": 5.4942189157009125, "peak_gpu_bytes": 2201835520}
+{"phase": "worker0-b8", "segment": "initial", "step": 100, "loss": 7.617181301116943, "lr": 3.0066614350626232e-05, "tokens": 2048, "tokens_per_second": 139690.76866284508, "seconds": 0.014660954475402832, "branch": 0, "elapsed": 5.509056722745299, "peak_gpu_bytes": 2201835520}
+{
+  "job_id": "9245383",
+  "host": "tc-dgx002",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_total_bytes": 85094825984,
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "python": "3.12.3 (main, Mar 31 2025, 13:08:51) [GCC 13.3.0]",
+  "config": {
+    "vocab_size": 50257,
+    "width": 512,
+    "layers": 10,
+    "heads": 8,
+    "context_ffn": 1536,
+    "worker_ffn": 2048,
+    "worker_layers": 3,
+    "branches": 4,
+    "max_seq": 1024,
+    "tokenizer": "openai-community/gpt2",
+    "tokenizer_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+  },
+  "dataset_manifest": {
+    "format": 1,
+    "dtype": "<u2",
+    "seed": 42,
+    "validation_fraction": 0.01,
+    "warmup_fraction": 0.1,
+    "overlap_fraction": 0.0,
+    "source": "HuggingFaceFW/fineweb:sample-10BT",
+    "source_revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+    "tokenizer": "openai-community/gpt2",
+    "tokenizer_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "unique_source_tokens_processed": 9999951,
+    "tokens": {
+      "validation": 88121,
+      "warmup": 979487,
+      "branch-0": 2315641,
+      "branch-1": 2035295,
+      "branch-2": 2338683,
+      "branch-3": 2242724
+    },
+    "documents": {
+      "validation": 147,
+      "warmup": 1473,
+      "branch-0": 3175,
+      "branch-1": 2977,
+      "branch-2": 3338,
+      "branch-3": 3169
+    },
+    "sha256": {
+      "validation": "20cb42a8c7c9cb07f3e69e0b253e4a6e9c13cc624a6958c852b85f13de0b0be4",
+      "warmup": "c1b78becf1d7fe471cc5f60d3c60d9af2e94a5bbf6f191c840386c8a218cefca",
+      "branch-0": "ca032e337f66b34622f6de02e86bcb4f0b0619880a624b68ca5412bb8798ef09",
+      "branch-1": "0df02c5d49a6e732692656345dd8a8567175c53f91075e9367c6a6e3bd757c3e",
+      "branch-2": "89f76a9030287e3932243b99b76d75f1e431de94d85307c85b66b9635fe904e1",
+      "branch-3": "4f72b6149e9a2a2e0bdb84444df88313c9f26786c9c52d0bd3c96befcd51f32c"
+    }
+  },
+  "runs": {
+    "warmup-b1": {
+      "batch": 1,
+      "seq": 256,
+      "accum": 1,
+      "segments": [
+        {
+          "wall_seconds": 18.387214191257954,
+          "completed_step": 40
+        }
+      ],
+      "measured_steps": 30,
+      "input_tokens": 7680,
+      "training_seconds": 2.3306378703564405,
+      "input_tokens_per_second": 3295.2352219461036,
+      "median_step_seconds": 0.07526492234319448,
+      "peak_allocated_gpu_bytes": 2114888192,
+      "initial_loss": 10.982800245285034,
+      "final_loss": 8.579305648803711,
+      "excludes": "startup, skipped steps, checkpoint/export I/O; no validation of language quality"
+    },
+    "warmup-b8": {
+      "batch": 8,
+      "seq": 256,
+      "accum": 1,
+      "segments": [
+        {
+          "wall_seconds": 12.562137028202415,
+          "completed_step": 20
+        },
+        {
+          "wall_seconds": 28.750953260809183,
+          "completed_step": 120
+        }
+      ],
+      "measured_steps": 100,
+      "input_tokens": 204800,
+      "training_seconds": 9.11439186707139,
+      "input_tokens_per_second": 22469.95773134404,
+      "median_step_seconds": 0.09027396142482758,
+      "peak_allocated_gpu_bytes": 4327985152,
+      "initial_loss": 10.926921606063843,
+      "final_loss": 7.414140343666077,
+      "excludes": "startup, skipped steps, checkpoint/export I/O; no validation of language quality"
+    },
+    "worker0-b8": {
+      "batch": 8,
+      "seq": 256,
+      "accum": 1,
+      "segments": [
+        {
+          "wall_seconds": 14.461687669157982,
+          "completed_step": 100
+        }
+      ],
+      "measured_steps": 90,
+      "input_tokens": 184320,
+      "training_seconds": 1.3303608987480402,
+      "input_tokens_per_second": 138548.87059102356,
+      "median_step_seconds": 0.014660964719951153,
+      "peak_allocated_gpu_bytes": 2201835520,
+      "initial_loss": 7.615484237670898,
+      "final_loss": 7.617181301116943,
+      "excludes": "startup, skipped steps, checkpoint/export I/O; no validation of language quality"
+    }
+  },
+  "git_commit": "6dee9f7bb9b5b54cfa784bdb719e5105a8608d7e",
+  "parameters": {
+    "unique_total": 98100224,
+    "context": 60344832,
+    "each_worker": 9438720,
+    "decoder_including_tied_embedding": 25732096
+  },
+  "checkpoint_resume_verified": true,
+  "illustrative_10BT_projection": {
+    "warmup_tokens": 1000000000,
+    "independent_tokens_total": 9000000000,
+    "training_hours": 30.40635966600449,
+    "limitations": "Same seq=256/batch=8, no checkpoint/evaluation/setup overhead. A short benchmark is not a completion guarantee; actual corpus counts and final hyperparameters control the budget."
+  },
+  "status": "complete"
+}
+
+ROGUE_STAGE=complete
+Fri Dec  4 04:46:41 AM UTC 2026

@@ -22,12 +22,13 @@ tags:
 
 ROGUE is a research prototype that separates a language model into a shared context service, independent feed-forward workers, and a shared decoder. Workers can disappear without making the next prediction undefined, provided at least one valid response remains. Whether the resulting model produces useful language—and how quality changes under worker loss—is an experimental question.
 
-**[Download the native macOS app](https://huggingface.co/will-taggart/ROGUE/resolve/main/downloads/ROGUE-0.1.0-macOS-arm64.zip?download=true)** · Apple Developer ID signed and notarized · Apple Silicon · macOS 15+  
+**[Download the native macOS app](https://huggingface.co/will-taggart/ROGUE/resolve/main/downloads/ROGUE-0.2.0-macOS-arm64.zip?download=true)** · Apple Developer ID signed and notarized · Apple Silicon · macOS 15+
+
 [Release/signing verification](RELEASE_STATUS.md) · [Checksums](downloads/SHA256SUMS.txt) · [Complete ARC training instructions](training/README.md)
 
 **Project proposal:** [PDF](https://huggingface.co/will-taggart/ROGUE/resolve/main/ROGUE.pdf?download=true) · [Markdown](ROGUE.md) · [LaTeX](ROGUE.tex) · [Proposal source ZIP](https://huggingface.co/will-taggart/ROGUE/resolve/main/ROGUE-Source.zip?download=true)
 
-**Status:** working v0.1 software prototype with small-model local tests. No pretrained ROGUE weights or benchmark-quality claims are supplied. Full FineWeb training and ARC CUDA throughput have not yet been validated. The repository hosts source, app, icon, proposal and instructions—not the corpus, training outputs, or Python/PyTorch/CUDA environment.
+**Status:** working v0.2 software prototype with local tests and single-A100 ARC benchmarks. No pretrained ROGUE weights or benchmark-quality claims are supplied. ARC CUDA throughput and checkpoint recovery have been tested; full FineWeb training and language quality remain unvalidated. The repository hosts source, app, icon, proposal and instructions—not the corpus, training outputs, or Python/PyTorch/CUDA environment.
 
 ## Architecture
 
@@ -89,13 +90,17 @@ Start with [the full training guide](training/README.md). The workflow is:
 5. Merge workers only when their frozen shared interfaces match. Evaluate all 15 nonempty worker subsets and optional CAA controls.
 6. Run separate TLS services and measure failures, reconnection and latency.
 
-Training checkpoints include optimizer, data position and RNG state and support interruption/resume. The preparation pass itself is not resumable. Corpus fractions balance documents approximately, not exact token counts. A proposed 24–48-hour run is **not a measured delivery estimate**.
+Training checkpoints include optimizer, data position and RNG state and support interruption/resume. The preparation pass itself is not resumable. Corpus fractions balance documents approximately, not exact token counts. The confirmed sequence-1024 starting point is microbatch 32 on one A100 80GB. Five-minute measurements reached 38,590 input tokens/s for shared warm-up and 227,011 for worker-only training. [Benchmark results and limits](training/07-benchmark-results.md). Full-run duration remains an estimate.
 
 ## Native macOS app
 
-![ROGUE native ARC workspace](assets/app-connection.png)
+![ROGUE Completions workspace](assets/app-completions.png)
 
-The desktop follows the restrained native interface of [ARC-Explorer](https://huggingface.co/will-taggart/ARC-Explorer) and [AFFECTOR-ARC](https://huggingface.co/will-taggart/AFFECTOR-ARC). Its six workspaces cover connection/resources, setup/corpus, training/merging, generation/CAA, experiments, and jobs/logs. Every compute action opens an editable Slurm script before submission. Jobs continue after the app closes. The Mac does not host the training environment.
+The desktop follows the restrained native interface of [ARC-Explorer](https://huggingface.co/will-taggart/ARC-Explorer) and [AFFECTOR-ARC](https://huggingface.co/will-taggart/AFFECTOR-ARC). Its eight workspaces cover connection/resources, setup/corpus, training/merging, chat, completions, generation/CAA, experiments, and jobs/logs. Every compute action opens an editable Slurm script before submission. Jobs continue after the app closes. The Mac does not host the training environment.
+
+![ROGUE Chat workspace](assets/app-chat.png)
+
+Chat maintains conversation history; Completions continues a free-form prompt. Both offer greedy or temperature/top-p decoding, a reproducible seed, optional CAA, saved requests, retrieved outputs and JSON export. Generation runs through queued ARC GPU jobs; results are fetched into the app after completion. Chat uses plain-text role labels, not an instruction-tuned model or a persistent streaming server. [Chat and completions guide](training/06-chat-completions.md).
 
 [Desktop walkthrough](training/05-macos.md) · [Swift source](macos/) · [Build and release instructions](macos/README.md)
 

@@ -9,9 +9,10 @@ struct Profile:Codable {
 }
 @MainActor final class Workspace:ObservableObject {
  @Published var p=Profile();@Published var tab="Connection";@Published var log="";@Published var script="";@Published var busy=false;@Published var status="Ready";@Published var error="";@Published var prepared="";@Published var preview=false
+ @Published var inferenceSession=InferenceSession(); var pendingInferenceID:String?
  let support:URL
- init(supportOverride:URL?=nil){support=supportOverride ?? FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("ROGUE");try? FileManager.default.createDirectory(at:support,withIntermediateDirectories:true);if let data=try? Data(contentsOf:support.appendingPathComponent("profile.json")),let value=try? JSONDecoder().decode(Profile.self,from:data){p=value};let args=CommandLine.arguments;if let i=args.firstIndex(of:"--preview-tab"),args.count>i+1{tab=args[i+1]};if let i=args.firstIndex(of:"--preview-appearance"),args.count>i+1{p.appearance=args[i+1]}}
- func save(){do{try JSONEncoder().encode(p).write(to:support.appendingPathComponent("profile.json"),options:.atomic);status="Profile saved"}catch{self.error=error.localizedDescription}}
+ init(supportOverride:URL?=nil){support=supportOverride ?? FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("ROGUE");try? FileManager.default.createDirectory(at:support,withIntermediateDirectories:true);if let data=try? Data(contentsOf:support.appendingPathComponent("profile.json")),let value=try? JSONDecoder().decode(Profile.self,from:data){p=value};if let data=try? Data(contentsOf:support.appendingPathComponent("inference.json")),let value=try? JSONDecoder().decode(InferenceSession.self,from:data){inferenceSession=value};let args=CommandLine.arguments;if let i=args.firstIndex(of:"--preview-tab"),args.count>i+1{tab=args[i+1]};if let i=args.firstIndex(of:"--preview-appearance"),args.count>i+1{p.appearance=args[i+1]}}
+ func save(){saveInference();do{try JSONEncoder().encode(p).write(to:support.appendingPathComponent("profile.json"),options:.atomic);status="Profile saved"}catch{self.error=error.localizedDescription}}
  func exportLog(){let panel=NSSavePanel();panel.nameFieldStringValue="ROGUE-session.log";if panel.runModal() == .OK,let url=panel.url{do{try log.write(to:url,atomically:true,encoding:.utf8)}catch{self.error=error.localizedDescription}}}
  func exportScript(){let panel=NSSavePanel();panel.nameFieldStringValue="rogue.sbatch";if panel.runModal() == .OK,let url=panel.url{do{try script.write(to:url,atomically:true,encoding:.utf8)}catch{self.error=error.localizedDescription}}}
  func checked() throws {
@@ -21,11 +22,11 @@ struct Profile:Codable {
   try checked();guard valid(p.account,"^[A-Za-z0-9_-]+$"),valid(p.partition,"^[A-Za-z0-9_-]+$"),valid(p.walltime,"^[0-9]{1,3}:[0-5][0-9]:[0-5][0-9]$"),let cpu=Int(p.cpus),(1...128).contains(cpu),let mem=Int(p.memory),(1...2048).contains(mem),p.root.hasPrefix("/"),!p.root.contains("\n") else{throw Failure.message("Set an account, absolute workspace, and valid Slurm resources.")}
   if !p.module.isEmpty && !valid(p.module,"^[A-Za-z0-9_./+-]+$"){throw Failure.message("Invalid module name.")}
  }
- func remote(_ code:String){
+ func remote(_ code:String, completion:((String)->Void)?=nil){
   guard !busy else{return};do{try checked()}catch{self.error=error.localizedDescription;return};save();busy=true;status="Running SSH command…";log+="\n--- \(Date()) ---\n"
   let args=["-o","ConnectTimeout=20","-o","ServerAliveInterval=15","-o","ServerAliveCountMax=3","-o","StrictHostKeyChecking=ask","-l",p.user,p.host,"bash -l -s"]
   let helper=Bundle.main.resourceURL!.appendingPathComponent("ROGUEAskpass").path
-  Task{do{let r=try await Subprocess.run("/usr/bin/ssh",args,input:Data(code.utf8),environment:["SSH_ASKPASS":helper,"SSH_ASKPASS_REQUIRE":"force","DISPLAY":":0"],timeout:900);log+=r.output+r.error;status=r.status==0 ? "Completed":"SSH command exited \(r.status)";if r.status != 0{error="Remote command failed. See Logs for details."}}catch{self.error=error.localizedDescription;log+=error.localizedDescription};busy=false}
+  Task{do{let r=try await Subprocess.run("/usr/bin/ssh",args,input:Data(code.utf8),environment:["SSH_ASKPASS":helper,"SSH_ASKPASS_REQUIRE":"force","DISPLAY":":0"],timeout:900);log+=r.output+r.error;if r.status==0{completion?(r.output)};status=r.status==0 ? "Completed":"SSH command exited \(r.status)";if r.status != 0{error="Remote command failed. See Logs for details."}}catch{self.error=error.localizedDescription;log+=error.localizedDescription};busy=false}
  }
  func connect(){remote("set -e\nhostname\nwhoami\ncommand -v sbatch\nquota\n")}
  func inspect(){remote("sinfo -o '%P %a %l %G'\nsacctmgr show association user=\"$USER\" format=Account,Partition,QOS -n\nmodule spider Python 2>&1 | head -60\n")}
@@ -56,7 +57,7 @@ struct Profile:Codable {
  func path(_ value:String)->String {value.hasPrefix("/") ? value:p.root+"/"+value}
  func cli(_ args:[String])->String {"srun "+([p.root+"/venv/bin/python","-m","rogue.cli"]+args).map(quote).joined(separator:" ")+"\n"}
  func prepare(_ action:String){
-  do{try resources();var body="cd "+quote(p.root+"/source")+"\n";let cfg=p.root+"/source/configs/rogue-100m.json"
+  do{try resources();pendingInferenceID=nil;var body="cd "+quote(p.root+"/source")+"\n";let cfg=p.root+"/source/configs/rogue-100m.json"
    switch action {
    case "Install":
     body="""
@@ -93,8 +94,13 @@ struct Profile:Codable {
    script=header(action.lowercased().replacingOccurrences(of:" ",with:"-"))+body;prepared=action;preview=true;save()
   }catch{self.error=error.localizedDescription}
  }
- func submit(){guard !script.isEmpty else{return};let payload=Data(script.utf8).base64EncodedString();let root=p.root
-  remote("set -euo pipefail\nmkdir -p "+quote(root)+"\ncd "+quote(root)+"\njobfile=$(mktemp rogue-XXXXXX.sbatch)\nprintf %s "+quote(payload)+" | base64 --decode > \"$jobfile\"\nsbatch --parsable \"$jobfile\"\n");preview=false;tab="Jobs + logs"
+ func submit(){guard !script.isEmpty else{return};let payload=Data(script.utf8).base64EncodedString();let root=p.root;let inferenceID=pendingInferenceID
+  remote("set -euo pipefail\nmkdir -p "+quote(root)+"\ncd "+quote(root)+"\njobfile=$(mktemp rogue-XXXXXX.sbatch)\nprintf %s "+quote(payload)+" | base64 --decode > \"$jobfile\"\nsbatch --parsable \"$jobfile\"\n"){output in
+   if let job=output.split(separator:"\n").map({String($0).components(separatedBy:";")[0]}).last(where:{valid($0,"^[0-9]+$")}) {
+    self.p.jobID=job;self.save()
+    if let id=inferenceID,let i=self.inferenceSession.jobs.firstIndex(where:{$0.id==id}){self.inferenceSession.jobs[i].jobID=job;self.inferenceSession.jobs[i].state="Submitted";self.saveInference()}
+   }
+  };preview=false;pendingInferenceID=nil;if inferenceID==nil{tab="Jobs + logs"}
  }
  enum Failure:LocalizedError {case message(String);var errorDescription:String?{if case .message(let s)=self{return s};return nil}}
 }

@@ -1,6 +1,6 @@
 # Train and deploy ROGUE on Virginia Tech ARC
 
-This is the v0.1 research implementation, not a pretrained assistant. Run the short checks before committing a full token budget. No model weights, corpus, Python environment or CUDA runtime are distributed in this repository.
+This is the v0.2 research implementation, not a pretrained assistant. Run the short checks before committing a full token budget. No model weights, corpus, Python environment or CUDA runtime are distributed in this repository.
 
 1. [Install and verify ARC resources](01-install.md)
 2. [Prepare the corpus and train four workers](02-pretraining.md)
@@ -19,3 +19,8 @@ Use project storage for retained exports/checkpoints and scratch for active toke
 Home: 640 GB/user; free project storage: 50 TB/PI across projects; cluster scratch: subject to available space and 90-day deletion; node-local `$TMPDIR`: deleted at job end. Project storage is not automatically backed up. Run `quota` to inspect your actual allocation. [ARC storage](https://www.docs.arc.vt.edu/resources/storage.html)
 
 The 2M monthly SU allowance is shared across a PI's free allocations. The proposal's illustrative one-A100 request costs approximately 116 SU/hour for one GPU, eight CPUs and 64 GB RAM under its cited rates. Confirm live billing and remaining allocation before training. Neither a 24–48-hour finish nor any throughput is a measured result for this release. [ARC allocations](https://www.docs.arc.vt.edu/pi_info/allocations.html)
+
+
+Chat and completions are available in v0.2.0. See [the guide](06-chat-completions.md) for saved history, ARC job submission, result retrieval, sampling, and CAA.
+
+[Measured A100 throughput and recommended batch size](07-benchmark-results.md).

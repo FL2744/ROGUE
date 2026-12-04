@@ -5,9 +5,11 @@ Download the Apple Silicon app linked in the main README. macOS 15 or later is r
 1. **Connection:** enter your ARC SSH username, host, account, absolute workspace and available Python module. Check connectivity/quota and discover live partitions. SSH keys/agent or native password/Duo prompts use the system SSH client. ROGUE does not store passwords; ordinary SSH host-key verification remains enabled.
 2. **Setup + corpus:** review and submit the installation job. Start corpus preparation with the default 10M-token cap and a new output directory. Use a separate directory and cap 0 for the full FineWeb sample.
 3. **Training:** benchmark 100 steps first. Set the final step budget using manifest counts. Run shared warm-up, then worker IDs 0–3 with run names `branch-0`…`branch-3`, all initialized from the completed warm-up export. Merge them when done. To resume, specify the same configuration and total step budget plus `runs/RUN/latest.pt`.
-4. **Inference + CAA:** select a completed model export, prompt and output limit. Set strength 0 for baseline. Upload matched-pair JSON to a new remote path or use the supplied illustrative pairs, submit calibration, then compare positive/negative strengths using the resulting basis.
-5. **Experiments:** run all-subset validation NLL and a separate-process TLS smoke experiment on an allocated node. The TLS button uses baseline steering; the CLI supports CAA and hybrid-TLS options for that experiment.
-6. **Jobs + logs:** refresh Slurm status, copy a numeric job ID from submission output, read its log, fetch the selected run's latest metrics, and export the session log. Cancellation asks for confirmation and targets only the entered job ID.
+4. **Chat:** send conversation turns as GPU jobs; fetch replies, retain history and export JSON.
+5. **Completions:** continue free-form prompts with temperature/top-p sampling or greedy decoding.
+6. **Inference + CAA:** select a completed model export, prompt and output limit. Set strength 0 for baseline. Upload matched-pair JSON to a new remote path or use the supplied illustrative pairs, submit calibration, then compare positive/negative strengths using the resulting basis.
+7. **Experiments:** run all-subset validation NLL and a separate-process TLS smoke experiment on an allocated node. The TLS button uses baseline steering; the CLI supports CAA and hybrid-TLS options for that experiment.
+8. **Jobs + logs:** refresh Slurm status, use the automatically captured job ID or enter another numeric job ID, read its log, fetch the selected run's latest metrics, and export the session log. Cancellation asks for confirmation and targets only the entered job ID.
 
 Every compute action produces an editable Slurm script before submission. “Save script” never submits. Heavy setup, preparation and inference run as jobs, not on login nodes. Installation can take time and jobs may queue; the app does not automatically assume completion or chain training before prerequisites finish. Submitting a job returns its ID in the session log. Closing the app does not cancel jobs. Commands may time out locally while a job continues remotely; inspect Slurm before retrying submission.
 
@@ -24,3 +26,6 @@ bash macos/build.sh
 ```
 
 The development app is ad hoc signed. For your own distributable build, configure your Developer ID and notarytool profile, then run `macos/release.sh`. Do not distribute an unaccepted or unstapled build as notarized. The release script verifies signing, Apple acceptance, stapling and Gatekeeper before packaging.
+
+
+Chat and completions are available in v0.2.0. See [the guide](06-chat-completions.md) for saved history, ARC job submission, result retrieval, sampling, and CAA.

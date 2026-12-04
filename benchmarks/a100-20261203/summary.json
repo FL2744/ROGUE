@@ -1,0 +1,140 @@
+{
+  "job_id": "9245383",
+  "host": "tc-dgx002",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_total_bytes": 85094825984,
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "python": "3.12.3 (main, Mar 31 2025, 13:08:51) [GCC 13.3.0]",
+  "config": {
+    "vocab_size": 50257,
+    "width": 512,
+    "layers": 10,
+    "heads": 8,
+    "context_ffn": 1536,
+    "worker_ffn": 2048,
+    "worker_layers": 3,
+    "branches": 4,
+    "max_seq": 1024,
+    "tokenizer": "openai-community/gpt2",
+    "tokenizer_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+  },
+  "dataset_manifest": {
+    "format": 1,
+    "dtype": "<u2",
+    "seed": 42,
+    "validation_fraction": 0.01,
+    "warmup_fraction": 0.1,
+    "overlap_fraction": 0.0,
+    "source": "HuggingFaceFW/fineweb:sample-10BT",
+    "source_revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+    "tokenizer": "openai-community/gpt2",
+    "tokenizer_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "unique_source_tokens_processed": 9999951,
+    "tokens": {
+      "validation": 88121,
+      "warmup": 979487,
+      "branch-0": 2315641,
+      "branch-1": 2035295,
+      "branch-2": 2338683,
+      "branch-3": 2242724
+    },
+    "documents": {
+      "validation": 147,
+      "warmup": 1473,
+      "branch-0": 3175,
+      "branch-1": 2977,
+      "branch-2": 3338,
+      "branch-3": 3169
+    },
+    "sha256": {
+      "validation": "20cb42a8c7c9cb07f3e69e0b253e4a6e9c13cc624a6958c852b85f13de0b0be4",
+      "warmup": "c1b78becf1d7fe471cc5f60d3c60d9af2e94a5bbf6f191c840386c8a218cefca",
+      "branch-0": "ca032e337f66b34622f6de02e86bcb4f0b0619880a624b68ca5412bb8798ef09",
+      "branch-1": "0df02c5d49a6e732692656345dd8a8567175c53f91075e9367c6a6e3bd757c3e",
+      "branch-2": "89f76a9030287e3932243b99b76d75f1e431de94d85307c85b66b9635fe904e1",
+      "branch-3": "4f72b6149e9a2a2e0bdb84444df88313c9f26786c9c52d0bd3c96befcd51f32c"
+    }
+  },
+  "runs": {
+    "warmup-b1": {
+      "batch": 1,
+      "seq": 256,
+      "accum": 1,
+      "segments": [
+        {
+          "wall_seconds": 18.387214191257954,
+          "completed_step": 40
+        }
+      ],
+      "measured_steps": 30,
+      "input_tokens": 7680,
+      "training_seconds": 2.3306378703564405,
+      "input_tokens_per_second": 3295.2352219461036,
+      "median_step_seconds": 0.07526492234319448,
+      "peak_allocated_gpu_bytes": 2114888192,
+      "initial_loss": 10.982800245285034,
+      "final_loss": 8.579305648803711,
+      "excludes": "startup, skipped steps, checkpoint/export I/O; no validation of language quality"
+    },
+    "warmup-b8": {
+      "batch": 8,
+      "seq": 256,
+      "accum": 1,
+      "segments": [
+        {
+          "wall_seconds": 12.562137028202415,
+          "completed_step": 20
+        },
+        {
+          "wall_seconds": 28.750953260809183,
+          "completed_step": 120
+        }
+      ],
+      "measured_steps": 100,
+      "input_tokens": 204800,
+      "training_seconds": 9.11439186707139,
+      "input_tokens_per_second": 22469.95773134404,
+      "median_step_seconds": 0.09027396142482758,
+      "peak_allocated_gpu_bytes": 4327985152,
+      "initial_loss": 10.926921606063843,
+      "final_loss": 7.414140343666077,
+      "excludes": "startup, skipped steps, checkpoint/export I/O; no validation of language quality"
+    },
+    "worker0-b8": {
+      "batch": 8,
+      "seq": 256,
+      "accum": 1,
+      "segments": [
+        {
+          "wall_seconds": 14.461687669157982,
+          "completed_step": 100
+        }
+      ],
+      "measured_steps": 90,
+      "input_tokens": 184320,
+      "training_seconds": 1.3303608987480402,
+      "input_tokens_per_second": 138548.87059102356,
+      "median_step_seconds": 0.014660964719951153,
+      "peak_allocated_gpu_bytes": 2201835520,
+      "initial_loss": 7.615484237670898,
+      "final_loss": 7.617181301116943,
+      "excludes": "startup, skipped steps, checkpoint/export I/O; no validation of language quality"
+    }
+  },
+  "git_commit": "6dee9f7bb9b5b54cfa784bdb719e5105a8608d7e",
+  "parameters": {
+    "unique_total": 98100224,
+    "context": 60344832,
+    "each_worker": 9438720,
+    "decoder_including_tied_embedding": 25732096
+  },
+  "checkpoint_resume_verified": true,
+  "illustrative_10BT_projection": {
+    "warmup_tokens": 1000000000,
+    "independent_tokens_total": 9000000000,
+    "training_hours": 30.40635966600449,
+    "limitations": "Same seq=256/batch=8, no checkpoint/evaluation/setup overhead. A short benchmark is not a completion guarantee; actual corpus counts and final hyperparameters control the budget."
+  },
+  "status": "complete"
+}

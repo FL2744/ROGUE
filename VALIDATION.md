@@ -1,4 +1,6 @@
-# Validation record — ROGUE 0.1.0
+# Validation record
+
+## Original ROGUE 0.1.0 checks
 
 ## Completed locally
 
@@ -26,3 +28,23 @@ Full 98M-model pretraining, A100 memory/throughput, CUDA resume reproducibility,
 The optional hybrid key-exchange setting was attempted locally and rejected by the Python SSL binding as an unknown curve name. It fails closed; **post-quantum transport is not a validated capability of v0.1**. Classical mutually authenticated TLS 1.3 is validated. The proposal describes the intended stronger profile separately from implemented release status.
 
 App UI automation was unavailable and system accessibility automation was not permitted; screenshots and native script-generation tests were used instead. These checks do not imply end-to-end ARC account verification.
+
+
+## Version 0.2.0 — December 4, 2026
+
+- 14 Python tests passed, including structured chat prompts, reproducible sampled
+  completion, context-limit errors, atomic result files and overwrite refusal.
+- Native script-generation checks passed, including chat/completion request
+  encoding, persistence and restoration. Swift release build succeeded.
+- Actual Chat and Completions windows were captured and visually inspected.
+- ARC job 9247081 completed with exit 0:0 on one A100. Both chat and sampled
+  completion produced result JSON using the earlier short warm-up checkpoint.
+  The 27-second allocation cost approximately 0.83 SUs at 110 SU/hour.
+  Outputs were mechanically valid but not useful language-quality evidence.
+- The new desktop generation path uses in-process worker/decoder execution in
+  a Slurm job, with SSH submission/retrieval. It does not benchmark TLS services.
+- Apple accepted notarization for 0.2.0; the ticket was stapled and Gatekeeper
+  verification passed. See RELEASE_STATUS.md.
+
+The older entries below/above describe their original release checks; ARC
+throughput is now documented in training/07-benchmark-results.md.

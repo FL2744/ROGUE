@@ -1,0 +1,7 @@
+JobIDRaw|State|ExitCode|ElapsedRaw|AllocTRES|NodeList
+9245383|COMPLETED|0:0|518|billing=116,cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=64G,node=1|tc-dgx002
+9245383.batch|COMPLETED|0:0|518|cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=64G,node=1|tc-dgx002
+9245383.extern|COMPLETED|0:0|518|billing=116,cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=64G,node=1|tc-dgx002
+9245383.0|COMPLETED|0:0|35|cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=64G,node=1|tc-dgx002
+9245383.1|COMPLETED|0:0|40|cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=64G,node=1|tc-dgx002
+9245383.2|COMPLETED|0:0|79|cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=64G,node=1|tc-dgx002

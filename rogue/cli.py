@@ -11,6 +11,7 @@ def main():
     q=sub.add_parser('calibrate');q.add_argument('--model',required=True);q.add_argument('--pairs',required=True);q.add_argument('--output',required=True);device(q)
     q=sub.add_parser('evaluate');q.add_argument('--model',required=True);q.add_argument('--data',required=True);q.add_argument('--output',required=True);q.add_argument('--seq',type=int,default=256);q.add_argument('--batches',type=int,default=10);q.add_argument('--method',choices=['probability','logit'],default='probability');steering(q);device(q)
     q=sub.add_parser('generate');q.add_argument('--model',required=True);q.add_argument('--prompt',required=True);q.add_argument('--max-tokens',type=int,default=32);steering(q);device(q)
+    q=sub.add_parser('infer-file');q.add_argument('--model',required=True);q.add_argument('--request',required=True);q.add_argument('--output',required=True);device(q)
     q=sub.add_parser('serve');q.add_argument('--model',required=True);q.add_argument('--role',choices=['context','worker','decoder'],required=True);q.add_argument('--worker',type=int,default=0);q.add_argument('--workers',nargs='*',default=[]);q.add_argument('--decoder');q.add_argument('--host',default='127.0.0.1');q.add_argument('--port',type=int,required=True);q.add_argument('--ca',required=True);q.add_argument('--cert',required=True);q.add_argument('--key',required=True);q.add_argument('--allow-client',nargs='+',required=True);q.add_argument('--timeout',type=float,default=10.);q.add_argument('--require-hybrid',action='store_true');q.add_argument('--basis');device(q)
     q=sub.add_parser('request');q.add_argument('--url',required=True);q.add_argument('--version',required=True);q.add_argument('--ca',required=True);q.add_argument('--cert',required=True);q.add_argument('--key',required=True);q.add_argument('--prompt',required=True);q.add_argument('--max-tokens',type=int,default=32);q.add_argument('--workers',nargs='+',type=int);q.add_argument('--method',choices=['probability','logit','ranked'],default='probability');q.add_argument('--strength',type=float,default=0);q.add_argument('--budget',type=float,default=.2);q.add_argument('--output');q.add_argument('--require-hybrid',action='store_true')
     a=p.parse_args()
@@ -37,6 +38,9 @@ def main():
     elif a.command in ('generate','evaluate'):
         from .evaluate import generate_local,evaluate
         (generate_local if a.command=='generate' else evaluate)(a)
+    elif a.command=='infer-file':
+        from .inference import run_request
+        run_request(a)
     elif a.command=='serve':
         from .service import serve
         serve(a)

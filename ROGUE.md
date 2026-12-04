@@ -5,11 +5,11 @@
 William Taggart  
 Modern and Classical Languages and Literatures, Virginia Tech  
 wtaggart@vt.edu  
-Research proposal · December 3, 2026
+Research proposal · December 4, 2026
 
 ## Abstract
 
-This proposal investigates whether a language model can tolerate missing computational workers and accept independently trained replacements by separating shared contextual processing from parallel feed-forward branches. A causal attention backbone supplies a common representation to four independently parameterized feed-forward networks (FFNs). A remotely hostable decoder converts each returned vector into a vocabulary distribution and averages the distributions of available workers. Generation remains defined with one valid response, although useful quality is an empirical question. The initial study targets approximately 100 million total parameters and the FineWeb 10-billion-token sample. A shared warm-up is followed by independent branch training against frozen attention and decoding interfaces. Evaluation emphasizes quality under worker loss, replacement compatibility, calibration, and communication behavior rather than superior benchmark accuracy or speed. Training begins on one NVIDIA A100 at Virginia Tech Advanced Research Computing; distributed inference is evaluated separately. Runtime and allocation figures are conditional estimates pending ARC profiling and full-scale validation.
+This proposal investigates whether a language model can tolerate missing computational workers and accept independently trained replacements by separating shared contextual processing from parallel feed-forward branches. A causal attention backbone supplies a common representation to four independently parameterized feed-forward networks (FFNs). A remotely hostable decoder converts each returned vector into a vocabulary distribution and averages the distributions of available workers. Generation remains defined with one valid response, although useful quality is an empirical question. The initial study targets approximately 100 million total parameters and the FineWeb 10-billion-token sample. A shared warm-up is followed by independent branch training against frozen attention and decoding interfaces. Evaluation emphasizes quality under worker loss, replacement compatibility, calibration, and communication behavior rather than superior benchmark accuracy or speed. Training begins on one NVIDIA A100 at Virginia Tech Advanced Research Computing; distributed inference is evaluated separately. Short single-A100 benchmarks establish prototype throughput; full-scale runtime and language quality remain unvalidated.
 
 ## Purpose and Research Context
 
@@ -45,7 +45,7 @@ $$
 \bar p_t(v)=\frac{1}{|A_t|}\sum_{i\in A_t}p_i(v\mid x_{\leq t}),\qquad x_{t+1}=\arg\max_v\bar p_t(v).
 $$
 
-A is the nonempty set of valid responses received before a deadline. The primary method is equal-weight probability averaging, or soft voting, not ranked-choice voting. With one response it reduces exactly to that branch’s distribution. With no responses the request waits, retries, or returns an explicit unavailable status; the protocol does not invent a prediction. Greedy selection gives a reproducible initial comparison. Sampling from the averaged distribution is a later generation option, with a centrally recorded random seed.
+A is the nonempty set of valid responses received before a deadline. The primary method is equal-weight probability averaging, or soft voting, not ranked-choice voting. With one response it reduces exactly to that branch’s distribution. With no responses the request waits, retries, or returns an explicit unavailable status; the protocol does not invent a prediction. Greedy selection gives a reproducible initial comparison. The desktop generation path also supports temperature and nucleus sampling from the averaged distribution, with a recorded random seed.
 
 An instant-runoff ablation will rank a fixed common candidate set, count first preferences, eliminate the least-supported token, and transfer ballots until a winner remains. Candidate construction, truncation and deterministic tie-breaking must be fixed before evaluation. With four voters and a large vocabulary, ties are an expected complication. Averaging logits is another distinct control: after softmax it yields a normalized geometric rather than arithmetic combination of branch probabilities. No voting rule is assumed to improve quality merely because more workers participate.
 
@@ -169,6 +169,19 @@ An illustrative allocation S = 40M, B = 10M and H = 20M produces 0.96 exaFLOPs f
 
 A 24–48-hour single-A100 run is a plausible target if measured rates and omitted work support it; it is not a delivery promise. At 116 SU/hour, 48 running hours cost 5,568 SUs. Reserve 10,000–30,000 SUs for the first complete run including uncertainty and recovery, and approximately 32,000–95,000 for debugging, controls and a repeat. These are planning envelopes, about 1.6–4.8 percent of a fully available 2M allocation for the campaign. A 15–30-minute steady-state benchmark per phase, with peak memory and actual step FLOPs, replaces these assumptions before the full launch.
 
+### Observed Single-A100 Throughput
+
+ARC job 9245866 completed on one A100-SXM4-80GB with eight CPU cores and 64 GB host RAM. The 98,100,224-parameter implementation used BF16, sequence length 1024 and accumulation one. Batch sizes 8, 16, 32, 64 and 128 were attempted separately for shared warm-up and worker-only training; batch 128 exhausted memory in both phases. Each successful sweep measured at least 90 seconds after 20 excluded startup steps. Batch 32 then received a five-minute confirmation for each phase. Table 4 reports these confirmations; memory is peak PyTorch allocated memory, not total device use.
+
+**Table 4.** Observed five-minute confirmation runs on one A100 80GB; input-token rates exclude startup and checkpoint/export I/O.
+
+| Phase | Batch | Tokens/s | Allocated GiB |
+| --- | --- | --- | --- |
+| Shared warm-up | 32 | 38,590 | 33.8 |
+| Independent worker 0 | 32 | 227,011 | 25.1 |
+
+Batch 64 yielded only a small speed gain while roughly doubling activation memory, so batch 32 is the recommended throughput starting point for both phases. The allocation lasted 1547 seconds and consumed approximately 49.85 SUs at its observed 116 SU/hour billing weight. Applying the confirmed step rates to 1B shared tokens and 9B total worker tokens gives 18.2 GPU-hours before operational overhead. This assumes sequential worker training at the measured worker-0 rate. The small corpus was reused repeatedly, and these runs do not compare convergence or language quality. Gradient accumulation and the effective optimization batch remain separate experimental choices. A previous short GPU test verified checkpoint interruption and resume; full pretraining has not begun.
+
 ## Persistence and Staged Execution
 
 Checkpointing is an implementation requirement. Each checkpoint stores component weights, optimizer and scheduler states, phase and token counts, per-branch data cursors, packing/shuffle state, random states, and any precision-scaler state. Frozen shared versions are referenced by immutable hashes. Write periodically, initially every 15 minutes, to persistent shared storage; publish a completion marker only after all files are durable. Retain multiple complete checkpoints and an explicit warm-up boundary checkpoint. A deliberate stop-and-resume test must verify continuation before a long job is submitted.
@@ -176,6 +189,14 @@ Checkpointing is an implementation requirement. Each checkpoint stores component
 ARC documents zero billing on preemptable partitions in exchange for cancellation and requeue, and doubled billing for short QoS [17]. A scheduler restart does not restore the training process’s memory. The script must discover and load the latest complete checkpoint, and normal wall-time expiry may require resubmission. The first sustained run should use an ordinary partition; preemptable runs follow only after recovery is validated. No termination-warning interval is assumed.
 
 Execution proceeds through four gates. First, implement causal masking, individual branch losses, probability averaging and a complete restart path, checking the one-worker identity and rejection of stale responses. Second, profile both phases and run a small-token comparison to detect degenerate branch behavior. Third, complete the nominal FineWeb schedule and the priority controls, documenting any changed warm-up budget. Fourth, run separate-process omission and replacement tests, followed by controlled cluster network impairment. Internet deployment and larger models remain later work contingent on these results.
+
+## Desktop Chat and Completion Workflows
+
+Version 0.2 adds native Chat and Completions workspaces to the macOS controller. Each request packages a model export path, prompt or conversation, output budget, sampling controls and optional CAA settings into a scheduled ARC GPU job. The desktop records the Slurm job identifier, retrieves the atomic result file on demand, and stores conversation turns and request metadata locally for subsequent inspection and JSON export. Generation uses all four workers and arithmetic probability averaging; the existing separate-service experiment remains available for network and worker-loss studies.
+
+Chat serializes optional system text and alternating user and assistant turns as ordinary text. It is an experimental interaction surface, not evidence that base-model pretraining supplies instruction-following behavior. The entire formatted prefix and reserved reply must fit the context limit; excessive inputs fail with token counts instead of silently truncating history. Temperature zero selects the maximum-probability token. Positive temperature and nucleus filtering support sampled completions with a recorded seed. EOS, the output budget and generated role boundaries delimit replies. Each turn runs in a fresh scheduled process, so this workflow has queue latency and does not stream tokens or maintain a persistent server.
+
+CAA is applied at the same worker-to-decoder boundary as other generation paths. Results record model version, token counts, finish reason, elapsed time, sampling settings and basis identity. SSH protects desktop job submission and result retrieval; in-process generation adds no network service hop. Distributed component traffic continues to use mutually authenticated TLS 1.3. No full-scale pretrained ROGUE weights are distributed with the desktop application.
 
 ## Expected Contribution and Limits
 
@@ -185,7 +206,7 @@ Shared context and correlated FFNs may yield little complementarity. Early freez
 
 ## AI Disclosure
 
-Codex assisted with research-design discussion, literature discovery, drafting, equations, diagrams and document production. Codex also assisted with the accompanying prototype implementation and local checks. No full-scale pretraining or ARC GPU run is reported; runtime and effectiveness at the proposed scale remain unmeasured. Responsibility for the final text remains with the author. This draft does not assert completed author review.
+Codex assisted with research-design discussion, literature discovery, drafting, equations, diagrams and document production. Codex also assisted with the accompanying prototype implementation and local checks. Short ARC GPU benchmarks are reported separately from full-scale pretraining; effectiveness at the proposed scale remains unmeasured. Responsibility for the final text remains with the author. This draft does not assert completed author review.
 
 ## References
 

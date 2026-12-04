@@ -19,6 +19,6 @@ print('Release files:',len(files),'bytes:',sum(f.stat().st_size for f in files))
 if a.dry_run:
  print('\n'.join(manifest));raise SystemExit
 api=HfApi();info=api.model_info(a.repo);assert not info.private,'Target must already be public'
-result=api.create_commit(repo_id=a.repo,repo_type='model',commit_message='Release ROGUE 0.1.0: distributed model prototype, CAA, ARC workflows and notarized macOS app',operations=[CommitOperationAdd(path_in_repo=str(f.relative_to(root)),path_or_fileobj=str(f)) for f in files])
+result=api.create_commit(repo_id=a.repo,repo_type='model',commit_message='Release ROGUE 0.2.0: native chat and completions, ARC benchmarks, updated proposal and notarized macOS app',operations=[CommitOperationAdd(path_in_repo=str(f.relative_to(root)),path_or_fileobj=str(f)) for f in files])
 print(result.commit_url)
 (root/'verification/published.json').write_text(json.dumps({'repo':a.repo,'commit':result.oid,'url':result.commit_url},indent=2))

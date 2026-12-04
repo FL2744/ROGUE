@@ -21,7 +21,10 @@ The native script-generation test can be run without ARC access:
 
 ```bash
 swiftc -swift-version 5 -parse-as-library \
-  macos/Sources/Workspace.swift macos/Sources/Process.swift macos/Tests/main.swift \
+  macos/Sources/Workspace.swift macos/Sources/Process.swift macos/Sources/Inference.swift macos/Tests/main.swift \
   -o /tmp/rogue-native-tests
 /tmp/rogue-native-tests
 ```
+
+
+Chat and completions are available in v0.2.0. See [the guide](../training/06-chat-completions.md) for saved history, ARC job submission, result retrieval, sampling, and CAA.
