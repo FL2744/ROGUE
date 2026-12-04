@@ -1,0 +1,22 @@
+{
+  "campaign": "fineweb10bt-20261204",
+  "model": "rogue-100m",
+  "parameters": 98100224,
+  "dataset": "HuggingFaceFW/fineweb",
+  "configuration": "sample-10BT",
+  "dataset_revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+  "tokenizer_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "validation_fraction": 0.01,
+  "warmup_fraction": 0.1,
+  "extra_overlap_fraction": 0,
+  "seq": 1024,
+  "batch": 32,
+  "accum": 1,
+  "learning_rate": 0.0003,
+  "seed": 42,
+  "bf16": true,
+  "save_every": 1000,
+  "training_gpu_count": 1,
+  "remote_campaign": "/projects/will_taggart_mcll/rogue/campaigns/fineweb10bt-20261204",
+  "model_config_sha256": "a9e6a026b4b09323b9c0d6ff88503086626c5c5d4c4bb3e0387833b467a2b3ac"
+}
