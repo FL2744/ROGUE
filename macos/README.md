@@ -1,0 +1,27 @@
+# ROGUE for macOS
+
+Native SwiftUI/AppKit ARC controller, Apple Silicon, macOS 15+. No Python environment or model weights are embedded. See [the desktop workflow](../training/05-macos.md).
+
+```bash
+bash macos/build.sh
+```
+
+The output is `macos/dist/ROGUE.app`, ad hoc signed for development.
+
+To sign and notarize your own release, use an installed Developer ID Application certificate and an existing notarytool Keychain profile:
+
+```bash
+SIGNING_IDENTITY='Developer ID Application: Your Name (TEAMID)' \
+NOTARY_PROFILE='your-notary-profile' bash macos/release.sh
+```
+
+The release process signs both executables with hardened runtime, submits the app to Apple, requires Accepted status, staples the ticket, verifies Gatekeeper, and then creates the distributable ZIP. Credentials are not part of this repository. If interrupted after submission, use the saved submission ID to inspect or wait for that submission before retrying.
+
+The native script-generation test can be run without ARC access:
+
+```bash
+swiftc -swift-version 5 -parse-as-library \
+  macos/Sources/Workspace.swift macos/Sources/Process.swift macos/Tests/main.swift \
+  -o /tmp/rogue-native-tests
+/tmp/rogue-native-tests
+```

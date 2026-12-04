@@ -1,0 +1,13 @@
+{
+  "vocab_size": 50257,
+  "width": 512,
+  "layers": 10,
+  "heads": 8,
+  "context_ffn": 1536,
+  "worker_ffn": 2048,
+  "worker_layers": 3,
+  "branches": 4,
+  "max_seq": 1024,
+  "tokenizer": "openai-community/gpt2",
+  "tokenizer_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+}

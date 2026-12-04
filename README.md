@@ -1,0 +1,124 @@
+---
+language:
+- en
+license: mit
+inference: false
+tags:
+- research
+- distributed-inference
+- pytorch
+- activation-steering
+- macos
+- slurm
+- language-model
+---
+
+<img src="assets/rogue-icon.png" width="180" alt="ROGUE: four silver worker wings converging at a shared output" />
+
+# ROGUE
+
+**Resilient Output Generation Using Ensembles**  
+*Shared Attention and Independently Trainable Workers for Distributed Language Modeling*
+
+ROGUE is a research prototype that separates a language model into a shared context service, independent feed-forward workers, and a shared decoder. Workers can disappear without making the next prediction undefined, provided at least one valid response remains. Whether the resulting model produces useful language—and how quality changes under worker loss—is an experimental question.
+
+**[Download the native macOS app](https://huggingface.co/will-taggart/ROGUE/resolve/main/downloads/ROGUE-0.1.0-macOS-arm64.zip?download=true)** · Apple Developer ID signed and notarized · Apple Silicon · macOS 15+  
+[Release/signing verification](RELEASE_STATUS.md) · [Checksums](downloads/SHA256SUMS.txt) · [Complete ARC training instructions](training/README.md)
+
+**Project proposal:** [PDF](https://huggingface.co/will-taggart/ROGUE/resolve/main/ROGUE.pdf?download=true) · [Markdown](ROGUE.md) · [LaTeX](ROGUE.tex) · [Proposal source ZIP](https://huggingface.co/will-taggart/ROGUE/resolve/main/ROGUE-Source.zip?download=true)
+
+**Status:** working v0.1 software prototype with small-model local tests. No pretrained ROGUE weights or benchmark-quality claims are supplied. Full FineWeb training and ARC CUDA throughput have not yet been validated. The repository hosts source, app, icon, proposal and instructions—not the corpus, training outputs, or Python/PyTorch/CUDA environment.
+
+## Architecture
+
+```text
+Input text / committed tokens
+              │
+ [Tokenizer + embedding + causal attention/FFNs + KV cache]
+              │ contextual vector
+       ┌──────┼──────┬──────┐
+       ▼      ▼      ▼      ▼
+    Worker 0 Worker 1 Worker 2 Worker 3
+     SwiGLU   SwiGLU  SwiGLU  SwiGLU
+       └──────┴──────┴──────┘
+              │ separate worker vectors
+              ▼
+ [Optional per-worker CAA → shared normalization/head]
+              │ separate vocabulary distributions
+              ▼
+ [Average available probabilities → select next token]
+              │
+              └── back to context component
+```
+
+All inter-service network traffic uses mutually authenticated **TLS 1.3**. In this initial protocol, the context coordinator relays worker outputs to the decoder. Context, workers and decoder can be separate processes or hosts. Training starts in one process on one A100; distributed inference is a separate experiment.
+
+The main prediction rule is **probability averaging**, not hidden-vector averaging or ranked-choice voting. With one response, it equals that worker's distribution. Zero responses return unavailable. Logit averaging and a bounded top-candidate instant-runoff vote are included as experimental comparisons. Shared context and decoder are still critical dependencies; this is not decentralized consensus or Byzantine fault tolerance.
+
+## Existing components, new arrangement
+
+| Component | Implementation |
+|---|---|
+| Tokenizer | Pinned, MIT-licensed GPT-2 tokenizer; no GPT-2 model weights |
+| Causal context | PyTorch scaled-dot-product attention, RMSNorm, learned positions, residual SwiGLU blocks and cached keys/values |
+| Independent workers | Three residual SwiGLU FFNs each; no attention or session state |
+| Decoder | Shared RMSNorm and vocabulary projection, tied to input embeddings during training |
+| Aggregation | Arithmetic probability mixture in stable log space; logit and ranked-vote controls |
+| CAA | Per-worker matched activation differences injected before decoder normalization |
+| Transport | Bounded JSON RPC, TLS 1.3, client identity allowlists, model/position checks and replay window |
+| Desktop | Native SwiftUI/AppKit, system SSH, native authentication prompts, editable Slurm jobs |
+
+The default configuration has **98,100,224 unique parameters**, width 512, ten context blocks and four workers of **9,438,720 parameters each**. Exported component files are safetensors. The vocabulary weight is physically copied to context and decoder deployments even though it is one tied parameter during training. Exact counts are recorded in every export manifest. See [architecture and limits](training/03-services.md).
+
+## Contrastive activation addition
+
+CAA is an optional module **between the worker outputs and decoder**. For each worker, matched positive/negative examples produce a mean activation difference, normalized to unit RMS. During decoding, a signed strength scales that direction relative to the current worker-vector RMS; a separate budget caps the displacement. The shared head then converts each steered vector to probabilities before averaging.
+
+This follows the calibration and displacement-control ideas in [AFFECTOR-ARC](https://huggingface.co/will-taggart/AFFECTOR-ARC), adapted to ROGUE's worker boundary, and the method described by [Rimsky et al. (ACL 2024)](https://aclanthology.org/2024.acl-long.828/). It does not reuse AFFECTOR's Qwen layer hooks or emotion atlas. Strength **0 bypasses steering exactly**; negative values reverse direction. Calibration is tied to the complete model artifact version and must be repeated after weight changes. Behavioral efficacy is unmeasured.
+
+The CLI and macOS app support calibration, signed strength, RMS budget and comparative evaluation. [CAA instructions and controls](training/04-experiments.md)
+
+## Train on ARC
+
+Start with [the full training guide](training/README.md). The workflow is:
+
+1. Install dependencies on ARC and verify the environment inside a GPU allocation.
+2. Stream and tokenize a pinned FineWeb 10BT sample. Deterministically reserve validation, common warm-up, and four independent branch streams. Optional extra overlap is configurable.
+3. Benchmark a short run. Select the full step budget from actual token counts and measured throughput.
+4. Train all components during common warm-up. Freeze context and decoder, then train each worker separately against its own stream.
+5. Merge workers only when their frozen shared interfaces match. Evaluate all 15 nonempty worker subsets and optional CAA controls.
+6. Run separate TLS services and measure failures, reconnection and latency.
+
+Training checkpoints include optimizer, data position and RNG state and support interruption/resume. The preparation pass itself is not resumable. Corpus fractions balance documents approximately, not exact token counts. A proposed 24–48-hour run is **not a measured delivery estimate**.
+
+## Native macOS app
+
+![ROGUE native ARC workspace](assets/app-connection.png)
+
+The desktop follows the restrained native interface of [ARC-Explorer](https://huggingface.co/will-taggart/ARC-Explorer) and [AFFECTOR-ARC](https://huggingface.co/will-taggart/AFFECTOR-ARC). Its six workspaces cover connection/resources, setup/corpus, training/merging, generation/CAA, experiments, and jobs/logs. Every compute action opens an editable Slurm script before submission. Jobs continue after the app closes. The Mac does not host the training environment.
+
+[Desktop walkthrough](training/05-macos.md) · [Swift source](macos/) · [Build and release instructions](macos/README.md)
+
+## Local development checks
+
+With Python 3.11+ and a compatible PyTorch wheel:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e '.[test,data]'
+python -m pytest -q
+python scripts/smoke.py --output /tmp/rogue-smoke-NEW
+```
+
+The smoke script uses a tiny byte-tokenizer model and synthetic text. It trains all phases, calibrates CAA, evaluates subsets and starts real TLS processes. It tests implementation mechanics, not language-model capability. [Validation record](VALIDATION.md)
+
+## Security and deployment scope
+
+TLS 1.3 is mandatory for service RPC. An optional `--require-hybrid` profile requires X25519MLKEM768 support and fails on unsupported runtimes; ordinary TLS 1.3 is not automatically post-quantum. The tested Python SSL binding cannot select this hybrid group, so the hybrid option currently fails closed on that runtime; only the classical TLS 1.3 path is validated. Development certificates use classical authentication. Component hosts can see their inputs and outputs. Request-local KV state, bounded concurrency and in-memory replay detection make this a controlled research deployment; production Internet operation requires additional supervision, PKI lifecycle management, durable sessions and abuse controls. [Transport details](training/03-services.md)
+
+## Licensing and attribution
+
+Code: MIT, Copyright 2026 William Taggart. Upstream libraries, tokenizer and dataset retain their own licenses. [Third-party notices](THIRD_PARTY.md). No FineWeb documents or third-party model weights are redistributed. The icon was generated with OpenAI's image-generation tool; its prompt is recorded in [asset provenance](assets/PROVENANCE.md).
+
+William Taggart · Modern and Classical Languages and Literatures · Virginia Tech. Independent research software, not an official ARC service.
