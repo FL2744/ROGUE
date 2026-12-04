@@ -22,11 +22,13 @@ tags:
 
 ROGUE is a research prototype that separates a language model into a shared context service, independent feed-forward workers, and a shared decoder. Workers can disappear without making the next prediction undefined, provided at least one valid response remains. Whether the resulting model produces useful language—and how quality changes under worker loss—is an experimental question.
 
-**[Download the native macOS app](https://huggingface.co/will-taggart/ROGUE/resolve/main/downloads/ROGUE-0.2.0-macOS-arm64.zip?download=true)** · Apple Developer ID signed and notarized · Apple Silicon · macOS 15+
+**[Download the native macOS app](https://github.com/FL2744/ROGUE/releases/download/v0.2/ROGUE-0.2.0-macOS-arm64.zip)** · Apple Developer ID signed and notarized · Apple Silicon · macOS 15+
 
 [Release/signing verification](RELEASE_STATUS.md) · [Checksums](downloads/SHA256SUMS.txt) · [Complete ARC training instructions](training/README.md)
 
-**Project proposal:** [PDF](https://huggingface.co/will-taggart/ROGUE/resolve/main/ROGUE.pdf?download=true) · [Markdown](ROGUE.md) · [LaTeX](ROGUE.tex) · [Proposal source ZIP](https://huggingface.co/will-taggart/ROGUE/resolve/main/ROGUE-Source.zip?download=true)
+**Repositories:** [GitHub](https://github.com/FL2744/ROGUE) · [Hugging Face](https://huggingface.co/will-taggart/ROGUE) · [ROGUE 0.2 release](https://github.com/FL2744/ROGUE/releases/tag/v0.2)
+
+**Project proposal:** [PDF](ROGUE.pdf) · [Markdown](ROGUE.md) · [LaTeX](ROGUE.tex) · [Proposal source ZIP](ROGUE-Source.zip)
 
 **Status:** working v0.2 software prototype with local tests and single-A100 ARC benchmarks. No pretrained ROGUE weights or benchmark-quality claims are supplied. ARC CUDA throughput and checkpoint recovery have been tested; full FineWeb training and language quality remain unvalidated. The repository hosts source, app, icon, proposal and instructions—not the corpus, training outputs, or Python/PyTorch/CUDA environment.
 
