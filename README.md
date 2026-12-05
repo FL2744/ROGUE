@@ -13,7 +13,7 @@ tags:
 - language-model
 ---
 
-<img src="assets/rogue-icon.png" width="180" alt="ROGUE: Bosch-inspired owl-headed dwelling with four independent bird workers" />
+<img src="assets/rogue-icon.png" width="180" alt="ROGUE: Bright Bosch-inspired owl in a turquoise egg with a red trumpet flower" />
 
 # ROGUE
 
@@ -31,6 +31,8 @@ ROGUE is a research prototype that separates a language model into a shared cont
 **Project proposal:** [PDF](ROGUE.pdf) · [Markdown](ROGUE.md) · [LaTeX](ROGUE.tex) · [Proposal source ZIP](ROGUE-Source.zip)
 
 The paper includes worker-count and shared-width scaling experiments, related work on independent experts and sparse upcycling, conditional larger-model compute budgets grounded in the single-A100 benchmark, and collaborative worker development with a proposed agent-assisted weight-space programming experiment.
+
+The macOS workspace uses horizontal blue-selected tabs, light and dark panel styling, and a text-only header. The sidebar labels the app **EXPERIMENTAL SOFTWARE**.
 
 **Status:** working v0.2 software prototype with local tests and single-A100 ARC benchmarks. No pretrained ROGUE weights or benchmark-quality claims are supplied. ARC CUDA throughput and checkpoint recovery have been tested; full FineWeb training and language quality remain unvalidated. The repository hosts source, app, icon, proposal and instructions—not the corpus, training outputs, or Python/PyTorch/CUDA environment.
 

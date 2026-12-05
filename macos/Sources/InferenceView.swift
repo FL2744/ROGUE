@@ -17,13 +17,13 @@ struct InferenceView:View {
     if s.inferenceSession.messages.isEmpty{Text("Start a conversation with your exported ROGUE model.").foregroundStyle(.secondary)}
     ForEach(s.inferenceSession.messages){m in VStack(alignment:.leading,spacing:5){Text(m.role.uppercased()).font(.caption.bold());Text(m.content).textSelection(.enabled)}.padding(12).frame(maxWidth:.infinity,alignment:.leading).background(.primary.opacity(m.role=="user" ? 0.07:0.03),in:RoundedRectangle(cornerRadius:8))}
     TextEditor(text:$s.inferenceSession.draft).frame(height:90).border(.secondary.opacity(0.25))
-    HStack{Button("Review chat job…"){s.prepareInference("chat")}.buttonStyle(.borderedProminent);Button("New chat"){s.newChat()};Button("Export history…"){s.exportInference()}}.disabled(s.busy)
+    HStack{Button("Review chat job…"){s.prepareInference("chat")}.buttonStyle(MonochromeActionStyle());Button("New chat"){s.newChat()};Button("Export history…"){s.exportInference()}}.disabled(s.busy)
     Text("Full history plus the reply must fit 1,024 tokens. Oversized requests fail with a token-count explanation; history is never silently truncated.").font(.caption).foregroundStyle(.secondary)
    }
   } else {
    Panel(title:"Text completion"){
     Text("Prompt").font(.headline);TextEditor(text:$s.inferenceSession.completionPrompt).frame(height:150).border(.secondary.opacity(0.25))
-    HStack{Button("Review completion job…"){s.prepareInference("completion")}.buttonStyle(.borderedProminent);Button("Export results…"){s.exportInference()}}.disabled(s.busy)
+    HStack{Button("Review completion job…"){s.prepareInference("completion")}.buttonStyle(MonochromeActionStyle());Button("Export results…"){s.exportInference()}}.disabled(s.busy)
    }
   }
   Panel(title:"Requests and results"){

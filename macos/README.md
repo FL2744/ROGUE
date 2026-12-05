@@ -28,3 +28,7 @@ swiftc -swift-version 5 -parse-as-library \
 
 
 Chat and completions are available in v0.2.0. See [the guide](../training/06-chat-completions.md) for saved history, ARC job submission, result retrieval, sampling, and CAA.
+
+## Appearance
+
+The workspace uses blue selected horizontal tabs, light/dark section surfaces and monochrome action buttons, inspired by ARC Explorer. The header is text-only; the approved owl artwork remains the Dock/Finder icon. The sidebar contains project links, log export and a red `EXPERIMENTAL SOFTWARE` label.
