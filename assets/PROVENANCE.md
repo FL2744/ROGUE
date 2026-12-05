@@ -9,3 +9,5 @@ Design prompt and refinements:
 The approved final revision is used in versions 0.1.0 and 0.2.0; both downloads are signed and notarized again after the resource change. The native 0.2.0 app has a text-only header, horizontal blue-selected workspace tabs, ARC Explorer-inspired light/dark surfaces, and a small red EXPERIMENTAL SOFTWARE label. The legacy 0.1.0 app retains its original interface and functionality.
 
 App screenshots are actual, unretouched native captures of ROGUE 0.2.0 build 4, refreshed December 5, 2026. Connection, Chat, Completions and CAA show blank/default inputs, no configured account, and no fabricated training or generation results.
+
+The Chat screenshot was recaptured from the installed `/Applications/ROGUE.app` on December 5, 2026 with the pointer moved to the title bar. The top 100 pixels (window chrome and pointer) were cropped. No application pixels were retouched. The same crop is used as Figure 3 in the technical paper.

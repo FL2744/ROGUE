@@ -627,6 +627,15 @@
     ],
     [
       "p",
+      "Figure 3 shows the Generation: Chat workspace in the native macOS application. Model and sampling controls sit above the conversation editor; the CAA disclosure exposes optional steering settings. The interface prepares a job for review rather than sending an immediate request to a continuously running chat server."
+    ],
+    [
+      "figure",
+      "chat-workspace",
+      "Generation: Chat in ROGUE 0.2.0 (build 4). The native macOS controller provides model selection, output budget, sampling settings, optional CAA steering, conversation input, job review and history export. The screenshot shows the initial empty conversation, not generated results or evidence of model quality."
+    ],
+    [
+      "p",
       "Chat serializes optional system text and alternating user and assistant turns as ordinary text. It is an experimental interaction surface, not evidence that base-model pretraining supplies instruction-following behavior. The entire formatted prefix and reserved reply must fit the context limit; excessive inputs fail with token counts instead of silently truncating history. Temperature zero selects the maximum-probability token. Positive temperature and nucleus filtering support sampled completions with a recorded seed. EOS, the output budget and generated role boundaries delimit replies. Each turn runs in a fresh scheduled process, so this workflow has queue latency and does not stream tokens or maintain a persistent server."
     ],
     [
