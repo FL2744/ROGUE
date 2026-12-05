@@ -1,11 +1,11 @@
 # ROGUE 0.2.0 release
 
 - Platform: Apple Silicon, macOS 15 or later.
-- Peer update: invitations, saved peers and native TLS availability checks, version 0.2.0 build 5.
+- Local generation update: Chat and Completions with local shared context/decoding and selected saved workers, version 0.2.0 build 6.
 - Bundle identifier: `edu.vt.taggart.rogue`.
 - Developer ID Application: William Taggart (`HQSX3AJ8U7`).
 - Hardened runtime and timestamped signatures applied to the app and SSH authentication helper.
-- Apple notarization submission: `b825a4c8-cd83-4473-b06c-fd471415d79d`.
+- Apple notarization submission: `a79fdb9d-6749-472f-991a-e046c3cf7b0e`.
 - Apple status: **Accepted** (December 5, 2026, Eastern time).
 - Ticket stapled and validated.
 - `codesign --verify --deep --strict` and Gatekeeper assessment passed.

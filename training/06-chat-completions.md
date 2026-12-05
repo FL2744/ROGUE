@@ -1,7 +1,6 @@
 # Chat and text completions
 
-ROGUE 0.2.0 adds dedicated **Chat** and **Completions** workspaces. These use
-an exported ROGUE model on an ARC GPU node. They do not download a separate
+ROGUE 0.2.0 adds dedicated **Chat** and **Completions** workspaces. Choose **ARC GPU job** for an exported model on an ARC GPU node, or **Local + saved peers** for shared context/decoding on your Mac with remote FFN workers. [Configure local generation](10-local-generation.md). The ARC workflow below uses an exported model on a GPU node. They do not download a separate
 assistant model or run GPU work on a login node. No pretrained weights are
 included in the app.
 

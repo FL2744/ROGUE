@@ -58,3 +58,11 @@ Native peer tests exercise invitation schema/origin validation, persistence, dup
 Final local verification: 32 Python tests passed with native peer integration and Kubo enabled; existing native script-generation checks passed. IPv6 endpoint normalization has a native regression check. The updated app is version 0.2.0 build 5, signed, notarized and Gatekeeper-verified.
 
 The installed `/Applications/ROGUE.app` was inspected through its native interface: the Peers tab, invitation form, saved entry details and removal confirmation rendered and operated correctly. The temporary UI test entry was removed.
+
+## Local shared-context generation with saved peers (build 6)
+
+Tiny-model tests compare Chat and Completions against all-in-process generation, with binary/JSON transport, greedy/seeded sampling and nonzero CAA. Exact generated token IDs and text matched on the same CPU runtime. Tests load only context and decoder files on the client, exercise three-worker and all-worker loss, reject mismatched model versions, duplicate IDs, wrong pins and incorrect identity passwords, and exercise the stdin CLI without writing passwords to results. A compiled Swift harness verifies actual helper execution, automatic conversation updates, completion results, settings/history persistence, legacy history decoding and cancellation. No ARC campaign was changed. This is not a full-model or Internet performance benchmark.
+
+Build 6 verification: 36 Python tests passed with Kubo and both native integration harnesses enabled; the eight existing native ARC script-generation workflows also passed.
+
+Build 6 was signed, notarized, stapled and installed at `/Applications/ROGUE.app`. The native UI was inspected in both generation modes; runtime configuration can be collapsed. Installed executable bytes match the notarized release build.

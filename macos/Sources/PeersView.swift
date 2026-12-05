@@ -58,7 +58,7 @@ struct PeersView:View {
     }
    }
    if !message.isEmpty {Text(message).font(.caption).foregroundStyle(.secondary)}
-   Text("Peers are a discovery and diagnostic tool. They do not yet route Chat or Completions to remote workers. Those workflows still use ARC jobs. A reachable TLS endpoint or private network is required; invitations do not bypass firewalls.").font(.caption).foregroundStyle(.secondary)
+   Text("Choose Local + saved peers in Chat or Completions to use these workers with context and decoding on your Mac. A reachable TLS endpoint or private network is required; invitations do not bypass firewalls.").font(.caption).foregroundStyle(.secondary)
   }.onChange(of:selected){_,_ in ca=selectedPeer?.caPath ?? "";identity=selectedPeer?.identityPath ?? "";password="";message=""}
    .onAppear{if !store.error.isEmpty{error=store.error}}
    .alert("ROGUE peers",isPresented:Binding(get:{!error.isEmpty},set:{if !$0{error=""}})){Button("OK"){error=""}}message:{Text(error)}

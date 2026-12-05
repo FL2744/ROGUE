@@ -12,3 +12,5 @@
 - **SwiGLU:** Noam Shazeer, GLU Variants Improve Transformer. https://arxiv.org/abs/2002.05202
 
 The repository does not bundle library installations, CUDA, the corpus, external model weights or Apple credentials. The paper's bibliography supplies the research references. `LICENSE` applies to original and MIT-derived project code, not to externally hosted data or dependencies.
+
+- **cryptography:** optional installed dependency for PKCS#12 client identity loading in local peer generation. Upstream licensing and source: https://github.com/pyca/cryptography . Not embedded in the Mac app.

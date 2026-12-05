@@ -92,11 +92,12 @@ def peer_name(cert):
     return names[0]
 
 class RPC:
-    def __init__(self,url,context,timeout=10,mode='json'):
+    def __init__(self,url,context,timeout=10,mode='json',fingerprint=None):
         if mode not in ('json','binary'):raise ValueError('unknown transport mode')
-        self.mode=mode
+        self.mode=mode;self.fingerprint=fingerprint
+        if fingerprint is not None and (not isinstance(fingerprint,str) or len(fingerprint)!=64 or any(c not in '0123456789abcdef' for c in fingerprint)):raise ValueError('invalid certificate fingerprint')
         p=urlsplit(url)
-        if p.scheme!='https' or not p.hostname or p.path not in ('','/') or p.username:raise ValueError('use an HTTPS origin without path or credentials')
+        if p.scheme!='https' or not p.hostname or p.path not in ('','/') or p.username or p.password or p.query or p.fragment:raise ValueError('use an HTTPS origin without path or credentials')
         self.host=p.hostname;self.port=p.port or 443;self.context=context;self.timeout=timeout;self.local=threading.local()
     def close(self):
         conn=getattr(self.local,'conn',None)
@@ -108,6 +109,11 @@ class RPC:
         if conn is not None and time.monotonic()-getattr(self.local,'used',0)>10:self.close();conn=None
         if conn is None:conn=http.client.HTTPSConnection(self.host,self.port,context=self.context,timeout=self.timeout);self.local.conn=conn
         try:
+            if conn.sock is None:
+                conn.connect()
+                if self.fingerprint is not None:
+                    import hashlib,hmac
+                    if not hmac.compare_digest(hashlib.sha256(conn.sock.getpeercert(binary_form=True)).hexdigest(),self.fingerprint):raise ValueError('server certificate fingerprint mismatch')
             conn.request('POST',path,body,{'Content-Type':content_type,'Content-Length':str(len(body))})
             response=conn.getresponse();raw=response.read(MAX_BODY+1)
             if len(raw)>MAX_BODY:raise ValueError('response too large')

@@ -21,7 +21,7 @@ The native script-generation test can be run without ARC access:
 
 ```bash
 swiftc -swift-version 5 -parse-as-library \
-  macos/Sources/Workspace.swift macos/Sources/Process.swift macos/Sources/Inference.swift macos/Sources/Peers.swift macos/Tests/main.swift \
+  macos/Sources/Workspace.swift macos/Sources/Process.swift macos/Sources/Inference.swift macos/Sources/Peers.swift macos/Sources/LocalGeneration.swift macos/Tests/main.swift \
   -o /tmp/rogue-native-tests
 /tmp/rogue-native-tests
 ```
@@ -36,3 +36,5 @@ The workspace uses blue selected horizontal tabs, light/dark section surfaces an
 ## Trusted peers
 
 Build 5 adds **Connection → Peers** with invitation creation/import/export, persistent peer entries and native TLS 1.3 availability checks. See [the peer guide](../training/09-peers.md) for credentials, trust checks, networking limits and the native integration test. No Python is required on the Mac for peer checks.
+
+Build 6 adds local CPU context/decoding with selected saved workers in Chat and Completions. A separate Python environment with `rogue-lm[peers]` and matching model exports is required; [setup guide](../training/10-local-generation.md). The native peer health checks still need no Python.

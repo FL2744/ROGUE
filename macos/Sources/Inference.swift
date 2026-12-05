@@ -7,6 +7,7 @@ struct InferenceJob: Codable, Identifiable {
  var id:String; var mode:String; var output:String; var host:String; var user:String
  var jobID=""; var state="Prepared"; var text=""; var details=""; var prompt:String
  var requestJSON:String
+ var backend:String?=nil
 }
 struct InferenceSession: Codable {
  var messages:[ChatMessage]=[];var jobs:[InferenceJob]=[]
@@ -18,7 +19,7 @@ extension Workspace {
  func prepareInference(_ mode:String){
   do{
    try resources()
-   guard !inferenceSession.jobs.contains(where:{$0.mode=="chat" && ["Prepared","Submitted"].contains($0.state)}) || mode != "chat" else{throw Failure.message("Fetch or discard the pending chat request before sending another turn.")}
+   guard !inferenceSession.jobs.contains(where:{$0.mode=="chat" && ["Prepared","Submitted","Running","Interrupted"].contains($0.state)}) || mode != "chat" else{throw Failure.message("Fetch or discard the pending chat request before sending another turn.")}
    guard let n=Int(p.tokens),(1...512).contains(n),let temperature=Double(inferenceSession.temperature),temperature.isFinite,(0...2).contains(temperature),let top=Double(inferenceSession.topP),top>0,top<=1,let seed=UInt32(inferenceSession.seed),let strength=Double(p.strength),strength.isFinite,abs(strength)<=10,let budget=Double(p.budget),budget.isFinite,(0...2).contains(budget) else{throw Failure.message("Check output tokens, temperature, top-p, seed, and CAA controls.")}
    let id=UUID().uuidString;let folder=p.root+"/runs/inference/"+id
    var request:[String:Any] = ["id":id,"mode":mode,"max_tokens":n,"temperature":temperature,"top_p":top,"seed":seed,"strength":strength,"budget":budget,"basis":path(p.basis)]
@@ -33,6 +34,7 @@ extension Workspace {
   }catch{self.error=error.localizedDescription}
  }
  func fetchInference(_ id:String){
+  if inferenceSession.jobs.first(where:{$0.id==id})?.backend=="saved_peers"{fetchLocalResult(id);return}
   guard let job=inferenceSession.jobs.first(where:{$0.id==id}),job.state != "Discarded" else{return}
   guard p.host==job.host,p.user==job.user else{error="Reconnect to the host and user that submitted this request.";return}
   let code="if [ -f "+quote(job.output)+" ]; then cat -- "+quote(job.output)+"; else printf '%s\\n' 'ROGUE_RESULT_PENDING'; "+(job.jobID.isEmpty ? "" : "sacct -j "+quote(job.jobID)+" -X --format=JobID,State,ExitCode -n")+"; fi\n"
@@ -50,6 +52,6 @@ extension Workspace {
   }
  }
  func discardInference(_ id:String){if let i=inferenceSession.jobs.firstIndex(where:{$0.id==id}){inferenceSession.jobs[i].state="Discarded";saveInference()}}
- func newChat(){guard !inferenceSession.jobs.contains(where:{$0.mode=="chat" && ["Prepared","Submitted"].contains($0.state)}) else{error="Fetch or discard the pending request first. Discarding does not cancel its Slurm job.";return};inferenceSession.messages=[];inferenceSession.draft="";saveInference()}
+ func newChat(){guard !inferenceSession.jobs.contains(where:{$0.mode=="chat" && ["Prepared","Submitted","Running","Interrupted"].contains($0.state)}) else{error="Fetch or discard the pending request first. Discarding does not cancel its Slurm job.";return};inferenceSession.messages=[];inferenceSession.draft="";saveInference()}
  func exportInference(){let panel=NSSavePanel();panel.nameFieldStringValue="ROGUE-inference.json";if panel.runModal() == .OK,let url=panel.url{do{try JSONEncoder().encode(inferenceSession).write(to:url,options:.atomic)}catch{self.error=error.localizedDescription}}}
 }

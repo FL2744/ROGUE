@@ -2,7 +2,7 @@
 
 ROGUE 0.2.0 build 5 adds **Connection → Peers**: create/import/export worker invitations, retain a local peer list, and explicitly check availability. The Mac uses native networking for these checks; it needs neither Python nor model weights. The worker host still runs the Python/PyTorch service described in [the deployment guide](03-services.md).
 
-This is discovery and diagnostics. Saved peers are not automatically used by Chat or Completions, which still submit ARC inference jobs. The app does not launch a local worker, traverse NAT, operate a relay, publish a public directory, or download linked weights. Deploy services separately and use the CLI coordinator's `--workers ID=https://host:port` registration when running a distributed experiment. No running training campaign needs modification.
+Build 6 adds **Local + saved peers** to Chat and Completions, using selected entries with context and decoding on your Mac. See [local generation setup](10-local-generation.md). ARC jobs remain a separate mode. The app does not launch worker services, traverse NAT, operate a relay, publish a public directory, or download linked weights. Deploy workers separately; no running training campaign needs modification.
 
 ## 1. Prepare a worker and credentials
 

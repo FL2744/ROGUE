@@ -32,4 +32,4 @@ Chat and completions are available in v0.2.0. See [the guide](06-chat-completion
 
 ## Peer invitations and availability
 
-Open **Connection → Peers** to create or import worker invitations, save local authentication paths and check a worker over TLS 1.3. See [the peer guide](09-peers.md). This is separate from ARC SSH settings and does not change training or Chat/Completions job routing.
+Open **Connection → Peers** to create or import worker invitations, save local authentication paths and check a worker over TLS 1.3. See [the peer guide](09-peers.md). This is separate from ARC SSH settings. Chat and Completions can optionally use [local context and saved workers](10-local-generation.md); training still runs on ARC.

@@ -26,3 +26,5 @@ Chat and completions are available in v0.2.0. See [the guide](06-chat-completion
 [Measured A100 throughput and recommended batch size](07-benchmark-results.md).
 
 [Optional IPFS artifact distribution](08-ipfs.md) · [Trusted peer invitations and availability](09-peers.md).
+
+[Local Chat and Completions with saved peers](10-local-generation.md).

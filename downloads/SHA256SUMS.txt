@@ -1,2 +1,2 @@
 b08fd5fbbee892f5161ddc1b914c5d7f52e50a3c6a2e2e3cd998fba3111d2acc  downloads/ROGUE-0.1.0-macOS-arm64.zip
-6d6e0d6050927c9479d17bf77bb57ea2281dd37aa2094ba7a1bac2d3257de307  downloads/ROGUE-0.2.0-macOS-arm64.zip
+1847016c95ee6f4031c5913a09cbf6badef66dc9a56c321e65950c6faadf3235  downloads/ROGUE-0.2.0-macOS-arm64.zip
