@@ -24,4 +24,4 @@ xcrun stapler validate "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
 spctl --assess --type execute --verbose=2 "$app"
 ditto -c -k --keepParent "$app" downloads/ROGUE-0.2.0-macOS-arm64.zip
-shasum -a 256 downloads/ROGUE-0.2.0-macOS-arm64.zip > downloads/SHA256SUMS.txt
+shasum -a 256 downloads/ROGUE-*-macOS-arm64.zip > downloads/SHA256SUMS.txt

@@ -13,7 +13,7 @@ tags:
 - language-model
 ---
 
-<img src="assets/rogue-icon.png" width="180" alt="ROGUE: four silver worker wings converging at a shared output" />
+<img src="assets/rogue-icon.png" width="180" alt="ROGUE: Bosch-inspired owl-headed dwelling with four independent bird workers" />
 
 # ROGUE
 
