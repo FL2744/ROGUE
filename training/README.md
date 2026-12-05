@@ -24,3 +24,5 @@ The 2M monthly SU allowance is shared across a PI's free allocations. The propos
 Chat and completions are available in v0.2.0. See [the guide](06-chat-completions.md) for saved history, ARC job submission, result retrieval, sampling, and CAA.
 
 [Measured A100 throughput and recommended batch size](07-benchmark-results.md).
+
+[Optional IPFS artifact distribution](08-ipfs.md) · [Trusted peer invitations and availability](09-peers.md).

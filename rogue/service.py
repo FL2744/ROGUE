@@ -6,7 +6,7 @@ from .artifacts import load_component
 from .model import aggregate,instant_runoff
 from .tokenizer import load_tokenizer
 from .steering import Steering
-from .transport import MAX_BODY,RPC,ReplayGuard,envelope,peer_name,tls_context
+from .transport import MAX_BODY,JSON_TYPE,BINARY_TYPE,encode_message,decode_message,RPC,ReplayGuard,envelope,peer_name,tls_context
 
 class Service:
     def __init__(self,args):
@@ -16,10 +16,10 @@ class Service:
         if args.role=='context':
             self.tokenizer=load_tokenizer(self.config)
             ctx=tls_context(args.ca,args.cert,args.key,hybrid=args.require_hybrid)
-            self.workers={int(s.split('=',1)[0]):RPC(s.split('=',1)[1],ctx,args.timeout) for s in args.workers}
+            self.workers={int(s.split('=',1)[0]):RPC(s.split('=',1)[1],ctx,args.timeout,mode=args.transport) for s in args.workers}
             if not self.workers or any(not 0<=i<self.config.branches for i in self.workers):raise ValueError('registered workers required')
             if len(self.workers)!=len(args.workers):raise ValueError('duplicate worker IDs')
-            self.decoder=RPC(args.decoder,ctx,args.timeout);self.pool=concurrent.futures.ThreadPoolExecutor(max_workers=len(self.workers))
+            self.decoder=RPC(args.decoder,ctx,args.timeout,mode=args.transport);self.pool=concurrent.futures.ThreadPoolExecutor(max_workers=len(self.workers))
         if args.role=='decoder' and args.basis:self.steering=Steering(args.basis,self.version,self.config.width,self.config.branches)
     def tensor(self,values):
         if not isinstance(values,list) or len(values)!=self.config.width:raise ValueError('wrong vector width')
@@ -29,7 +29,7 @@ class Service:
     def handle(self,path,request):
         self.replay.accept(request)
         if request.get('version')!=self.version:raise ValueError('model version mismatch')
-        if path=='/health':return {'role':self.args.role,'worker':self.args.worker,'version':self.version,'tls':'TLSv1.3','hybrid_required':self.args.require_hybrid}
+        if path=='/health':return {'role':self.args.role,'worker':self.args.worker,'version':self.version,'tls':'TLSv1.3','hybrid_required':self.args.require_hybrid,'transport':self.args.transport}
         if path=='/worker' and self.args.role=='worker':
             h=self.tensor(request['hidden']);y=self.module(h)
             return {'worker':self.args.worker,'position':request['position'],'version':self.version,'hidden':y[0,0].float().cpu().tolist()}
@@ -79,7 +79,7 @@ class Service:
             if type(token)!=int or not 0<=token<self.config.vocab_size:raise ValueError('invalid decoded token')
             tokens.append(token);new.append(token);trace.append({'position':position,'token':token,'workers':response['workers'],'failures':failed,'seconds':time.monotonic()-t,'steering':response['steering']})
             if token==self.tokenizer.eos_token_id:break
-        return {'text':self.tokenizer.decode(new),'token_ids':new,'version':self.version,'method':request.get('method','probability'),'seconds':time.monotonic()-began,'trace':trace}
+        return {'text':self.tokenizer.decode(new),'token_ids':new,'version':self.version,'method':request.get('method','probability'),'transport':self.args.transport,'seconds':time.monotonic()-began,'trace':trace}
 
 def serve(args):
     service=Service(args);allowed=set(args.allow_client)
@@ -87,14 +87,18 @@ def serve(args):
     class Handler(BaseHTTPRequestHandler):
         protocol_version='HTTP/1.1'
         def do_POST(self):
+            self.response_mode='json'
             try:
+                kind=self.headers.get('Content-Type','').split(';',1)[0].strip().lower()
+                if kind not in (JSON_TYPE,BINARY_TYPE):raise ValueError('unsupported content type')
+                self.response_mode='binary' if kind==BINARY_TYPE else 'json'
                 if peer_name(self.connection.getpeercert()) not in allowed:self.reply(403,{'error':'unauthorized client identity'});return
                 if self.headers.get('Transfer-Encoding'):raise ValueError('chunked requests unsupported')
                 n=int(self.headers.get('Content-Length','0'))
                 if not 0<n<=MAX_BODY:raise ValueError('invalid body size')
                 raw=self.rfile.read(n)
                 if len(raw)!=n:raise ValueError('truncated request')
-                request=json.loads(raw)
+                request=decode_message(raw,kind)
                 if not isinstance(request,dict):raise ValueError('JSON object required')
                 if not service.lock.acquire(blocking=False):self.reply(503,{'error':'service busy'});return
                 try:response=service.handle(self.path,request)
@@ -103,7 +107,7 @@ def serve(args):
             except (ValueError,KeyError,TypeError,OverflowError) as e:self.reply(400,{'error':str(e)[:256]})
             except Exception as e:self.reply(503,{'error':str(e)[:256]})
         def reply(self,status,payload):
-            body=json.dumps(payload,allow_nan=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+            body,kind=encode_message(payload,self.response_mode);self.send_response(status);self.send_header('Content-Type',kind);self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
         def log_message(self,fmt,*items):print(json.dumps({'service':args.role,'http':fmt%items,'time':time.time()}),flush=True)
     ctx=tls_context(args.ca,args.cert,args.key,server=True,hybrid=args.require_hybrid)
     class Server(ThreadingHTTPServer):

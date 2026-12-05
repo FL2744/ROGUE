@@ -48,3 +48,13 @@ App UI automation was unavailable and system accessibility automation was not pe
 
 The older entries below/above describe their original release checks; ARC
 throughput is now documented in training/07-benchmark-results.md.
+
+## Binary transport, IPFS and native peers (December 5, 2026)
+
+Binary FP32 and JSON modes were compared over real local TLS services: exact worker vectors and decoder results for all 15 nonempty worker subsets and probability, logit and ranked aggregation; generated token IDs matched an in-process reference. Malformed binary frames and tensor limits were tested. Offline Kubo 0.43.1 tests exercised component-only publish/fetch, artifact hash/version checks, size limits and corrupt-weight rejection. No trained weights were published to public IPFS.
+
+Native peer tests exercise invitation schema/origin validation, persistence, duplicate/conflict handling, secret-free export, and removal. A compiled Swift client connected to the actual Python worker using TLS 1.3 and a PKCS#12 client identity; incorrect fingerprints, model/worker mismatches, unauthorized identities, wrong passwords and unreachable endpoints were rejected. Availability is a point-in-time health check, not evidence of model quality, throughput, or Internet readiness. No ARC jobs or campaign files were changed.
+
+Final local verification: 32 Python tests passed with native peer integration and Kubo enabled; existing native script-generation checks passed. IPv6 endpoint normalization has a native regression check. The updated app is version 0.2.0 build 5, signed, notarized and Gatekeeper-verified.
+
+The installed `/Applications/ROGUE.app` was inspected through its native interface: the Peers tab, invitation form, saved entry details and removal confirmation rendered and operated correctly. The temporary UI test entry was removed.

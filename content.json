@@ -206,8 +206,32 @@
       "A replacement experiment freezes all existing components and trains a fresh branch against the published interface. One replacement retains the original internal width, while a later variant changes width and learns an adapter. Evaluation measures the tokens and compute required to recover individual and ensemble performance. Version compatibility is explicit: old workers are not assumed compatible after the attention backbone or decoder changes. Distribution packages contain a manifest, weights, interface hash, tokenizer hash and training provenance."
     ],
     [
+      "subsection",
+      "Binary tensors and comparison transport"
+    ],
+    [
       "p",
-      "Cluster deployment will first place branches in separate processes and then on separate allocated workers. Network impairment tests introduce recorded delays, bandwidth limits and outages. A single-token BF16 interface of width 512 carries 1,024 bytes per vector; one request and one response total 2 KiB per worker before transport overhead. Four workers therefore exchange 8 KiB per generation step, excluding replication and control traffic. Prefill, batching and training multiply these payloads. Internet latency still lies on every autoregressive step, even when bandwidth is modest. Sending one hidden vector per worker avoids transmitting an entire vocabulary distribution."
+      "The implemented service protocol supports binary FP32 vectors and the original JSON comparison mode over mutually authenticated TLS 1.3. Binary messages contain a magic identifier, a bounded JSON metadata header and contiguous little-endian FP32 vector payloads. Width, byte counts, tensor references and finite values are checked before evaluation. Responses match the incoming encoding; the context service selects its outbound encoding explicitly. The CLI defaults to binary while direct Python RPC callers retain the JSON default for compatibility. There is no silent format downgrade, and these changes do not alter in-process training."
+    ],
+    [
+      "p",
+      "A width-512 FP32 vector contains 2,048 bytes. One request and response total 4 KiB per worker; four workers exchange 16 KiB per generated token, plus 8 KiB when their returned vectors are relayed to the separate decoder. These counts exclude metadata, HTTP/TLS framing and decoder control messages. BF16 transport could halve vector payloads but is not implemented. Batch size and the number of transmitted positions multiply payload size. Internet latency remains on each autoregressive step even when bandwidth is modest."
+    ],
+    [
+      "p",
+      "Local tests compared JSON and binary responses from the same loaded workers and decoder. Worker vectors matched exactly, decoder results agreed for all 15 nonempty worker subsets under probability, logit and ranked voting, and generated token sequences matched an in-process reference. Malformed frames, invalid tensor descriptors and size limits were exercised. These CPU fixture tests establish protocol equivalence, not Internet throughput or cross-device numerical identity."
+    ],
+    [
+      "subsection",
+      "Artifact distribution through HF and IPFS"
+    ],
+    [
+      "p",
+      "Artifacts and live computation have separate paths. HF repositories can identify versioned worker weights, while optional Kubo CLI commands publish and fetch component packages through IPFS [31]. A package contains the model manifest, configuration and selected safetensors files; arbitrary files from the source directory are excluded. Fetching requires an expected model version obtained through a trusted channel, verifies hashes and bounds file sizes before exposing the completed directory. Offline Kubo 0.43.1 tests exercised round trips and rejection of corrupt, oversized and mismatched artifacts; no trained weights were published to public IPFS during validation."
+    ],
+    [
+      "p",
+      "An IPFS content identifier addresses content rather than a running service, and is distinct from the manifest version and raw file hashes [32]. The publisher pins its package locally; continued network availability requires an online provider retaining the content. Downloads alone do not promise permanent cache retention [31]. Live vectors remain on direct TLS connections. Neither an HF repository nor an IPFS identifier proves that a compatible worker is online; the native peer workflow makes that distinction explicit."
     ],
     [
       "p",
@@ -409,7 +433,7 @@
     ],
     [
       "p",
-      "The current 9,438,720-parameter worker requires approximately 18.9 MB for BF16 weight values, excluding metadata and runtime memory. This makes local tensor inspection and artifact exchange manageable, but does not make millions of numerical values suitable for direct inclusion in an agent prompt. An agent would use scripts to examine selected matrices, activation statistics and candidate edits. Workers in a future 1B or 4B system must be sized explicitly: their affordability depends on how parameters are divided, not only on total model size. Evaluation still requires the shared context and decoder, or compatible cached context vectors for fixed-prefix tests; autoregressive rollouts require the shared services."
+      "The current 9,438,720-parameter worker requires approximately 37.8 MB for FP32 weight values, or 18.9 MB if stored in BF16, excluding metadata and runtime memory. The current service loads FP32 parameters. This makes local tensor inspection and artifact exchange manageable, but does not make millions of numerical values suitable for direct inclusion in an agent prompt. An agent would use scripts to examine selected matrices, activation statistics and candidate edits. Workers in a future 1B or 4B system must be sized explicitly: their affordability depends on how parameters are divided, not only on total model size. Evaluation still requires the shared context and decoder, or compatible cached context vectors for fixed-prefix tests; autoregressive rollouts require the shared services."
     ],
     [
       "p",
@@ -641,6 +665,26 @@
     [
       "p",
       "CAA is applied at the same worker-to-decoder boundary as other generation paths. Results record model version, token counts, finish reason, elapsed time, sampling settings and basis identity. SSH protects desktop job submission and result retrieval; in-process generation adds no network service hop. Distributed component traffic continues to use mutually authenticated TLS 1.3. No full-scale pretrained ROGUE weights are distributed with the desktop application."
+    ],
+    [
+      "subsection",
+      "Trusted peer invitations and availability"
+    ],
+    [
+      "p",
+      "Build 5 adds Connection: Peers to the native controller. An operator creates a public invitation describing an already deployed worker: a name, HTTPS origin, complete model-manifest version, worker ID and SHA-256 fingerprint of the server leaf certificate. An optional HF repository and exact commit identify artifact provenance separately from the service address. Users import, retain, export and remove these entries. Identical invitations are deduplicated, while conflicting identities at a saved endpoint require explicit removal and replacement. Invitations are not digitally signed and must be exchanged or verified through a trusted channel."
+    ],
+    [
+      "p",
+      "Credential files remain separate. The app stores local paths to a trusted CA certificate and PKCS#12 client identity; the identity password is used in memory and cleared from the input field after checking. Importing an invitation does not trigger networking. A requested availability check uses native macOS networking to send a fresh authenticated health request over TLS 1.3, checks the CA chain, hostname, validity and certificate fingerprint, and requires the expected worker role, ID and model version. Redirects are refused, responses are bounded to 16 KiB and request lifetime is bounded. The interface displays a timestamped result; status resets to unchecked on restart rather than presenting an old success as current availability."
+    ],
+    [
+      "p",
+      "A compiled Swift client was tested against the actual Python worker with isolated development certificates. Tests covered successful mutual authentication, wrong certificate fingerprints, incompatible model versions and worker IDs, unauthorized client identities, incorrect identity passwords and an unreachable endpoint. Invitation persistence and secret-free export were checked separately. These local tests do not establish Internet reachability or inference performance. The native probe enforces TLS 1.3 but does not enforce or certify the optional hybrid post-quantum group described earlier."
+    ],
+    [
+      "p",
+      "The peer list is a discovery and diagnostic facility, not automatic routing for Chat or Completions. Those workflows continue to use scheduled ARC jobs. Distributed CLI experiments still register worker endpoints explicitly. Reachable addresses or a private network are required; automatic NAT traversal, relay service, public peer discovery, reputation and adversarial-result validation remain future work. Health checks establish neither worker quality nor confidentiality from a worker operator."
     ],
     [
       "section",
@@ -903,6 +947,22 @@
       "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights",
       "Author research blog, November 2, 2026; accessed December 4, 2026",
       "https://rikiyat.github.io/blog/weight-space-programming/"
+    ],
+    [
+      "ipfscli",
+      "IPFS Project",
+      "2026",
+      "Kubo CLI",
+      "Online documentation; accessed December 5, 2026",
+      "https://docs.ipfs.tech/reference/kubo/cli/"
+    ],
+    [
+      "ipfscid",
+      "IPFS Project",
+      "2026",
+      "Content Identifiers (CIDs)",
+      "Online documentation; accessed December 5, 2026",
+      "https://docs.ipfs.tech/concepts/content-addressing/"
     ]
   ]
 }

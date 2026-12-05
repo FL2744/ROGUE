@@ -29,3 +29,7 @@ The development app is ad hoc signed. For your own distributable build, configur
 
 
 Chat and completions are available in v0.2.0. See [the guide](06-chat-completions.md) for saved history, ARC job submission, result retrieval, sampling, and CAA.
+
+## Peer invitations and availability
+
+Open **Connection → Peers** to create or import worker invitations, save local authentication paths and check a worker over TLS 1.3. See [the peer guide](09-peers.md). This is separate from ARC SSH settings and does not change training or Chat/Completions job routing.

@@ -45,16 +45,18 @@ struct MainView:View {
  var body:some View{VStack(spacing:0){header;Divider();HStack(spacing:0){sidebar;Divider();VStack(alignment:.leading,spacing:18){workspaceNavigation;ScrollView{VStack(alignment:.leading,spacing:18){Text(s.tab).font(.system(size:24,weight:.semibold));content}.padding(.bottom,4)}}.padding(22)};Divider();HStack{Circle().fill(s.busy ? .orange:.secondary).frame(width:7,height:7);Text(s.status).font(.system(size:11,design:.monospaced));Spacer();Text("RESEARCH PROTOTYPE · GPU COMPUTE ON ARC").font(.system(size:9,design:.monospaced))}.padding(12)}.background(scheme == .dark ? Color.black:Color.white).foregroundStyle(.primary).alert("ROGUE",isPresented:Binding(get:{!s.error.isEmpty},set:{if !$0{s.error=""}})){Button("OK"){s.error=""}}message:{Text(s.error)}.sheet(isPresented:$s.preview){scriptSheet}}
  var header:some View{HStack(spacing:18){VStack(alignment:.leading,spacing:4){Text("ROGUE").font(.system(size:48,weight:.black)).tracking(-2.5);Text("RESILIENT OUTPUT GENERATION USING ENSEMBLES").font(.system(size:9,design:.monospaced)).tracking(1.2);Text("Shared context → Independent workers → CAA → Decoder").font(.system(size:11)).foregroundStyle(.secondary)};Spacer();VStack(alignment:.trailing){Text("ARC RESEARCH WORKSPACE").font(.system(size:10,design:.monospaced));Picker("Appearance",selection:$s.p.appearance){Text("System").tag("System");Text("Light").tag("Light");Text("Dark").tag("Dark")}.pickerStyle(.segmented).labelsHidden().frame(width:210);if s.busy{ProgressView().controlSize(.small)}}}.padding(24)}
  var sidebar:some View{VStack(alignment:.leading,spacing:8){Text("ONE A100 · FOUR WORKERS").font(.system(size:10,design:.monospaced));Text("Start with a short benchmark. ARC throughput is benchmarked. Language quality remains unvalidated.").font(.caption).foregroundStyle(.secondary);Text("EXPERIMENTAL SOFTWARE").font(.system(size:10,weight:.semibold,design:.monospaced)).tracking(1.2).foregroundStyle(Color.red);Spacer();Button("Project + proposal"){NSWorkspace.shared.open(URL(string:"https://huggingface.co/will-taggart/ROGUE")!)};Button("Training instructions"){NSWorkspace.shared.open(URL(string:"https://huggingface.co/will-taggart/ROGUE/tree/main/training")!)};Button("Export logs…"){s.exportLog()};Text("v0.2.0 · macOS 15+").font(.caption2).foregroundStyle(.secondary)}.padding(18).frame(width:240)}
- var workspaceGroup:Int {switch s.tab {case "Connection":return 0;case "Setup + corpus","Training":return 1;case "Chat","Completions","Inference + CAA":return 2;default:return 3}}
+ var workspaceGroup:Int {switch s.tab {case "Connection","Peers":return 0;case "Setup + corpus","Training":return 1;case "Chat","Completions","Inference + CAA":return 2;default:return 3}}
  var workspaceSelection:Binding<Int>{Binding(get:{workspaceGroup},set:{s.tab=["Connection","Setup + corpus","Chat","Experiments"][$0]})}
  var workspaceNavigation:some View {VStack(spacing:12){
   BlueTabs(title:"Workspace",selection:workspaceSelection,options:[("01  Connection",0),("02  Training",1),("03  Generation",2),("04  Research",3)])
+  if workspaceGroup==0 {BlueTabs(title:"Connection workspace",selection:$s.tab,options:[("ARC connection","Connection"),("Peers","Peers")])}
   if workspaceGroup==1 {BlueTabs(title:"Training workspace",selection:$s.tab,options:[("Setup + corpus","Setup + corpus"),("Pretraining","Training")])}
   if workspaceGroup==2 {BlueTabs(title:"Generation workspace",selection:$s.tab,options:[("Chat","Chat"),("Completions","Completions"),("Inference + CAA","Inference + CAA")])}
   if workspaceGroup==3 {BlueTabs(title:"Research workspace",selection:$s.tab,options:[("Experiments","Experiments"),("Jobs + logs","Jobs + logs")])}
  }}
  @ViewBuilder var content:some View {switch s.tab {
  case "Connection":connection
+ case "Peers":PeersView(store:s.peerStore)
  case "Setup + corpus":setup
  case "Training":training
  case "Chat":InferenceView(chat:true)

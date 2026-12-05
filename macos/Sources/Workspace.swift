@@ -10,6 +10,7 @@ struct Profile:Codable {
 @MainActor final class Workspace:ObservableObject {
  @Published var p=Profile();@Published var tab="Connection";@Published var log="";@Published var script="";@Published var busy=false;@Published var status="Ready";@Published var error="";@Published var prepared="";@Published var preview=false
  @Published var inferenceSession=InferenceSession(); var pendingInferenceID:String?
+ lazy var peerStore=PeerStore(directory:support)
  let support:URL
  init(supportOverride:URL?=nil){support=supportOverride ?? FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("ROGUE");try? FileManager.default.createDirectory(at:support,withIntermediateDirectories:true);if let data=try? Data(contentsOf:support.appendingPathComponent("profile.json")),let value=try? JSONDecoder().decode(Profile.self,from:data){p=value};if let data=try? Data(contentsOf:support.appendingPathComponent("inference.json")),let value=try? JSONDecoder().decode(InferenceSession.self,from:data){inferenceSession=value};let args=CommandLine.arguments;if let i=args.firstIndex(of:"--preview-tab"),args.count>i+1{tab=args[i+1]};if let i=args.firstIndex(of:"--preview-appearance"),args.count>i+1{p.appearance=args[i+1]}}
  func save(){saveInference();do{try JSONEncoder().encode(p).write(to:support.appendingPathComponent("profile.json"),options:.atomic);status="Profile saved"}catch{self.error=error.localizedDescription}}

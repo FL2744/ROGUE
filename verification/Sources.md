@@ -303,3 +303,23 @@ Primary: https://rikiyat.github.io/blog/weight-space-programming/
 Corroboration/resolution: Author-hosted article metadata and full experimental descriptions checked December 4, 2026. Blog report; no independent replication or peer-reviewed publication established.
 
 Claim/access scope: Experiments 8 and additional Gemma test: targeted loop repair versus unestablished reasoning gain. Used as motivation for a proposed experiment, not evidence of ROGUE efficacy.
+
+## [31] ipfscli
+
+Identity: IPFS Project. 2026. Kubo CLI. Online documentation; accessed December 5, 2026.
+
+Primary: https://docs.ipfs.tech/reference/kubo/cli/
+
+Corroboration/resolution: Official Kubo RPC reference and pin-files guide cross-checked; same project provenance, not independent research. Offline Kubo 0.43.1 exercised add/cat and pin behavior. Accessed December 5, 2026.
+
+Claim/access scope: Component artifact publication/retrieval and retention semantics; not computation or a live peer registry.
+
+## [32] ipfscid
+
+Identity: IPFS Project. 2026. Content Identifiers (CIDs). Online documentation; accessed December 5, 2026.
+
+Primary: https://docs.ipfs.tech/concepts/content-addressing/
+
+Corroboration/resolution: Official content-addressing guide and linked CID inspector explanations; same provenance. No independent experimental claim. Accessed December 5, 2026.
+
+Claim/access scope: Content identifiers address content, not endpoints, and are distinct from raw file hashes.

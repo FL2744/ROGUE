@@ -21,7 +21,7 @@ The native script-generation test can be run without ARC access:
 
 ```bash
 swiftc -swift-version 5 -parse-as-library \
-  macos/Sources/Workspace.swift macos/Sources/Process.swift macos/Sources/Inference.swift macos/Tests/main.swift \
+  macos/Sources/Workspace.swift macos/Sources/Process.swift macos/Sources/Inference.swift macos/Sources/Peers.swift macos/Tests/main.swift \
   -o /tmp/rogue-native-tests
 /tmp/rogue-native-tests
 ```
@@ -32,3 +32,7 @@ Chat and completions are available in v0.2.0. See [the guide](../training/06-cha
 ## Appearance
 
 The workspace uses blue selected horizontal tabs, light/dark section surfaces and monochrome action buttons, inspired by ARC Explorer. The header is text-only; the approved owl artwork remains the Dock/Finder icon. The sidebar contains project links, log export and a red `EXPERIMENTAL SOFTWARE` label.
+
+## Trusted peers
+
+Build 5 adds **Connection → Peers** with invitation creation/import/export, persistent peer entries and native TLS 1.3 availability checks. See [the peer guide](../training/09-peers.md) for credentials, trust checks, networking limits and the native integration test. No Python is required on the Mac for peer checks.

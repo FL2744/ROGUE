@@ -72,7 +72,7 @@ The main prediction rule is **probability averaging**, not hidden-vector averagi
 | Decoder | Shared RMSNorm and vocabulary projection, tied to input embeddings during training |
 | Aggregation | Arithmetic probability mixture in stable log space; logit and ranked-vote controls |
 | CAA | Per-worker matched activation differences injected before decoder normalization |
-| Transport | Bounded JSON RPC, TLS 1.3, client identity allowlists, model/position checks and replay window |
+| Transport | Binary FP32 / JSON comparison RPC, TLS 1.3, client identity allowlists, model/position checks and replay window |
 | Desktop | Native SwiftUI/AppKit, system SSH, native authentication prompts, editable Slurm jobs |
 
 The default configuration has **98,100,224 unique parameters**, width 512, ten context blocks and four workers of **9,438,720 parameters each**. Exported component files are safetensors. The vocabulary weight is physically copied to context and decoder deployments even though it is one tied parameter during training. Exact counts are recorded in every export manifest. See [architecture and limits](training/03-services.md).
@@ -133,3 +133,11 @@ TLS 1.3 is mandatory for service RPC. An optional `--require-hybrid` profile req
 Code: MIT, Copyright 2026 William Taggart. Upstream libraries, tokenizer and dataset retain their own licenses. [Third-party notices](THIRD_PARTY.md). No FineWeb documents or third-party model weights are redistributed. The icon was generated with OpenAI's image-generation tool; its prompt is recorded in [asset provenance](assets/PROVENANCE.md).
 
 William Taggart · Modern and Classical Languages and Literatures · Virginia Tech. Independent research software, not an official ARC service.
+
+## Transport and artifact distribution
+
+Separate-service inference defaults to binary FP32 vectors over mutual TLS 1.3; JSON remains available with `--transport json` for controlled comparisons. [Wire format and comparison commands](training/03-services.md#binary-fp32-and-json-comparison). Optional Kubo commands publish and fetch immutable model/component exports through IPFS, verifying the expected model version and artifact hashes before use. Live activations remain on direct TLS connections. [IPFS deployment guide](training/08-ipfs.md). These changes do not modify running training campaigns.
+
+## Trusted peers
+
+The native app provides **Connection → Peers** for shareable worker invitations, a saved peer list, and authenticated TLS 1.3 availability checks. Invitations include the endpoint, model version, worker ID and certificate fingerprint; credentials stay local. HF links can identify downloadable weights separately from online services. See [peer setup and checks](training/09-peers.md). Saved peers do not yet route the ARC Chat/Completions workflows.

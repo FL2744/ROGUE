@@ -1,11 +1,11 @@
 # ROGUE 0.2.0 release
 
 - Platform: Apple Silicon, macOS 15 or later.
-- Artwork refresh: approved bright owl icon and ARC Explorer-inspired interface, version 0.2.0 build 4.
+- Peer update: invitations, saved peers and native TLS availability checks, version 0.2.0 build 5.
 - Bundle identifier: `edu.vt.taggart.rogue`.
 - Developer ID Application: William Taggart (`HQSX3AJ8U7`).
 - Hardened runtime and timestamped signatures applied to the app and SSH authentication helper.
-- Apple notarization submission: `29797cbb-319f-4299-be62-ef5ee85ec868`.
+- Apple notarization submission: `b825a4c8-cd83-4473-b06c-fd471415d79d`.
 - Apple status: **Accepted** (December 5, 2026, Eastern time).
 - Ticket stapled and validated.
 - `codesign --verify --deep --strict` and Gatekeeper assessment passed.
