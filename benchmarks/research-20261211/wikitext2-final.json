@@ -1,0 +1,44 @@
+{
+  "dataset": {
+    "id": "Salesforce/wikitext",
+    "config": "wikitext-2-raw-v1",
+    "split": "test",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "rows": 4358,
+    "text_sha256": "fbc7ffae6e035425909898fe0637b800b4fe77dafb36d27e4f8a391de20d6ab1",
+    "text_bytes": 1292008,
+    "scored_bytes": 1292007,
+    "tokens": 287640,
+    "preprocessing": "space join, strip; no BOS/EOS"
+  },
+  "precision": "FP32, TF32 disabled",
+  "aggregation": "equal probability averaging of four workers",
+  "job": "9416911",
+  "results": [
+    {
+      "context": 256,
+      "stride": 256,
+      "scored_tokens": 287639,
+      "total_nll": 1156562.589662969,
+      "token_loss": 4.020882389602832,
+      "token_perplexity": 55.75027759458128,
+      "byte_perplexity": 2.4477455886456174,
+      "bits_per_byte": 1.291453616415749,
+      "next_token_accuracy": 0.31420634893043015,
+      "seconds": 34.197305992245674
+    },
+    {
+      "context": 1024,
+      "stride": 512,
+      "scored_tokens": 287639,
+      "total_nll": 979804.4841889143,
+      "token_loss": 3.406368691967759,
+      "token_perplexity": 30.155541138284683,
+      "byte_perplexity": 2.1347691088782246,
+      "bits_per_byte": 1.0940800401082311,
+      "next_token_accuracy": 0.381332155931567,
+      "seconds": 33.08034793846309
+    }
+  ],
+  "comparability": "Reference legacy 256-token blocking reproduced; leaderboard entries use heterogeneous protocols. Wikipedia training overlap not audited."
+}

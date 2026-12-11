@@ -1,0 +1,581 @@
+{
+  "test": {
+    "fineweb": {
+      "by_style": {
+        "0": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.28515625,
+            "f1": 0.3050533234126984,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.1171875
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.18229166666666666,
+            "f1": 0.20733300264550267,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.15625
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.59375,
+            "f1": 0.5982142857142857,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.125,
+            "f1": 0.125,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.234375,
+            "f1": 0.2626240079365079,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.46875
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.1875,
+            "f1": 0.234375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        },
+        "1": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.296875,
+            "f1": 0.31470447954822955,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.12109375
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.17708333333333334,
+            "f1": 0.1960482804232804,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.16145833333333334
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.65625,
+            "f1": 0.6706730769230769,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.125,
+            "f1": 0.125,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.21875,
+            "f1": 0.23918650793650795,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.484375
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.1875,
+            "f1": 0.22395833333333334,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        },
+        "2": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.28515625,
+            "f1": 0.30537884424603173,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.1171875
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.17708333333333334,
+            "f1": 0.2025586970899471,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.15625
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.609375,
+            "f1": 0.6138392857142857,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.140625,
+            "f1": 0.140625,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.21875,
+            "f1": 0.2509052579365079,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.46875
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.171875,
+            "f1": 0.21614583333333334,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        },
+        "3": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.2890625,
+            "f1": 0.31213445842352094,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.11328125
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.17708333333333334,
+            "f1": 0.20784594456469455,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.15104166666666666
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.625,
+            "f1": 0.625,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.125,
+            "f1": 0.125,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.21875,
+            "f1": 0.27457950036075035,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.453125
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.1875,
+            "f1": 0.22395833333333334,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        },
+        "4": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.2890625,
+            "f1": 0.31998077876984127,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.13671875
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.140625,
+            "f1": 0.18184937169312168,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.18229166666666666
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.734375,
+            "f1": 0.734375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.140625,
+            "f1": 0.140625,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.140625,
+            "f1": 0.19398561507936507,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.546875
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.140625,
+            "f1": 0.2109375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        }
+      },
+      "overall": {
+        "n": 1280,
+        "exact_match": 0.2890625,
+        "f1": 0.3114503768800644,
+        "terminated": 1.0,
+        "repetition": 0.0,
+        "false_abstention": 0.12109375
+      },
+      "consistency": {
+        "unique_questions": 256,
+        "correct_in_every_tested_format": 0.21875,
+        "same_normalized_output_in_every_format": 0.5625
+      },
+      "retention": {
+        "wikipedia": {
+          "tokens": 131072,
+          "loss": 3.303724645804323,
+          "perplexity": 27.213812197804355,
+          "accuracy": 0.416595458984375
+        },
+        "edu": {
+          "tokens": 131072,
+          "loss": 3.6216763831325807,
+          "perplexity": 37.40021238443536,
+          "accuracy": 0.36240386962890625
+        },
+        "fineweb": {
+          "tokens": 131072,
+          "loss": 3.9222258394001983,
+          "perplexity": 50.51275301752424,
+          "accuracy": 0.33681488037109375
+        }
+      },
+      "version": "d23dde577ba013374dddf8bab39d1eb972c0511faa9336cdf864822e3c1f19d9"
+    },
+    "mixed": {
+      "by_style": {
+        "0": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.28515625,
+            "f1": 0.3096979843073593,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.109375
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.17708333333333334,
+            "f1": 0.20980564574314575,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.14583333333333334
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.609375,
+            "f1": 0.609375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.109375,
+            "f1": 0.109375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.234375,
+            "f1": 0.27785443722943726,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.4375
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.1875,
+            "f1": 0.2421875,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        },
+        "1": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.28515625,
+            "f1": 0.3122857481060606,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.10546875
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.1875,
+            "f1": 0.22367266414141415,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.140625
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.578125,
+            "f1": 0.578125,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.125,
+            "f1": 0.125,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.25,
+            "f1": 0.3116429924242424,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.421875
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.1875,
+            "f1": 0.234375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        },
+        "2": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.27734375,
+            "f1": 0.30030066287878787,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.109375
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.17708333333333334,
+            "f1": 0.2076925505050505,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.14583333333333334
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.578125,
+            "f1": 0.578125,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.109375,
+            "f1": 0.109375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.234375,
+            "f1": 0.2871401515151515,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.4375
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.1875,
+            "f1": 0.2265625,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        },
+        "3": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.2734375,
+            "f1": 0.30388139204545456,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.10546875
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.16145833333333334,
+            "f1": 0.2020501893939394,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.140625
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.609375,
+            "f1": 0.609375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.09375,
+            "f1": 0.09375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.203125,
+            "f1": 0.2780255681818182,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.421875
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.1875,
+            "f1": 0.234375,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        },
+        "4": {
+          "all": {
+            "n": 256,
+            "exact_match": 0.265625,
+            "f1": 0.2858106737012987,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.1328125
+          },
+          "answerable": {
+            "n": 192,
+            "exact_match": 0.125,
+            "f1": 0.1519142316017316,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.17708333333333334
+          },
+          "abstain": {
+            "n": 64,
+            "exact_match": 0.6875,
+            "f1": 0.6875,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "arithmetic": {
+            "n": 64,
+            "exact_match": 0.140625,
+            "f1": 0.140625,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          },
+          "reading": {
+            "n": 64,
+            "exact_match": 0.109375,
+            "f1": 0.1432426948051948,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.53125
+          },
+          "science": {
+            "n": 64,
+            "exact_match": 0.125,
+            "f1": 0.171875,
+            "terminated": 1.0,
+            "repetition": 0.0,
+            "false_abstention": 0.0
+          }
+        }
+      },
+      "overall": {
+        "n": 1280,
+        "exact_match": 0.27734375,
+        "f1": 0.3023952922077922,
+        "terminated": 1.0,
+        "repetition": 0.0,
+        "false_abstention": 0.1125
+      },
+      "consistency": {
+        "unique_questions": 256,
+        "correct_in_every_tested_format": 0.1953125,
+        "same_normalized_output_in_every_format": 0.54296875
+      },
+      "retention": {
+        "wikipedia": {
+          "tokens": 131072,
+          "loss": 3.260762922196591,
+          "perplexity": 26.069418495613743,
+          "accuracy": 0.4228515625
+        },
+        "edu": {
+          "tokens": 131072,
+          "loss": 3.605526955161622,
+          "perplexity": 36.80107126310406,
+          "accuracy": 0.364837646484375
+        },
+        "fineweb": {
+          "tokens": 131072,
+          "loss": 3.9261093064415036,
+          "perplexity": 50.70929902198429,
+          "accuracy": 0.33684539794921875
+        }
+      },
+      "version": "99ec6ed5a1491b86dc1b828c6f9328e2576a0b0bc53943cf09c217a111ba8ca6"
+    }
+  },
+  "note": "Same checkpoint, SFT plan and fixed final schedule. Prior test questions reused for paired comparison; not fresh. Development results remain in each arm folder."
+}

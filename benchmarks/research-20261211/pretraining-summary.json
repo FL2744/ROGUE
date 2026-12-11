@@ -1,0 +1,20 @@
+{
+  "version": "d3e140e3767034bb81f4aa217a04936897d529e3a83b45322f51771fb1e47341",
+  "steps": 305180,
+  "target_tokens": 10000000000,
+  "domain_tokens": {
+    "wikipedia": 4000000000,
+    "edu": 4000000000,
+    "fineweb": 2000000000
+  },
+  "training_seconds": 261643.62284610048,
+  "peak_gpu_bytes": 36279845376,
+  "max_component_change": {
+    "context": 0.8613287806510925,
+    "decoder": 4.044981956481934,
+    "worker-0": 0.37638241052627563,
+    "worker-1": 0.3585469126701355,
+    "worker-2": 0.4218859076499939,
+    "worker-3": 0.3878401815891266
+  }
+}

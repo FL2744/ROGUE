@@ -81,3 +81,8 @@ For chat, use `"mode":"chat"`, optional `"system":"..."`, and
 Result files are atomically completed and include the model version, token
 counts, finish reason, generation settings, elapsed seconds and CAA basis hash.
 Existing result paths are never overwritten.
+
+
+## Current model research status
+
+[Completed training, checkpoints and experimental limits](11-research-status.md). The desktop is an interface to separately supplied runtimes and versioned model exports; installing it does not install or update model weights.

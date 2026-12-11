@@ -38,3 +38,8 @@ The workspace uses blue selected horizontal tabs, light/dark section surfaces an
 Build 5 adds **Connection → Peers** with invitation creation/import/export, persistent peer entries and native TLS 1.3 availability checks. See [the peer guide](../training/09-peers.md) for credentials, trust checks, networking limits and the native integration test. No Python is required on the Mac for peer checks.
 
 Build 6 adds local CPU context/decoding with selected saved workers in Chat and Completions. A separate Python environment with `rogue-lm[peers]` and matching model exports is required; [setup guide](../training/10-local-generation.md). The native peer health checks still need no Python.
+
+
+## Current model research status
+
+[Completed training, checkpoints and experimental limits](../training/11-research-status.md). The desktop is an interface to separately supplied runtimes and versioned model exports; installing it does not install or update model weights.

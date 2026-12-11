@@ -28,13 +28,26 @@ ROGUE is a research prototype that separates a language model into a shared cont
 
 **Repositories:** [GitHub](https://github.com/FL2744/ROGUE) · [Hugging Face](https://huggingface.co/will-taggart/ROGUE) · [ROGUE 0.2 release](https://github.com/FL2744/ROGUE/releases/tag/v0.2)
 
-**Project proposal:** [PDF](ROGUE.pdf) · [Markdown](ROGUE.md) · [LaTeX](ROGUE.tex) · [Proposal source ZIP](ROGUE-Source.zip)
+**Technical paper:** [PDF](ROGUE.pdf) · [Markdown](ROGUE.md) · [LaTeX](ROGUE.tex) · [Paper source ZIP](ROGUE-Source.zip)
 
-The paper includes worker-count and shared-width scaling experiments, related work on independent experts and sparse upcycling, conditional larger-model compute budgets grounded in the single-A100 benchmark, and collaborative worker development with a proposed agent-assisted weight-space programming experiment.
+The technical report covers the implemented architecture, completed nominal 21.1B-token training lineage, WikiText-2/ARC-Easy/BLiMP/ACI results, comparisons with unflagged small models, and controlled attention, aggregation, replay and explanatory-SFT pilots.
 
 The macOS workspace uses horizontal blue-selected tabs, light and dark panel styling, and a text-only header. The sidebar labels the app **EXPERIMENTAL SOFTWARE**.
 
-**Status:** working v0.2 software prototype with local tests and single-A100 ARC benchmarks. No pretrained ROGUE weights or benchmark-quality claims are supplied. ARC CUDA throughput and checkpoint recovery have been tested; full FineWeb training and language quality remain unvalidated. The repository hosts source, app, icon, proposal and instructions—not the corpus, training outputs, or Python/PyTorch/CUDA environment.
+**Research status — December 11, 2026:** the 98.1M-parameter model has completed the original FineWeb campaign and 11.1B nominal joint continuation tokens, including the final +10B run with 40% Wikipedia, 40% FineWeb-Edu and 20% FineWeb. Nominal cumulative campaign exposure is **21.1B tokens**, not 21.1B updates to every component or 21.1B unique tokens. Trained checkpoints remain separate from the app and are not distributed in this source repository. Basic open-ended factual generation is still unreliable.
+
+| Final pretrained checkpoint (no SFT/CAA) | Result |
+|---|---:|
+| WikiText-2 byte perplexity, context 1,024 / stride 512 | 2.1348 |
+| WikiText-2 token perplexity, same setting | 30.1555 |
+| WikiText-2 byte perplexity, context 256 / stride 256 | 2.4477 |
+| ARC-Easy, unnormalized continuation scoring | 43.10% |
+| BLiMP, all 67,000 pairs | 75.53% |
+| ACI, 5,000-item attribution diagnostic | 51.81 |
+
+These scores do not establish assistant competence. The leaderboard comparison is a community-report snapshot with differing tokenizers, context windows and scoring settings, not an official ROGUE ranking. See [current research results and limitations](training/11-research-status.md) and the [saved result bundle](benchmarks/research-20261211/README.md).
+
+Full-model explanatory SFT learned a **taught** photosynthesis explanation across three prompt formats but increased general-text perplexity by about 13–16%. Workers-only tuning preserved perplexity much better (about 1.7–3.9% increase) but confused photosynthesis with respiration. Held-out concepts remained weak. Neither outcome establishes broad scientific understanding.
 
 ## Architecture
 
@@ -92,21 +105,21 @@ Start with [the full training guide](training/README.md). The workflow is:
 1. Install dependencies on ARC and verify the environment inside a GPU allocation.
 2. Stream and tokenize a pinned FineWeb 10BT sample. Deterministically reserve validation, common warm-up, and four independent branch streams. Optional extra overlap is configurable.
 3. Benchmark a short run. Select the full step budget from actual token counts and measured throughput.
-4. Train all components during common warm-up. Freeze context and decoder, then train each worker separately against its own stream.
+4. For the original two-phase recipe, train all components during warm-up, then freeze context and decoder and train each worker on its assigned stream. The completed later continuations instead updated all components jointly; see the research-status guide.
 5. Merge workers only when their frozen shared interfaces match. Evaluate all 15 nonempty worker subsets and optional CAA controls.
 6. Run separate TLS services and measure failures, reconnection and latency.
 
-Training checkpoints include optimizer, data position and RNG state and support interruption/resume. The preparation pass itself is not resumable. Corpus fractions balance documents approximately, not exact token counts. The confirmed sequence-1024 starting point is microbatch 32 on one A100 80GB. Five-minute measurements reached 38,590 input tokens/s for shared warm-up and 227,011 for worker-only training. [Benchmark results and limits](training/07-benchmark-results.md). Full-run duration remains an estimate.
+Training checkpoints include optimizer, data position and RNG state and support interruption/resume. The preparation pass itself is not resumable. Corpus fractions balance documents approximately, not exact token counts. The confirmed sequence-1024 starting point is microbatch 32 on one A100 80GB. Five-minute measurements reached 38,590 input tokens/s for shared warm-up and 227,011 for worker-only training. [Benchmark results and limits](training/07-benchmark-results.md). These short phase-specific rates do not predict later joint-continuation throughput; the final +10B training loop took 72.68 hours on one A100.
 
 ## Native macOS app
 
 ![ROGUE Completions workspace](assets/app-completions.png)
 
-The desktop follows the restrained native interface of [ARC-Explorer](https://huggingface.co/will-taggart/ARC-Explorer) and [AFFECTOR-ARC](https://huggingface.co/will-taggart/AFFECTOR-ARC). Its eight workspaces cover connection/resources, setup/corpus, training/merging, chat, completions, generation/CAA, experiments, and jobs/logs. Every compute action opens an editable Slurm script before submission. Jobs continue after the app closes. The Mac does not host the training environment.
+The desktop follows the restrained native interface of [ARC-Explorer](https://huggingface.co/will-taggart/ARC-Explorer) and [AFFECTOR-ARC](https://huggingface.co/will-taggart/AFFECTOR-ARC). Its eight workspaces cover connection/resources, setup/corpus, training/merging, chat, completions, generation/CAA, experiments, and jobs/logs. Every compute action opens an editable Slurm script before submission. Jobs continue after the app closes. The ARC workflow keeps training on the cluster. Local + saved peers mode uses a separately installed Mac Python runtime for shared context and decoding.
 
 ![ROGUE Chat workspace](assets/app-chat.png)
 
-Chat maintains conversation history; Completions continues a free-form prompt. Both offer greedy or temperature/top-p decoding, a reproducible seed, optional CAA, saved requests, retrieved outputs and JSON export. Generation runs through queued ARC GPU jobs; results are fetched into the app after completion. Chat uses plain-text role labels, not an instruction-tuned model or a persistent streaming server. [Chat and completions guide](training/06-chat-completions.md).
+Chat maintains conversation history; Completions continues a free-form prompt. Both offer greedy or temperature/top-p decoding, a reproducible seed, optional CAA, saved requests, retrieved outputs and JSON export. Generation runs through queued ARC GPU jobs; results are fetched into the app after completion. Chat uses plain-text role labels. Whether the selected checkpoint is base or instruction-tuned depends on the separate model export; the app does not supply trained weights or a persistent streaming server. [Chat and completions guide](training/06-chat-completions.md).
 
 [Desktop walkthrough](training/05-macos.md) · [Swift source](macos/) · [Build and release instructions](macos/README.md)
 

@@ -1,0 +1,27 @@
+{
+  "checkpoint_version": "d3e140e3767034bb81f4aa217a04936897d529e3a83b45322f51771fb1e47341",
+  "parameters": {
+    "unique_total": 98100224,
+    "context": 60344832,
+    "each_worker": 9438720,
+    "decoder_including_tied_embedding": 25732096
+  },
+  "job": "9418408",
+  "precision": "FP32, TF32 disabled",
+  "ensemble": "equal probability average of four workers; no SFT or CAA",
+  "reference_hashes": {
+    "reference-benchmark.py": "bf25b3a56633142682ce8c7c9f85ed92ecd584752fa908d498c60d58192d8573",
+    "aci-reference.py": "b8c030a777b302ec8a9d285611e19fa3dac4ebbfd91dffddcbbfe442c24eebaf"
+  },
+  "complete": true,
+  "dataset_revision": "eaf77566763d6a924692d011499908cf05201941",
+  "max_length": 256,
+  "questions": 5000,
+  "valid": 5000,
+  "skipped": 0,
+  "priority_score": 51.09482813772149,
+  "linkage_score": 52.53072350196838,
+  "aci_score": 51.81277581984494,
+  "method": "unmodified ACI reference run_item, ensemble causal LM loss, shared attention matrices only",
+  "seconds": 179.0033135395497
+}

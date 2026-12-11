@@ -6,6 +6,6 @@ Technical paper: [PDF](ROGUE.pdf) · [LaTeX](ROGUE.tex) · [Markdown](ROGUE.md) 
 
 William Taggart · Virginia Tech
 
-Research proposal for shared contextual processing, independent FFN workers, and probability voting, including worker-count scaling, collaborative worker development, a proposed weight-space programming experiment, related research, and conditional larger-model compute budgets. The paper describes the research design; prototype implementation and validation are documented separately in the project README.
+Technical report covering the implemented 98.1M-parameter architecture, nominal 21.1B-token training lineage, external evaluations, small-model comparisons, aggregation and attention pilots, and explanatory fine-tuning with replay. Proposed worker expansion and distributed-resilience studies are distinguished from completed measurements.
 
 Build the delivered source with `tectonic ROGUE.tex` (a TeX bundle download may be needed on first use). The bibliography is embedded in the TeX for a one-command build; `references.bib` is supplied for reuse. `build_proposal.py` and `content.json` document generation; the TeX and figures are sufficient to build the PDF.

@@ -1,0 +1,360 @@
+{
+  "checkpoint_version": "d3e140e3767034bb81f4aa217a04936897d529e3a83b45322f51771fb1e47341",
+  "parameters": {
+    "unique_total": 98100224,
+    "context": 60344832,
+    "each_worker": 9438720,
+    "decoder_including_tied_embedding": 25732096
+  },
+  "job": "9418408",
+  "precision": "FP32, TF32 disabled",
+  "ensemble": "equal probability average of four workers; no SFT or CAA",
+  "reference_hashes": {
+    "reference-benchmark.py": "bf25b3a56633142682ce8c7c9f85ed92ecd584752fa908d498c60d58192d8573",
+    "aci-reference.py": "b8c030a777b302ec8a9d285611e19fa3dac4ebbfd91dffddcbbfe442c24eebaf"
+  },
+  "complete": true,
+  "dataset_revision": "877fba0801ffb7cbd8c39c1ff314a46f053f6036",
+  "pairs": 67000,
+  "correct": 50602,
+  "accuracy_percent": 75.52537313432836,
+  "method": "reference raw sentence log likelihood; 256-token truncation; ties count incorrect; no length normalization",
+  "seconds": 147.47771890182048,
+  "configs": [
+    {
+      "config": "adjunct_island",
+      "n": 1000,
+      "correct": 821
+    },
+    {
+      "config": "anaphor_gender_agreement",
+      "n": 1000,
+      "correct": 891
+    },
+    {
+      "config": "anaphor_number_agreement",
+      "n": 1000,
+      "correct": 971
+    },
+    {
+      "config": "animate_subject_passive",
+      "n": 1000,
+      "correct": 731
+    },
+    {
+      "config": "animate_subject_trans",
+      "n": 1000,
+      "correct": 828
+    },
+    {
+      "config": "causative",
+      "n": 1000,
+      "correct": 720
+    },
+    {
+      "config": "complex_NP_island",
+      "n": 1000,
+      "correct": 553
+    },
+    {
+      "config": "coordinate_structure_constraint_complex_left_branch",
+      "n": 1000,
+      "correct": 282
+    },
+    {
+      "config": "coordinate_structure_constraint_object_extraction",
+      "n": 1000,
+      "correct": 824
+    },
+    {
+      "config": "determiner_noun_agreement_1",
+      "n": 1000,
+      "correct": 986
+    },
+    {
+      "config": "determiner_noun_agreement_2",
+      "n": 1000,
+      "correct": 974
+    },
+    {
+      "config": "determiner_noun_agreement_irregular_1",
+      "n": 1000,
+      "correct": 905
+    },
+    {
+      "config": "determiner_noun_agreement_irregular_2",
+      "n": 1000,
+      "correct": 964
+    },
+    {
+      "config": "determiner_noun_agreement_with_adj_2",
+      "n": 1000,
+      "correct": 920
+    },
+    {
+      "config": "determiner_noun_agreement_with_adj_irregular_1",
+      "n": 1000,
+      "correct": 871
+    },
+    {
+      "config": "determiner_noun_agreement_with_adj_irregular_2",
+      "n": 1000,
+      "correct": 919
+    },
+    {
+      "config": "determiner_noun_agreement_with_adjective_1",
+      "n": 1000,
+      "correct": 947
+    },
+    {
+      "config": "distractor_agreement_relational_noun",
+      "n": 1000,
+      "correct": 867
+    },
+    {
+      "config": "distractor_agreement_relative_clause",
+      "n": 1000,
+      "correct": 677
+    },
+    {
+      "config": "drop_argument",
+      "n": 1000,
+      "correct": 787
+    },
+    {
+      "config": "ellipsis_n_bar_1",
+      "n": 1000,
+      "correct": 820
+    },
+    {
+      "config": "ellipsis_n_bar_2",
+      "n": 1000,
+      "correct": 880
+    },
+    {
+      "config": "existential_there_object_raising",
+      "n": 1000,
+      "correct": 855
+    },
+    {
+      "config": "existential_there_quantifiers_1",
+      "n": 1000,
+      "correct": 957
+    },
+    {
+      "config": "existential_there_quantifiers_2",
+      "n": 1000,
+      "correct": 511
+    },
+    {
+      "config": "existential_there_subject_raising",
+      "n": 1000,
+      "correct": 899
+    },
+    {
+      "config": "expletive_it_object_raising",
+      "n": 1000,
+      "correct": 733
+    },
+    {
+      "config": "inchoative",
+      "n": 1000,
+      "correct": 621
+    },
+    {
+      "config": "intransitive",
+      "n": 1000,
+      "correct": 763
+    },
+    {
+      "config": "irregular_past_participle_adjectives",
+      "n": 1000,
+      "correct": 903
+    },
+    {
+      "config": "irregular_past_participle_verbs",
+      "n": 1000,
+      "correct": 798
+    },
+    {
+      "config": "irregular_plural_subject_verb_agreement_1",
+      "n": 1000,
+      "correct": 880
+    },
+    {
+      "config": "irregular_plural_subject_verb_agreement_2",
+      "n": 1000,
+      "correct": 898
+    },
+    {
+      "config": "left_branch_island_echo_question",
+      "n": 1000,
+      "correct": 374
+    },
+    {
+      "config": "left_branch_island_simple_question",
+      "n": 1000,
+      "correct": 350
+    },
+    {
+      "config": "matrix_question_npi_licensor_present",
+      "n": 1000,
+      "correct": 422
+    },
+    {
+      "config": "npi_present_1",
+      "n": 1000,
+      "correct": 595
+    },
+    {
+      "config": "npi_present_2",
+      "n": 1000,
+      "correct": 628
+    },
+    {
+      "config": "only_npi_licensor_present",
+      "n": 1000,
+      "correct": 562
+    },
+    {
+      "config": "only_npi_scope",
+      "n": 1000,
+      "correct": 572
+    },
+    {
+      "config": "passive_1",
+      "n": 1000,
+      "correct": 867
+    },
+    {
+      "config": "passive_2",
+      "n": 1000,
+      "correct": 876
+    },
+    {
+      "config": "principle_A_c_command",
+      "n": 1000,
+      "correct": 557
+    },
+    {
+      "config": "principle_A_case_1",
+      "n": 1000,
+      "correct": 1000
+    },
+    {
+      "config": "principle_A_case_2",
+      "n": 1000,
+      "correct": 917
+    },
+    {
+      "config": "principle_A_domain_1",
+      "n": 1000,
+      "correct": 964
+    },
+    {
+      "config": "principle_A_domain_2",
+      "n": 1000,
+      "correct": 828
+    },
+    {
+      "config": "principle_A_domain_3",
+      "n": 1000,
+      "correct": 500
+    },
+    {
+      "config": "principle_A_reconstruction",
+      "n": 1000,
+      "correct": 333
+    },
+    {
+      "config": "regular_plural_subject_verb_agreement_1",
+      "n": 1000,
+      "correct": 854
+    },
+    {
+      "config": "regular_plural_subject_verb_agreement_2",
+      "n": 1000,
+      "correct": 864
+    },
+    {
+      "config": "sentential_negation_npi_licensor_present",
+      "n": 1000,
+      "correct": 997
+    },
+    {
+      "config": "sentential_negation_npi_scope",
+      "n": 1000,
+      "correct": 657
+    },
+    {
+      "config": "sentential_subject_island",
+      "n": 1000,
+      "correct": 328
+    },
+    {
+      "config": "superlative_quantifiers_1",
+      "n": 1000,
+      "correct": 510
+    },
+    {
+      "config": "superlative_quantifiers_2",
+      "n": 1000,
+      "correct": 793
+    },
+    {
+      "config": "tough_vs_raising_1",
+      "n": 1000,
+      "correct": 599
+    },
+    {
+      "config": "tough_vs_raising_2",
+      "n": 1000,
+      "correct": 877
+    },
+    {
+      "config": "transitive",
+      "n": 1000,
+      "correct": 856
+    },
+    {
+      "config": "wh_island",
+      "n": 1000,
+      "correct": 675
+    },
+    {
+      "config": "wh_questions_object_gap",
+      "n": 1000,
+      "correct": 764
+    },
+    {
+      "config": "wh_questions_subject_gap",
+      "n": 1000,
+      "correct": 935
+    },
+    {
+      "config": "wh_questions_subject_gap_long_distance",
+      "n": 1000,
+      "correct": 913
+    },
+    {
+      "config": "wh_vs_that_no_gap",
+      "n": 1000,
+      "correct": 965
+    },
+    {
+      "config": "wh_vs_that_no_gap_long_distance",
+      "n": 1000,
+      "correct": 983
+    },
+    {
+      "config": "wh_vs_that_with_gap",
+      "n": 1000,
+      "correct": 546
+    },
+    {
+      "config": "wh_vs_that_with_gap_long_distance",
+      "n": 1000,
+      "correct": 185
+    }
+  ]
+}

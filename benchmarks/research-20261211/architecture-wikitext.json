@@ -1,0 +1,64 @@
+{
+  "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "text_sha256": "fbc7ffae6e035425909898fe0637b800b4fe77dafb36d27e4f8a391de20d6ab1",
+  "scored_tokens": 287639,
+  "scored_bytes": 1292007,
+  "precision": "FP32, TF32 off",
+  "results": {
+    "current": [
+      {
+        "context": 256,
+        "stride": 256,
+        "loss": 4.110244530119491,
+        "token_perplexity": 60.9616227000545,
+        "byte_perplexity": 2.4969302828158124,
+        "accuracy": 0.3113034046148123
+      },
+      {
+        "context": 1024,
+        "stride": 512,
+        "loss": 3.504488106354582,
+        "token_perplexity": 33.264411652494736,
+        "byte_perplexity": 2.181914671399294,
+        "accuracy": 0.3786134703569405
+      }
+    ],
+    "one-pass": [
+      {
+        "context": 256,
+        "stride": 256,
+        "loss": 4.106901001774378,
+        "token_perplexity": 60.75813615767162,
+        "byte_perplexity": 2.495072338464742,
+        "accuracy": 0.31231161282023645
+      },
+      {
+        "context": 1024,
+        "stride": 512,
+        "loss": 3.4897530157808676,
+        "token_perplexity": 32.777851094447975,
+        "byte_perplexity": 2.1747686991364854,
+        "accuracy": 0.379559100122028
+      }
+    ],
+    "two-pass": [
+      {
+        "context": 256,
+        "stride": 256,
+        "loss": 4.136883926610261,
+        "token_perplexity": 62.60742783700557,
+        "byte_perplexity": 2.5117828722943374,
+        "accuracy": 0.3107610581318945
+      },
+      {
+        "context": 1024,
+        "stride": 512,
+        "loss": 3.5297428720932524,
+        "token_perplexity": 34.115194518343955,
+        "byte_perplexity": 2.1942169479014093,
+        "accuracy": 0.37722631492947756
+      }
+    ]
+  },
+  "complete": true
+}

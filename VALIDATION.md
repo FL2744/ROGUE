@@ -1,5 +1,11 @@
 # Validation record
 
+## Current research validation — December 11, 2026
+
+Completed model training and evaluation now supersede the historical pretraining/quality status below. The final +10B base checkpoint has measured WikiText-2, ARC-Easy, BLiMP and ACI results; replay, attention and explanatory-SFT pilots have preserved result records. These measurements still do not establish reliable assistant behavior, general scientific understanding or broad Internet resilience. See [research status](training/11-research-status.md) and [saved evidence](benchmarks/research-20261211/README.md).
+
+The matched explanatory SFT job completed with exit0:0. Local and compute-node tiny-model tests covered answer-target masking, replay, full/worker-only parameter scopes, checkpoint exports/reloads and final evaluation. Workers-only frozen tensor hashes remained unchanged. No app code or binary changed in the documentation revision.
+
 ## Original ROGUE 0.1.0 checks
 
 ## Completed locally
@@ -21,7 +27,7 @@
 
 Apple Silicon macOS; Python 3.14.10; PyTorch 2.15.0 CPU; Transformers 4.57.6; OpenSSL 4.1.0. Runtime behavior may differ on Linux/CUDA. The ARC bootstrap uses a separately documented PyTorch 2.6.0 CUDA 12.4 wheel with Python 3.11/3.12 and must be validated there before full training. `pip freeze` is recorded by the installer for each actual deployment.
 
-## Not yet validated
+## Not yet validated at the original 0.1 release
 
 Full 98M-model pretraining, A100 memory/throughput, CUDA resume reproducibility, Internet latency/bandwidth, malicious-worker robustness, multi-user service capacity, long-lived session recovery, trained-model quality and CAA behavioral efficacy. No ARC compute job or corpus-scale download was performed for this release.
 

@@ -100,3 +100,8 @@ Wire format `application/vnd.rogue.fp32`: four magic bytes `RGF1`, a four-byte u
 The receiver checks framing, a 128 KiB metadata limit, a 2 MiB total-body limit, dtype, shape, exact byte counts, references, finite values and the existing magnitude bound. Service-level checks then enforce the configured vector width, worker identity, model version and position. No pickle is accepted. A width-512 vector occupies 2,048 payload bytes, excluding framing, metadata, HTTP and TLS. Four workers cost 16 KiB for context-to-worker requests plus worker responses, and another 8 KiB when the coordinator relays their outputs to the decoder. BF16 remains a separate numerical experiment. Python list conversion and per-token Internet round trips remain costs even with binary encoding.
 
 This change only affects service RPC. In-process training and the native app's queued in-process chat/completion jobs do not use it. Existing frozen ARC campaign snapshots are not updated by changing this repository.
+
+
+## Current model research status
+
+[Completed training, checkpoints and experimental limits](11-research-status.md). The desktop is an interface to separately supplied runtimes and versioned model exports; installing it does not install or update model weights.

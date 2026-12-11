@@ -1,0 +1,18 @@
+{
+  "tokens_per_arm": 10000000,
+  "domain_tokens": {
+    "wikipedia": 4000000,
+    "edu": 4000000,
+    "fineweb": 2000000
+  },
+  "seq": 1024,
+  "batch": 4,
+  "lr": 2e-05,
+  "seed": 42,
+  "data_seed": 20261210,
+  "objective": "equal-probability ensemble next-token NLL for all arms",
+  "extra_attention": "one RMSNorm + causal attention residual, zero-initialized output projection",
+  "combination": "mean first-pass hidden vectors",
+  "second_pass": "reuses existing four worker modules",
+  "no_sft": true
+}

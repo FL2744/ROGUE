@@ -17,3 +17,7 @@ The app controls remote ARC jobs; it does not contain a model, corpus, Python, P
 ## Legacy download
 
 ROGUE 0.1.0 build 3 retains its original functionality with the updated artwork. Apple notarization accepted December 5, 2026: `b73af76c-5e38-4f11-8603-2f34705cf471`. Ticket stapled; signature and Gatekeeper checks passed. Both downloadable ZIPs are listed in `downloads/SHA256SUMS.txt`.
+
+## December 11 research-documentation update
+
+The technical report, research-status guide and measured result bundle now cover the final +10B continuation and explanatory SFT. No executable code or app resources changed in this revision; the existing signed/notarized 0.2.0 build 6 binary remains current. Model checkpoints and software releases have separate versions.

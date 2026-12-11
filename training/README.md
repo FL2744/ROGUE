@@ -28,3 +28,10 @@ Chat and completions are available in v0.2.0. See [the guide](06-chat-completion
 [Optional IPFS artifact distribution](08-ipfs.md) · [Trusted peer invitations and availability](09-peers.md).
 
 [Local Chat and Completions with saved peers](10-local-generation.md).
+
+[Scratch execution and checkpoint archival for future ARC submissions](arc-scratch/README.md). Use this launcher for new experiments; historical campaign scripts are preserved as execution records.
+
+
+## Current model research status
+
+[Completed training, checkpoints and experimental limits](11-research-status.md). The desktop is an interface to separately supplied runtimes and versioned model exports; installing it does not install or update model weights.

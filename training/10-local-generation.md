@@ -55,3 +55,8 @@ Identity passwords travel to the helper through its stdin pipe, never command-li
 Local tests compare generated token IDs and text against the all-in-process reference for Chat and Completions, binary and JSON transport, greedy and seeded sampled decoding, and CAA. They also exercise three-worker loss, all-worker loss, wrong certificate pins, incompatible versions, duplicate worker IDs and wrong identity passwords. A native Swift harness launches the actual Python helper and worker services, checks history persistence and secret exclusion, and cancels a request. These are tiny synthetic-model CPU tests, not evidence of trained-model quality, Internet latency or macOS throughput for the full model.
 
 Seeded sampling now initializes its RNG after component loading, so construction order cannot change the random sequence between the two backends. Sampled outputs can differ from earlier builds for the same seed; greedy decoding is unaffected. Equality across different hardware or PyTorch versions is not guaranteed.
+
+
+## Current model research status
+
+[Completed training, checkpoints and experimental limits](11-research-status.md). The desktop is an interface to separately supplied runtimes and versioned model exports; installing it does not install or update model weights.

@@ -1,0 +1,177 @@
+{
+  "snapshot_date": "2026-12-11",
+  "source": "https://huggingface.co/spaces/Glint-Research/Tiny-ML-Leaderboard",
+  "snapshot_sha256": "d526bfb2bee0ecae43a9e973f493a2afb8612594c100f62c61c59ab2e74a61af",
+  "models_in_snapshot": 110,
+  "excluded_manual": [
+    "Qielbas Tiny 9M M1",
+    "Qielbas Tiny 9M M2",
+    "Qielbas Tiny 9M M3.1",
+    "Slayer139 1.01",
+    "Slayer139 1.02",
+    "Slayer149 Balanced ARC-E fine-tune",
+    "Slayer149-ARC",
+    "Tiny Chick 10M",
+    "Tiny Chick 10M V2",
+    "Tiny Chick 10M V2.1",
+    "Tiny Chick 10M V3",
+    "qawel"
+  ],
+  "excluded_screened": [
+    "Qielbas Tiny 9M M1",
+    "Qielbas Tiny 9M M2",
+    "Qielbas Tiny 9M M3.1",
+    "Slayer139 1.01",
+    "Slayer139 1.02",
+    "Slayer149 Balanced ARC-E fine-tune",
+    "Slayer149-ARC",
+    "Tiny Chick 10M",
+    "Tiny Chick 10M V2",
+    "Tiny Chick 10M V2.1",
+    "Tiny Chick 10M V3",
+    "qawel"
+  ],
+  "normalization": {
+    "min_params": 960.0,
+    "max_params": 230000000.0,
+    "wiki_min_log": 0.62057648772511,
+    "wiki_max_log": 6.214608098422191,
+    "models_parsed": 110
+  },
+  "rogue": [
+    {
+      "model": "ROGUE final 10B continuation, no SFT",
+      "org": "William Taggart / ROGUE",
+      "parameters": 98100224,
+      "efficiency_snapshot": 73.68839351082602,
+      "wiki_byte_perplexity": 2.4477455886456174,
+      "wiki_context": 256,
+      "wiki_stride": 256,
+      "blimp_accuracy_percent": 75.52537313432836,
+      "arc_easy_accuracy_percent": 43.0976430976431,
+      "aci": 51.81277581984494,
+      "training_tokens_nominal_billions": 21.1,
+      "release": "Not separately published as a checkpoint release",
+      "links": [
+        "https://github.com/FL2744/ROGUE",
+        "https://huggingface.co/will-taggart/ROGUE"
+      ],
+      "rank": "Not submitted; no official rank",
+      "efficiency_current_snapshot": 73.68839351082602
+    },
+    {
+      "model": "ROGUE final 10B continuation, no SFT",
+      "org": "William Taggart / ROGUE",
+      "parameters": 98100224,
+      "efficiency_snapshot": 74.53164071309453,
+      "wiki_byte_perplexity": 2.1347691088782246,
+      "wiki_context": 1024,
+      "wiki_stride": 512,
+      "blimp_accuracy_percent": 75.52537313432836,
+      "arc_easy_accuracy_percent": 43.0976430976431,
+      "aci": 51.81277581984494,
+      "training_tokens_nominal_billions": 21.1,
+      "release": "Not separately published as a checkpoint release",
+      "links": [
+        "https://github.com/FL2744/ROGUE",
+        "https://huggingface.co/will-taggart/ROGUE"
+      ],
+      "rank": "Not submitted; no official rank",
+      "efficiency_current_snapshot": 74.53164071309453
+    }
+  ],
+  "comparators": [
+    {
+      "name": "Archaea-74M",
+      "org": "GODELEV",
+      "params": "74M",
+      "wiki": 2.2,
+      "blimp": 74.91,
+      "arc": 39.06,
+      "aci": 52.58,
+      "tokens": "~1.2B",
+      "card": "https://huggingface.co/GODELEV/Archaea-74M",
+      "efficiency": 73.54205536541527
+    },
+    {
+      "name": "KeyLM-75M",
+      "org": "minimalabs",
+      "params": "75M",
+      "wiki": 2.08,
+      "blimp": 76.1,
+      "arc": 35.65,
+      "aci": 52.27,
+      "tokens": "~18B",
+      "card": "https://huggingface.co/MinimaLabs/KeyLM-75M",
+      "efficiency": 73.07981919702003
+    },
+    {
+      "name": "Escarda-86M-Base",
+      "org": "quazim0t0",
+      "params": "85.7M",
+      "wiki": 2.2228,
+      "blimp": 71.44,
+      "arc": 38.01,
+      "aci": 52.51,
+      "tokens": "~20B",
+      "card": "https://huggingface.co/Quazim0t0/Escarda-86M-Base",
+      "efficiency": 71.49478259523087
+    },
+    {
+      "name": "Gros-Michel-90m-Base",
+      "org": "finnianx",
+      "params": "91.1M",
+      "wiki": 2.07,
+      "blimp": 78.35,
+      "arc": 41.5,
+      "aci": 54.51,
+      "tokens": "6.5B",
+      "card": "https://huggingface.co/finnianx/Gros-Michel-90m-Base",
+      "efficiency": 75.36169823803341
+    },
+    {
+      "name": "Gros-Michel-90m-Base-v2",
+      "org": "finnianx",
+      "params": "95M",
+      "wiki": 2.08,
+      "blimp": 80.2,
+      "arc": 43.18,
+      "aci": 53.9,
+      "tokens": "9B",
+      "card": "https://huggingface.co/finnianx/Gros-Michel-90m-Base-v2",
+      "efficiency": 76.4276957516536
+    },
+    {
+      "name": "TinyMoE-100m-2x8-retrained",
+      "org": "flamef0x",
+      "params": "99.8M",
+      "wiki": 2.879,
+      "blimp": 66.01,
+      "arc": 33.88,
+      "aci": 51.69,
+      "tokens": "\u2014",
+      "card": "https://huggingface.co/FlameF0X/TinyMoE-100m-2x8-retrained",
+      "efficiency": 66.18466421047219
+    },
+    {
+      "name": "GPT-X2-125M",
+      "org": "axiomiclabs",
+      "params": "125M",
+      "wiki": 1.86,
+      "blimp": 81.28,
+      "arc": 57.07,
+      "aci": 54.53,
+      "tokens": "75B",
+      "card": "https://huggingface.co/AxiomicLabs/GPT-X2-125M",
+      "efficiency": 81.40556703872844
+    }
+  ],
+  "limitations": [
+    "Efficiency is a leaderboard-relative formula, not measured runtime or power.",
+    "Evaluation protocols vary across community entries.",
+    "Training-token label is nominal cumulative campaign exposure, not per-worker exposure or unique tokens.",
+    "ACI measures attribution, not answer accuracy; ROGUE uses shared-attention tensors and ensemble LM loss.",
+    "Wikipedia/WikiText overlap not audited."
+  ],
+  "selection": "Illustrative 74\u2013125M parameter peers; exclude manual benchmark-review and automatic outlier flags. Unflagged is not independently validated."
+}
